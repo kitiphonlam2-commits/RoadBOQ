@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RoadEst 2569 Pro — ประมาณราคาถนน + แบบก่อสร้าง CAD A3 (8 ขั้นตอนหลัก) v49</title>
+<title>RoadEst 2569 Pro — ประมาณราคาถนน + แบบก่อสร้าง CAD A3 (แก้ปรับเกลี่ยหินคลุก/ดิน + สูตรคำนวณช่องจำนวน + ช่องหมายเหตุ ปร.1) v51</title>
 <style>
   :root {
     --base-font: 19px;
@@ -2268,6 +2268,184 @@
     border: 1px solid rgba(255, 255, 255, 0.3);
   }
 
+
+  /* ==================== v50: PROJECT PROGRESS BAR & CSV IMPORT ==================== */
+  .proj-progress-card {
+    background: var(--surface-subtle);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .proj-progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .proj-progress-track {
+    width: 100%;
+    height: 22px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.15);
+  }
+  body.theme-dark .proj-progress-track { background: #1e293b; }
+  .proj-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0d9488 0%, #10b981 55%, #22c55e 100%);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .proj-filter-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .proj-filter-btn {
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: calc(var(--base-font) - 3px);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .proj-filter-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  tr.proj-row-done td {
+    background: #f0fdf4 !important;
+  }
+  body.theme-dark tr.proj-row-done td {
+    background: #0f2922 !important;
+  }
+  tr.proj-row-done .proj-title-txt {
+    text-decoration: line-through;
+    color: #15803d;
+  }
+  body.theme-dark tr.proj-row-done .proj-title-txt {
+    color: #6ee7b7;
+  }
+  .proj-done-chk {
+    width: 21px;
+    height: 21px;
+    cursor: pointer;
+    accent-color: #15803d;
+  }
+  .top-mini-progress {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+    border-radius: 999px;
+    padding: 2px 12px;
+    font-size: calc(var(--base-font) - 3px);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  body.theme-dark .top-mini-progress {
+    background: #0f2922;
+    color: #6ee7b7;
+    border-color: #065f46;
+  }
+  .top-mini-bar {
+    width: 68px;
+    height: 8px;
+    background: #cbd5e1;
+    border-radius: 999px;
+    overflow: hidden;
+    display: inline-block;
+  }
+  body.theme-dark .top-mini-bar { background: #334155; }
+  .top-mini-bar > span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #0d9488, #22c55e);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+
+  /* ==================== v51: PR1 FORMULA QTY & REMARKS COLUMN ==================== */
+  #tab-pr1 .pr1-table th.col-note,
+  #tab-pr1 .pr1-table td.col-note {
+    min-width: 155px;
+    width: 13%;
+    text-align: left;
+  }
+  #tab-pr1 .pr1-table td.col-note input.pr1-note-inp {
+    min-width: 135px;
+    text-align: left;
+    font-size: 14.5px;
+  }
+  .qty-formula-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .qty-formula-inp {
+    text-align: right;
+    font-weight: 700;
+  }
+  .qty-formula-inp.has-formula {
+    border-color: #0284c7 !important;
+    background: #f0f9ff !important;
+    color: #0369a1 !important;
+  }
+  body.theme-dark .a4-sheet .qty-formula-inp.has-formula {
+    border-color: #0284c7 !important;
+    background: #f0f9ff !important;
+    color: #0369a1 !important;
+  }
+  .qty-formula-tag {
+    font-size: 12px;
+    color: #0284c7;
+    font-weight: 600;
+    line-height: 1.1;
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  @media print {
+    #tab-pr1 .pr1-table th.col-note,
+    #tab-pr1 .pr1-table td.col-note {
+      min-width: 0 !important;
+      width: 12% !important;
+    }
+    #tab-pr1 .pr1-table td.col-note input.pr1-note-inp {
+      min-width: 0 !important;
+      font-size: 12.5pt !important;
+    }
+    table input::placeholder {
+      color: transparent !important;
+    }
+  }
+
 </style>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -2422,6 +2600,10 @@
   <div class="page-container">
     <div id="statusBar" class="status-bar no-print">
       <span id="statusText">⏳ กำลังเริ่มต้นระบบ...</span>
+      <span id="topProjProgressPill" class="top-mini-progress" onclick="switchTab('tab-projects')" title="คลิกเพื่อเปิดแฟ้มโครงการและติ๊กสถานะดำเนินการเสร็จแล้ว">
+        <span id="topProjProgressTxt">📋 ดำเนินการเสร็จแล้ว 0/0 (0%)</span>
+        <span class="top-mini-bar"><span id="topProjProgressFill" style="width:0%"></span></span>
+      </span>
       <span id="statusMocPeriod" class="moc-period-pill">📅 ราคาพาณิชย์จังหวัด: กันยายน 2569</span>
       <span id="roadModeBadge">ประเภทงานปัจจุบัน: ถนนคอนกรีตเสริมเหล็ก (คสล.)</span>
     </div>
@@ -2487,13 +2669,34 @@
   <!-- TAB 0: PROJECT MANAGER & CLOUD BACKUP / WEB PUBLISH -->
   <div id="tab-projects" class="panel">
     <div class="section-title">
-      📁 ระบบจัดเก็บแฟ้มโครงการ (สร้างใหม่ / เปิดแก้ไข / คัดลอก / ลบ)
+      📁 ระบบจัดเก็บแฟ้มโครงการ (นำเข้า CSV กองช่าง / ติ๊กสถานะเสร็จแล้ว / เปิดแก้ไข)
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" style="background:#0284c7;" onclick="document.getElementById('csvProjectFile').click()">📥 นำเข้าโครงการจาก CSV / Excel กองช่าง</button>
+        <input type="file" id="csvProjectFile" accept=".csv,.xlsx,.xls" style="display:none" onchange="handleImportProjectsCSV(event)">
         <button type="button" class="btn btn-primary" onclick="saveCurrentProject()">💾 บันทึกทับโครงการปัจจุบัน</button>
         <button type="button" class="btn btn-blue" onclick="saveAsNewProject()">📄 บันทึกเป็นโครงการใหม่</button>
         <button type="button" class="btn btn-light" onclick="createBlankProject()">✨ สร้างโครงการใหม่</button>
       </div>
     </div>
+
+    <!-- แถบสถานะความคืบหน้าโครงการ (Progress Bar) -->
+    <div class="proj-progress-card" id="projProgressCard">
+      <div class="proj-progress-head">
+        <div>
+          <strong style="color:var(--primary);font-size:calc(var(--base-font) + 1px);">📊 สถานะความคืบหน้าแฟ้มโครงการ:</strong>
+          <span id="projProgressSummary" style="font-weight:700;color:#0f766e;margin-left:6px;">ดำเนินการเสร็จแล้ว 0 / 0 โครงการ (0%)</span>
+        </div>
+        <div class="proj-filter-group">
+          <button type="button" class="proj-filter-btn active" id="pFilterAll" onclick="setProjectFilter('all')">ทั้งหมด (<span id="cntAllProj">0</span>)</button>
+          <button type="button" class="proj-filter-btn" id="pFilterPending" onclick="setProjectFilter('pending')">⏳ กำลังดำเนินการ (<span id="cntPendProj">0</span>)</button>
+          <button type="button" class="proj-filter-btn" id="pFilterDone" onclick="setProjectFilter('done')">✅ ดำเนินการเสร็จแล้ว (<span id="cntDoneProj">0</span>)</button>
+        </div>
+      </div>
+      <div class="proj-progress-track">
+        <div class="proj-progress-fill" id="projProgressFill">0%</div>
+      </div>
+    </div>
+
     <div id="activeProjBanner" class="note-box" style="background:#fef3c7;border-color:#fcd34d;">
       กำลังแก้ไขโครงการ: <strong>(ยังไม่ได้บันทึกเข้าแฟ้ม)</strong>
     </div>
@@ -2501,13 +2704,15 @@
       <table>
         <thead>
           <tr>
-            <th style="width:50px;">ที่</th>
+            <th style="width:62px;">เสร็จแล้ว</th>
+            <th style="width:46px;">ที่</th>
             <th>ชื่อโครงการ / สายทาง</th>
-            <th style="width:110px;">เลขที่แบบ</th>
-            <th style="width:160px;">ประเภทถนน</th>
-            <th style="width:140px;">ราคากลางสุทธิ (บาท)</th>
-            <th style="width:150px;">แก้ไขล่าสุด</th>
-            <th style="width:230px;">จัดการ</th>
+            <th style="width:105px;">เลขที่แบบ</th>
+            <th style="width:155px;">ประเภทถนน</th>
+            <th style="width:140px;">วงเงิน / ราคากลาง (บาท)</th>
+            <th style="width:130px;">สถานะ</th>
+            <th style="width:140px;">แก้ไขล่าสุด</th>
+            <th style="width:225px;">จัดการ</th>
           </tr>
         </thead>
         <tbody id="projectListTbody"></tbody>
@@ -2549,7 +2754,7 @@
     <div class="section-title" style="margin-top:24px;">🌐 คู่มือการนำโปรแกรมนี้ขึ้นเว็บฟรี (GitHub Pages / Google Sites)</div>
     <div class="note-box" style="background:#f8fafc;border-color:#cbd5e1;">
       <strong>วิธีขึ้นเว็บผ่าน GitHub Pages (ใช้งานได้ทั้งคอมพิวเตอร์และ iPhone ฟรี 100%):</strong><br>
-      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v49.html</code> เป็น <strong><code>index.html</code></strong><br>
+      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v51.html</code> เป็น <strong><code>index.html</code></strong><br>
       2. เข้าเว็บ GitHub สร้าง Repository ใหม่ (เช่น <code>road-estimator-2569</code>) แล้วอัปโหลดไฟล์ <code>index.html</code> เข้าไป<br>
       3. ไปที่เมนู <strong>Settings → Pages → Branch: main → กด Save</strong> รอ 1 นาที จะได้ลิงก์เว็บใช้งานทันที (และสามารถนำลิงก์ไปฝังใน <strong>Google Sites</strong> ด้วยเมนู <em>Embed → By URL</em> ได้เช่นกัน)
     </div>
@@ -2796,7 +3001,7 @@
         <div class="field"><label>ความลาดเอียงข้างคันทาง (Slope 1:X)</label><input type="number" step="0.5" id="earthSlope" value="1.5" oninput="recalcAll()"></div>
         <div class="field">
           <label>ค่าส่วนยุบตัวดินถม (Shrinkage)</label>
-          <select id="earthShrink" onchange="recalcAll()">
+          <select id="earthShrink" onchange="onEarthShrinkChange()">
             <option value="1.60" selected>ดินทั่วไป / ดินปนทราย แนวเก่า (1.60)</option>
             <option value="1.70">ดินทั่วไป / ดินปนทราย แนวใหม่ (1.70)</option>
             <option value="1.85">ดินเหนียว แนวเก่า (1.85)</option>
@@ -2817,7 +3022,7 @@
         <div class="field"><label>ความสูงดินถมเสริมคันทาง (ม., 0=ไม่ถม)</label><input type="number" step="0.05" id="crFillH" value="0.00" oninput="recalcAll()"></div>
         <div class="field">
           <label>ลักษณะการเกลี่ย/รื้อคันทางเดิม</label>
-          <select id="crPrepType" onchange="recalcAll()">
+          <select id="crPrepType" onchange="onCrPrepTypeChange()">
             <option value="grade" selected>ปรับเกลี่ยแต่งคันทางเดิม (1.71 บ./ตร.ม.)</option>
             <option value="scarify_later">ขุดรื้อลูกรังเดิม 10 ซม. บดทับ (10.64 บ./ตร.ม.)</option>
             <option value="scarify_base">ขุดรื้อหินคลุกเดิม 10 ซม. บดทับ (13.61 บ./ตร.ม.)</option>
@@ -2881,7 +3086,7 @@
       <div class="grid-2">
         <div class="field">
           <label>1. ลักษณะงานปรับเกลี่ย / เตรียมคันทางเดิม</label>
-          <select id="gradeMode" onchange="recalcAll()">
+          <select id="gradeMode" onchange="onGradeModeChange()">
             <option value="light" selected>ปรับเกลี่ยแต่งคันทางเดิม / ถางป่าขนาดเบา (1.71 บ./ตร.ม.)</option>
             <option value="medium">ถางป่าและขุดตอ ขนาดกลาง (3.67 บ./ตร.ม.)</option>
             <option value="heavy">ถางป่าและขุดตอ ขนาดหนัก (5.55 บ./ตร.ม.)</option>
@@ -2908,7 +3113,7 @@
         </div>
         <div class="field">
           <label>4. ลักษณะงานบดทับ — ดินถมคันทาง</label>
-          <select id="soilMode" onchange="recalcAll()">
+          <select id="soilMode" onchange="onSoilModeChange()">
             <option value="comp_16" selected>บดทับแน่น ดินทั่วไปแนวเก่า (ยุบตัว 1.60 + บดทับ 44.41)</option>
             <option value="comp_17">บดทับแน่น ดินทั่วไปแนวใหม่ (ยุบตัว 1.70 + บดทับ 44.41)</option>
             <option value="comp_185">บดทับแน่น ดินเหนียวแนวเก่า (ยุบตัว 1.85 + บดทับ 44.41)</option>
@@ -3623,20 +3828,24 @@
       <h2>แบบสรุปราคากลางงานก่อสร้างทาง สะพาน และท่อเหลี่ยม (ปร.1)</h2>
       <div class="meta" id="pr1Header"></div>
       <div class="table-wrap">
+      <div class="no-print" style="font-size:14.5px;color:#0369a1;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:6px 12px;margin-bottom:8px;">
+        💡 <strong>ทิปการใช้งานตาราง ปร.1:</strong> ช่อง <strong>จำนวน</strong> สามารถป้อนสูตรคำนวณได้ เช่น <code>=5*200</code>, <code>(3+0.6)*500</code>, <code>4*223*0.05</code> (ลบช่องให้ว่างเพื่อคืนค่าคำนวณอัตโนมัติ) · ช่อง <strong>หมายเหตุ</strong> พิมพ์ข้อความเพิ่มเติมได้ทุกแถว
+      </div>
       <table class="pr1-table">
         <thead>
           <tr>
-            <th class="no-print" style="width:46px;">เลือก</th>
-            <th style="width:48px;">ลำดับ</th>
+            <th class="no-print" style="width:44px;">เลือก</th>
+            <th style="width:44px;">ลำดับ</th>
             <th class="col-item">รายการ</th>
-            <th style="width:62px;">หน่วย</th>
-            <th style="width:96px;">จำนวน</th>
-            <th style="width:98px;">ราคาต่อหน่วย</th>
-            <th style="width:112px;">ราคาทุน (บาท)</th>
-            <th style="width:74px;">Factor F</th>
-            <th style="width:104px;">ราคาต่อหน่วย×F</th>
-            <th style="width:116px;">ราคากลาง (บาท)</th>
-            <th class="no-print" style="width:42px;">ลบ</th>
+            <th style="width:58px;">หน่วย</th>
+            <th style="width:108px;">จำนวน</th>
+            <th style="width:92px;">ราคาต่อหน่วย</th>
+            <th style="width:108px;">ราคาทุน (บาท)</th>
+            <th style="width:72px;">Factor F</th>
+            <th style="width:98px;">ราคาต่อหน่วย×F</th>
+            <th style="width:112px;">ราคากลาง (บาท)</th>
+            <th class="col-note">หมายเหตุ</th>
+            <th class="no-print" style="width:40px;">ลบ</th>
           </tr>
         </thead>
         <tbody id="pr1Tbody"></tbody>
@@ -3863,8 +4072,12 @@
           <label>ลิงก์ Google Apps Script Web App URL (ลงท้ายด้วย /exec)</label>
           <input type="text" id="cloudUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
         </div>
-        <div style="font-size:calc(var(--base-font) - 3px);color:var(--muted);margin:8px 0 12px;">
-          เคล็ดลับ: นำลิงก์เดียวกันไปวางในตัวแปร <code style="color:#be123c;background:#fff1f2;padding:1px 6px;border-radius:4px;">DEFAULT_CLOUD_SYNC_URL</code> ในโค้ด HTML ก่อนขึ้น GitHub Pages เพื่อให้ทุกเครื่องเชื่อมต่อให้อัตโนมัติ
+        <label style="display:flex;align-items:center;gap:8px;margin:10px 0 6px;cursor:pointer;font-weight:700;color:var(--primary);">
+          <input type="checkbox" id="cloudAutoPullChk" checked style="width:19px;height:19px;accent-color:#0f766e;" onchange="setCloudAutoPull(this.checked)">
+          ☁️ ดึงข้อมูลล่าสุดจาก Google Drive Cloud อัตโนมัติทุกครั้งที่เปิดโปรแกรม
+        </label>
+        <div style="font-size:calc(var(--base-font) - 3px);color:var(--muted);margin:4px 0 12px;">
+          เคล็ดลับ: นำลิงก์เดียวกันไปวางในตัวแปร <code style="color:#be123c;background:#fff1f2;padding:1px 6px;border-radius:4px;">DEFAULT_CLOUD_SYNC_URL</code> ในโค้ด HTML ก่อนขึ้น GitHub Pages เพื่อให้ทุกเครื่องเชื่อมต่อและดึงข้อมูลอัตโนมัติทันทีที่เปิดเว็บ
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button type="button" class="btn btn-danger" onclick="disconnectCloud()">ตัดการเชื่อมต่อ</button>
@@ -4099,6 +4312,8 @@ function getCloudUrl() {
 function openCloudModal() {
   const inp = document.getElementById('cloudUrlInput');
   if (inp) inp.value = getCloudUrl();
+  const chk = document.getElementById('cloudAutoPullChk');
+  if (chk) chk.checked = getCloudAutoPull();
   updateCloudUI();
   document.getElementById('cloudModal').classList.add('open');
 }
@@ -4178,24 +4393,64 @@ async function cloudPush(silent) {
   }
 }
 
-async function cloudPull(silent) {
+function getCloudAutoPull() {
+  try {
+    const v = localStorage.getItem('road_est_cloud_autopull_v50');
+    return v === null ? true : (v === '1');
+  } catch (e) { return true; }
+}
+
+function setCloudAutoPull(enabled) {
+  try { localStorage.setItem('road_est_cloud_autopull_v50', enabled ? '1' : '0'); } catch (e) {}
+}
+
+async function cloudPull(silent, isStartup) {
   const url = getCloudUrl();
   if (!url) { if (!silent) alert('กรุณาเชื่อมต่อลิงก์ Google Apps Script ก่อนครับ'); return; }
+  const stEl = document.getElementById('statusText');
+  if (isStartup && stEl) stEl.textContent = '☁️ กำลังดึงข้อมูลล่าสุดจาก Google Drive Cloud...';
   updateCloudUI('⏳ กำลังดึงข้อมูลจาก Google Drive Cloud...');
   try {
-    const res = await fetch(url);
+    const fetchUrl = url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now();
+    const res = await fetch(fetchUrl);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const payload = await res.json();
-    if (Array.isArray(payload.projects)) { PROJECTS = payload.projects; persistProjectsStore(); }
-    if (Array.isArray(payload.staff) && payload.staff.length > 0) { STAFF_LIST = payload.staff; saveStaffList(); renderStaffDropdowns(); }
-    if (payload.moc && payload.moc.items) { MOC_DATA = payload.moc; renderMocTab(); }
-    if (payload.currentDraft) applyData(payload.currentDraft);
+    const hasCloudProjects = Array.isArray(payload.projects) && payload.projects.length > 0;
+    const hasCloudData = hasCloudProjects || !!(payload.updatedAt) || !!(payload.currentDraft);
+    if (isStartup && !hasCloudData) {
+      updateCloudUI('🟢 เชื่อมต่อ Cloud แล้ว (ยังไม่มีข้อมูลบน Cloud — ใช้ข้อมูลในเครื่อง)');
+      if (stEl) stEl.textContent = '☁️ เชื่อมต่อ Cloud แล้ว (พร้อมซิงก์ข้อมูล)';
+      return;
+    }
+    if (Array.isArray(payload.projects) && (!isStartup || payload.projects.length > 0)) {
+      PROJECTS = payload.projects;
+      persistProjectsStore();
+    }
+    if (Array.isArray(payload.staff) && payload.staff.length > 0) {
+      STAFF_LIST = payload.staff;
+      saveStaffList();
+      renderStaffDropdowns();
+    }
+    if (payload.moc && payload.moc.items) {
+      MOC_DATA = payload.moc;
+      saveMocToStorage();
+      renderMocTab();
+    }
+    if (payload.currentDraft) {
+      const curPanel = document.querySelector('.panel.active');
+      const curTabId = curPanel ? curPanel.id : 'tab-project';
+      applyData(payload.currentDraft, isStartup ? curTabId : null);
+    }
+    updateActiveProjBanner();
     const nowStr = new Date().toLocaleString('th-TH');
     try { localStorage.setItem('road_est_cloud_last_v9', nowStr); } catch(e) {}
+    const doneCnt = PROJECTS.filter(p => p.completed).length;
     updateCloudUI('✅ ดึงข้อมูลสำเร็จ (' + nowStr + ') — พบ ' + PROJECTS.length + ' โครงการ');
+    if (stEl) stEl.textContent = `☁️ ดึงข้อมูลล่าสุดจาก Cloud เรียบร้อยแล้ว (${PROJECTS.length} โครงการ · เสร็จแล้ว ${doneCnt}/${PROJECTS.length})`;
     if (!silent) alert('ดึงข้อมูลจาก Google Drive Cloud สำเร็จ! (พบ ' + PROJECTS.length + ' โครงการ)');
   } catch (err) {
     updateCloudUI('❌ ดึงข้อมูลไม่สำเร็จ: ' + err.message);
+    if (isStartup && stEl) stEl.textContent = '⚠️ เชื่อมต่อ Cloud ไม่สำเร็จ (ใช้งานข้อมูลในเครื่องแทน)';
     if (!silent) alert('ดึงข้อมูลจาก Cloud ไม่สำเร็จ: ' + err.message);
   }
 }
@@ -4646,18 +4901,21 @@ function getDefaultBoq(roadType) {
     ];
   } else if (roadType === 'earth') {
     baseRows = [
-      { id: 'clearing',  name: 'งานถางป่าและขุดตอ (Clearing & Grubbing)', unit: 'ตร.ม.', autoKey: 'earthClear', qtyOverride: null, customPrice: null, enabled: true },
-      { id: 'benching',  name: 'งานตัดแต่งขั้นบันไดคันทาง', unit: 'ลบ.ม.', autoKey: 'earthBench', qtyOverride: null, customPrice: null, enabled: true },
-      { id: 'soil',      name: 'งานดินถมคันทางบดอัดแน่น (Earth Embankment)', unit: 'ลบ.ม.', autoKey: 'earthFill', qtyOverride: null, customPrice: null, enabled: true },
-      { id: 'subbase',   name: 'งานผิวจราจรลูกรังบดอัดแน่น (Soil Aggregate)', unit: 'ลบ.ม.', autoKey: 'earthLater', qtyOverride: null, customPrice: null, enabled: true }
+      { id: 'clearing',     name: 'งานถางป่าและขุดตอ (Clearing & Grubbing)', unit: 'ตร.ม.', autoKey: 'earthClear', qtyOverride: null, customPrice: null, enabled: true, note: '' },
+      { id: 'grade',        name: 'งานปรับเกลี่ยแต่งคันทางเดิม', unit: 'ตร.ม.', autoKey: 'grade', qtyOverride: null, customPrice: null, enabled: true, note: '' },
+      { id: 'subgradeComp', name: 'งานบดอัดคันทางเดิม (Subgrade Compaction)', unit: 'ลบ.ม.', autoKey: 'subgradeComp', qtyOverride: null, customPrice: null, enabled: true, note: '' },
+      { id: 'benching',     name: 'งานตัดแต่งขั้นบันไดคันทาง', unit: 'ลบ.ม.', autoKey: 'earthBench', qtyOverride: null, customPrice: null, enabled: true, note: '' },
+      { id: 'soil',         name: 'งานดินถมคันทางบดอัดแน่น (Earth Embankment)', unit: 'ลบ.ม.', autoKey: 'earthFill', qtyOverride: null, customPrice: null, enabled: true, note: '' },
+      { id: 'subbase',      name: 'งานผิวจราจรลูกรังบดอัดแน่น (Soil Aggregate)', unit: 'ลบ.ม.', autoKey: 'earthLater', qtyOverride: null, customPrice: null, enabled: true, note: '' }
     ];
   } else {
     baseRows = [
-      { id: 'crPrep',    name: 'งานเตรียมคันทางเดิม / ขุดรื้อบดทับ', unit: 'ตร.ม.', autoKey: 'crPrep', qtyOverride: null, customPrice: null, enabled: true },
-      { id: 'soil',      name: 'งานดินถมเสริมคันทางบดอัดแน่น', unit: 'ลบ.ม.', autoKey: 'crFill', qtyOverride: null, customPrice: null, enabled: true },
-      { id: 'subbase',   name: 'งานรองพื้นทางลูกรังบดอัดแน่น', unit: 'ลบ.ม.', autoKey: 'crSubbase', qtyOverride: null, customPrice: null, enabled: true },
-      { id: 'base',      name: 'งานผิวจราจรหินคลุกบดอัดแน่น (Crushed Rock)', unit: 'ลบ.ม.', autoKey: 'crBase', qtyOverride: null, customPrice: null, enabled: true },
-      { id: 'shoulder',  name: 'งานไหล่ทางหินคลุก', unit: 'ลบ.ม.', autoKey: 'crShoulder', qtyOverride: null, customPrice: null, enabled: true }
+      { id: 'crPrep',       name: 'งานปรับเกลี่ยแต่งคันทางเดิม / ขุดรื้อบดทับ', unit: 'ตร.ม.', autoKey: 'crPrep', qtyOverride: null, customPrice: null, enabled: true, note: '' },
+      { id: 'subgradeComp', name: 'งานบดอัดคันทางเดิม (Subgrade Compaction)', unit: 'ลบ.ม.', autoKey: 'subgradeComp', qtyOverride: null, customPrice: null, enabled: true, note: '' },
+      { id: 'soil',         name: 'งานดินถมเสริมคันทางบดอัดแน่น', unit: 'ลบ.ม.', autoKey: 'crFill', qtyOverride: null, customPrice: null, enabled: true, note: '' },
+      { id: 'subbase',      name: 'งานรองพื้นทางลูกรังบดอัดแน่น', unit: 'ลบ.ม.', autoKey: 'crSubbase', qtyOverride: null, customPrice: null, enabled: true, note: '' },
+      { id: 'base',         name: 'งานผิวจราจรหินคลุกบดอัดแน่น (Crushed Rock)', unit: 'ลบ.ม.', autoKey: 'crBase', qtyOverride: null, customPrice: null, enabled: true, note: '' },
+      { id: 'shoulder',     name: 'งานไหล่ทางหินคลุก', unit: 'ลบ.ม.', autoKey: 'crShoulder', qtyOverride: null, customPrice: null, enabled: true, note: '' }
     ];
   }
   const demoRow = [{ id: 'demoConc', name: 'งานรื้อถนนคอนกรีตเสริมเหล็กเดิม', unit: 'ตร.ม.', autoKey: 'demoConc', qtyOverride: null, customPrice: null, enabled: true }];
@@ -5261,6 +5519,88 @@ function onAcCoatTypeChange() {
   recalcAll();
 }
 
+
+function onCrPrepTypeChange() {
+  const v = getStr('crPrepType', 'grade');
+  const gm = document.getElementById('gradeMode');
+  if (gm) {
+    if (v === 'scarify_later') gm.value = 'scar_later';
+    else if (v === 'scarify_base') gm.value = 'scar_base';
+    else gm.value = 'light';
+  }
+  recalcAll();
+}
+
+function onGradeModeChange() {
+  const v = getStr('gradeMode', 'light');
+  const cp = document.getElementById('crPrepType');
+  if (cp) {
+    if (v === 'scar_later') cp.value = 'scarify_later';
+    else if (v === 'scar_base') cp.value = 'scarify_base';
+    else if (v === 'light') cp.value = 'grade';
+  }
+  recalcAll();
+}
+
+function onEarthShrinkChange() {
+  const v = getStr('earthShrink', '1.60');
+  const sm = document.getElementById('soilMode');
+  if (sm) {
+    const map = { '1.60': 'comp_16', '1.70': 'comp_17', '1.85': 'comp_185', '1.90': 'comp_19' };
+    if (map[v]) sm.value = map[v];
+  }
+  recalcAll();
+}
+
+function onSoilModeChange() {
+  const v = getStr('soilMode', 'comp_16');
+  const es = document.getElementById('earthShrink');
+  if (es) {
+    const map = { comp_16: '1.60', comp_17: '1.70', comp_185: '1.85', comp_19: '1.90' };
+    if (map[v]) es.value = map[v];
+  }
+  recalcAll();
+}
+
+function evalQtyFormula(rawStr) {
+  const s = String(rawStr == null ? '' : rawStr).trim();
+  if (s === '') return { empty: true };
+  let expr = s.replace(/^=+/, '').trim();
+  expr = expr.replace(/,/g, '').replace(/[×xX]/g, '*').replace(/÷/g, '/');
+  const isFormula = s.startsWith('=') || /[+\-*/()]/.test(expr.replace(/^-/, ''));
+  if (!/^[0-9+\-*/().\s]+$/.test(expr)) return { valid: false };
+  try {
+    const val = Function('"use strict"; return (' + expr + ')')();
+    if (typeof val !== 'number' || !isFinite(val)) return { valid: false };
+    return { valid: true, value: round2(val), isFormula, formulaText: isFormula ? (s.startsWith('=') ? s : '=' + expr) : '' };
+  } catch (e) {
+    return { valid: false };
+  }
+}
+
+function onBoqQtyInput(idx, rawVal) {
+  if (!BOQ_ITEMS[idx]) return;
+  const res = evalQtyFormula(rawVal);
+  if (res.empty) {
+    BOQ_ITEMS[idx].qtyOverride = null;
+    BOQ_ITEMS[idx].qtyFormula = '';
+    recalcAll();
+    return;
+  }
+  if (!res.valid) {
+    alert('รูปแบบสูตรคำนวณไม่ถูกต้อง กรุณาใช้เฉพาะตัวเลขและเครื่องหมาย + - * / ( ) เช่น =5*200 หรือ (3+0.6)*500');
+    recalcAll();
+    return;
+  }
+  BOQ_ITEMS[idx].qtyOverride = res.value;
+  BOQ_ITEMS[idx].qtyFormula = res.isFormula ? res.formulaText : '';
+  recalcAll();
+}
+
+function saveDraftSilent() {
+  try { localStorage.setItem('road_est_2569_v6_draft', JSON.stringify(collectData())); } catch(e) {}
+}
+
 function updateTopHeaderProjectInfo() {
   const proj = (getStr('projectName', '') || '').trim();
   const road = (getStr('roadName', '') || '').trim();
@@ -5397,8 +5737,9 @@ function recalcAll() {
     uc.grade = { val: gSel.val, desc: gSel.desc, boqLabel: gSel.label };
 
     const earthClearType = getStr('earthClearType', 'light');
+    const clearLbl = earthClearType === 'heavy' ? 'ขนาดหนัก' : (earthClearType === 'medium' ? 'ขนาดกลาง' : 'ขนาดเบา');
     const clearCost = earthClearType === 'heavy' ? op.clearHeavy : (earthClearType === 'medium' ? op.clearMed : op.clearLight);
-    uc.clearing  = { val: clearCost, desc: 'งานถางป่าขุดตอ (' + (earthClearType === 'heavy' ? 'ขนาดหนัก' : (earthClearType === 'medium' ? 'ขนาดกลาง' : 'ขนาดเบา')) + ')' };
+    uc.clearing  = { val: clearCost, desc: `งานถางป่าขุดตอ (${clearLbl}) = ${fmt(clearCost)} บ./ตร.ม.`, boqLabel: `งานถางป่าและขุดตอ (${clearLbl})` };
     uc.benching  = { val: op.benching, desc: 'ค่าดำเนินการ+ค่าเสื่อม งานตัดแต่งขั้นบันได' };
 
     // ดินถมคันทาง (เลือกบดทับ/ไม่บดทับ + ส่วนยุบตัว)
@@ -5497,10 +5838,8 @@ function recalcAll() {
       };
     }
 
-    // Crushed rock prep
-    const crPrepType = getStr('crPrepType', 'grade');
-    const crPrepVal = crPrepType === 'scarify_base' ? op.scarBase : (crPrepType === 'scarify_later' ? op.scarLater : op.clearLight);
-    uc.crPrep = { val: crPrepVal, desc: crPrepType === 'grade' ? 'ปรับเกลี่ยแต่งคันทางเดิม' : 'ขุดรื้อคันทางเดิม 10 ซม. แล้วบดทับ' };
+    // Crushed rock prep — เชื่อมตรงกับลักษณะงานปรับเกลี่ย/เตรียมคันทางเดิม (gradeMode) เพื่อแสดงใน ปร.1 ครบทุกตัวเลือก
+    uc.crPrep = { val: gSel.val, desc: gSel.desc, boqLabel: gSel.label };
 
     // Concrete 2569
     const T = getNum('roadT', 0.15);
@@ -6558,18 +6897,29 @@ function renderPR1(rows, directTotal, ff, grandTotal, finalTotal, dimSub, areaSu
   let html = rows.map((r, i) => {
     const chk = r.enabled !== false;
     if (chk) visNo++;
+    const hasForm = !!(r.qtyFormula && String(r.qtyFormula).trim());
+    const fTitle = hasForm ? `สูตรคำนวณ: ${escAttr(r.qtyFormula)} (คลิกเพื่อแก้ไขสูตร)` : 'พิมพ์ตัวเลขหรือสูตรคำนวณ เช่น =5*200 (ลบว่างเพื่อคืนค่าอัตโนมัติ)';
     return `
     <tr class="${chk ? '' : 'no-print'}" style="${chk ? '' : 'opacity:0.45;background:#f8fafc;'}">
       <td class="center no-print"><input type="checkbox" style="width:20px;height:20px;cursor:pointer;" ${chk ? 'checked' : ''} onchange="BOQ_ITEMS[${i}].enabled=this.checked;recalcAll()"></td>
       <td class="center">${chk ? visNo : '-'}</td>
-      <td class="col-item">${r.customPrice !== null ? `<input class="txt-left" value="${r.displayName}" onchange="BOQ_ITEMS[${i}].name=this.value;recalcAll()">` : r.displayName}</td>
-      <td class="center">${r.customPrice !== null ? `<input style="text-align:center;" value="${r.unit}" onchange="BOQ_ITEMS[${i}].unit=this.value;recalcAll()">` : r.unit}</td>
-      <td class="num"><input type="number" step="0.01" value="${r.qty}" onchange="BOQ_ITEMS[${i}].qtyOverride=parseFloat(this.value)||0;recalcAll()"></td>
+      <td class="col-item">${r.customPrice !== null ? `<input class="txt-left" value="${escAttr(r.displayName)}" onchange="BOQ_ITEMS[${i}].name=this.value;recalcAll()">` : r.displayName}</td>
+      <td class="center">${r.customPrice !== null ? `<input style="text-align:center;" value="${escAttr(r.unit)}" onchange="BOQ_ITEMS[${i}].unit=this.value;recalcAll()">` : r.unit}</td>
+      <td class="num">
+        <div class="qty-formula-wrap">
+          <input type="text" class="qty-formula-inp ${hasForm ? 'has-formula' : ''}" value="${r.qty}" title="${fTitle}"
+            onfocus="if(BOQ_ITEMS[${i}] && BOQ_ITEMS[${i}].qtyFormula){ this.value = BOQ_ITEMS[${i}].qtyFormula; this.select(); }"
+            onkeydown="if(event.key==='Enter'){ this.blur(); }"
+            onchange="onBoqQtyInput(${i}, this.value)">
+          ${hasForm ? `<span class="qty-formula-tag no-print" title="${escAttr(r.qtyFormula)}">fx ${escAttr(r.qtyFormula)}</span>` : ''}
+        </div>
+      </td>
       <td class="num">${r.customPrice !== null ? `<input type="number" step="0.01" value="${r.unitPrice}" onchange="BOQ_ITEMS[${i}].customPrice=parseFloat(this.value)||0;recalcAll()">` : fmt(r.unitPrice)}</td>
       <td class="num">${fmt(r.cost)}</td>
       <td class="center">${r.ff.toFixed(4)}</td>
       <td class="num">${fmt(r.unitPriceFF)}</td>
       <td class="num" style="font-weight:700;">${fmt(r.totalFF)}</td>
+      <td class="col-note"><input type="text" class="txt-left pr1-note-inp" value="${escAttr(r.note || '')}" placeholder="หมายเหตุ..." oninput="BOQ_ITEMS[${i}].note=this.value;saveDraftSilent()"></td>
       <td class="center no-print">${r.customPrice !== null ? `<button type="button" class="btn btn-danger" style="padding:2px 6px;" onclick="BOQ_ITEMS.splice(${i},1);recalcAll()">✕</button>` : ''}</td>
     </tr>`;
   }).join('');
@@ -6581,11 +6931,13 @@ function renderPR1(rows, directTotal, ff, grandTotal, finalTotal, dimSub, areaSu
       <td class="center">${ff.toFixed(4)}</td>
       <td></td>
       <td class="num">${fmt(grandTotal)}</td>
+      <td></td>
       <td class="no-print"></td>
     </tr>
     <tr class="net-total-row">
       <td class="no-print"></td><td colspan="8" class="num">สรุปราคากลางสุทธิ (ปรับยอด)</td>
       <td class="num" style="font-size:18px;">${fmt(finalTotal)}</td>
+      <td></td>
       <td class="no-print"></td>
     </tr>
   `;
@@ -6750,7 +7102,7 @@ function goStep(delta) {
 }
 
 function addCustomRow() {
-  BOQ_ITEMS.push({ id: 'custom_' + Date.now(), name: 'รายการเพิ่มเติม (ระบุชื่อ)', unit: 'งาน', autoKey: null, qtyOverride: 1, customPrice: 0 });
+  BOQ_ITEMS.push({ id: 'custom_' + Date.now(), name: 'รายการเพิ่มเติม (ระบุชื่อ)', unit: 'งาน', autoKey: null, qtyOverride: 1, qtyFormula: '', customPrice: 0, enabled: true, note: '' });
   recalcAll();
 }
 
@@ -6832,7 +7184,7 @@ function collectData() {
   return { roadType: CURRENT_ROAD_TYPE, inputs, materials: MATERIALS, boq: BOQ_ITEMS, moc: MOC_DATA, laborV809: LABOR_V809, materialTests: MATERIAL_TESTS, roadSections: ROAD_SECTIONS, a3Signatories: A3_SIGNATORIES, a3MapDataUrl: A3_MAP_DATAURL, a3LogoDataUrl: A3_LOGO_DATAURL };
 }
 
-function applyData(data) {
+function applyData(data, keepTabId) {
   if (!data) return;
   if (data.roadType) {
     CURRENT_ROAD_TYPE = data.roadType;
@@ -6856,7 +7208,21 @@ function applyData(data) {
   if (data.boq) {
     BOQ_ITEMS = data.boq;
     if (!BOQ_ITEMS.some(x => x && x.id === 'demoConc')) {
-      BOQ_ITEMS.unshift({ id: 'demoConc', name: 'งานรื้อถนนคอนกรีตเสริมเหล็กเดิม', unit: 'ตร.ม.', autoKey: 'demoConc', qtyOverride: null, customPrice: null, enabled: true });
+      BOQ_ITEMS.unshift({ id: 'demoConc', name: 'งานรื้อถนนคอนกรีตเสริมเหล็กเดิม', unit: 'ตร.ม.', autoKey: 'demoConc', qtyOverride: null, customPrice: null, enabled: true, note: '' });
+    }
+    if (CURRENT_ROAD_TYPE === 'crushed' && !BOQ_ITEMS.some(x => x && x.id === 'subgradeComp')) {
+      const cpIdx = BOQ_ITEMS.findIndex(x => x && x.id === 'crPrep');
+      BOQ_ITEMS.splice(cpIdx >= 0 ? cpIdx + 1 : 1, 0, { id: 'subgradeComp', name: 'งานบดอัดคันทางเดิม (Subgrade Compaction)', unit: 'ลบ.ม.', autoKey: 'subgradeComp', qtyOverride: null, customPrice: null, enabled: true, note: '' });
+    }
+    if (CURRENT_ROAD_TYPE === 'earth') {
+      const clIdx = BOQ_ITEMS.findIndex(x => x && x.id === 'clearing');
+      let ins = clIdx >= 0 ? clIdx + 1 : 1;
+      if (!BOQ_ITEMS.some(x => x && x.id === 'grade')) {
+        BOQ_ITEMS.splice(ins++, 0, { id: 'grade', name: 'งานปรับเกลี่ยแต่งคันทางเดิม', unit: 'ตร.ม.', autoKey: 'grade', qtyOverride: null, customPrice: null, enabled: true, note: '' });
+      }
+      if (!BOQ_ITEMS.some(x => x && x.id === 'subgradeComp')) {
+        BOQ_ITEMS.splice(ins, 0, { id: 'subgradeComp', name: 'งานบดอัดคันทางเดิม (Subgrade Compaction)', unit: 'ลบ.ม.', autoKey: 'subgradeComp', qtyOverride: null, customPrice: null, enabled: true, note: '' });
+      }
     }
   }
   if (data.moc && !loadMocFromStorage()) MOC_DATA = data.moc;
@@ -6875,7 +7241,7 @@ function applyData(data) {
   renderA3SignatoryEditor();
   renderMocTab();
   recalcAll();
-  switchTab('tab-project');
+  switchTab(keepTabId || 'tab-project');
 }
 
 function saveToStorage() {
@@ -6909,12 +7275,13 @@ function importJSON(evt) {
 function exportCSV() {
   if (!lastState.computedRows) return;
   const { computedRows, directTotal, ff, grandTotal, finalTotal } = lastState;
-  let csv = '\uFEFFลำดับ,รายการ,หน่วย,จำนวน,ราคาต่อหน่วย,ราคาทุน,Factor F,ราคาต่อหน่วยxF,ราคากลาง\n';
+  let csv = '\uFEFFลำดับ,รายการ,หน่วย,จำนวน,ราคาต่อหน่วย,ราคาทุน,Factor F,ราคาต่อหน่วยxF,ราคากลาง,หมายเหตุ\n';
   computedRows.forEach((r, i) => {
-    csv += `${i+1},"${r.displayName}","${r.unit}",${r.qty},${r.unitPrice},${r.cost},${r.ff},${r.unitPriceFF},${r.totalFF}\n`;
+    const safeNote = String(r.note || '').replace(/"/g, '""');
+    csv += `${i+1},"${r.displayName}","${r.unit}",${r.qty},${r.unitPrice},${r.cost},${r.ff},${r.unitPriceFF},${r.totalFF},"${safeNote}"\n`;
   });
-  csv += `,"รวมค่างานต้นทุน / รวมราคากลาง",,,,${directTotal},${ff},,${grandTotal}\n`;
-  csv += `,"สรุปราคากลางสุทธิ (ปรับยอด)",,,,,,,${finalTotal}\n`;
+  csv += `,"รวมค่างานต้นทุน / รวมราคากลาง",,,,${directTotal},${ff},,${grandTotal},\n`;
+  csv += `,"สรุปราคากลางสุทธิ (ปรับยอด)",,,,,,,${finalTotal},\n`;
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -6989,12 +7356,12 @@ function exportExcelWorkbook() {
   const avgKm = km > 0 ? Math.round((finalTotal / km) / 1000) * 1000 : 0;
 
   // ---------- SHEET 1: แบบ ปร.1 (BOQ) — พอดีกระดาษ A4 แนวนอน ----------
-  const pr1Cols = [38, 285, 48, 68, 78, 92, 64, 86, 98].map(w => `<Column ss:AutoFitWidth="0" ss:Width="${w}"/>`).join('');
+  const pr1Cols = [36, 255, 46, 66, 76, 88, 62, 82, 94, 115].map(w => `<Column ss:AutoFitWidth="0" ss:Width="${w}"/>`).join('');
   const pr1Rows = [];
-  pr1Rows.push(xlRow([xlCell('แบบสรุปราคากลางงานก่อสร้างทาง สะพาน และท่อเหลี่ยม (ปร.1)', 'sTitle', { mergeAcross: 8 })], 28));
-  pr1Rows.push(xlRow([xlCell(`โครงการ${projName}  สายทาง ${roadName}`, 'sSubTitle', { mergeAcross: 8 })], 22));
-  pr1Rows.push(xlRow([xlCell(`หน่วยงาน: ${orgName}  |  แบบเลขที่: ${drawingNo}  |  วันที่ประมาณราคา: ${thaiDate}  |  น้ำมันโซล่า ณ อ.เมือง: ${fuel.toFixed(2)} บ./ลิตร`, 'sMeta', { mergeAcross: 8 })], 20));
-  pr1Rows.push(xlRow([xlCell(`ประเภทงาน: ${roadLabel}  |  ${dimSub} (พื้นที่ผิวจราจร ${fmt(areaSurface)} ตร.ม.)  |  ส่งออกเมื่อ: ${exportStampText}`, 'sMeta', { mergeAcross: 8 })], 20));
+  pr1Rows.push(xlRow([xlCell('แบบสรุปราคากลางงานก่อสร้างทาง สะพาน และท่อเหลี่ยม (ปร.1)', 'sTitle', { mergeAcross: 9 })], 28));
+  pr1Rows.push(xlRow([xlCell(`โครงการ${projName}  สายทาง ${roadName}`, 'sSubTitle', { mergeAcross: 9 })], 22));
+  pr1Rows.push(xlRow([xlCell(`หน่วยงาน: ${orgName}  |  แบบเลขที่: ${drawingNo}  |  วันที่ประมาณราคา: ${thaiDate}  |  น้ำมันโซล่า ณ อ.เมือง: ${fuel.toFixed(2)} บ./ลิตร`, 'sMeta', { mergeAcross: 9 })], 20));
+  pr1Rows.push(xlRow([xlCell(`ประเภทงาน: ${roadLabel}  |  ${dimSub} (พื้นที่ผิวจราจร ${fmt(areaSurface)} ตร.ม.)  |  ส่งออกเมื่อ: ${exportStampText}`, 'sMeta', { mergeAcross: 9 })], 20));
   pr1Rows.push(xlRow([xlCell('', 'sPlain')], 6));
   pr1Rows.push(xlRow([
     xlCell('ลำดับ', 'sTh'),
@@ -7005,7 +7372,8 @@ function exportExcelWorkbook() {
     xlCell('ราคาทุน (บาท)', 'sTh'),
     xlCell('Factor F', 'sTh'),
     xlCell('ราคาต่อหน่วย×F', 'sTh'),
-    xlCell('ราคากลาง (บาท)', 'sTh')
+    xlCell('ราคากลาง (บาท)', 'sTh'),
+    xlCell('หมายเหตุ', 'sTh')
   ], 30));
 
   const dataStartRow = 7;
@@ -7015,17 +7383,21 @@ function exportExcelWorkbook() {
 
   activeRows.forEach((r, idx) => {
     const z = idx % 2 === 1 ? 'Z' : '';
-    const h = calcRowHeight(r.displayName, 46, 22, 18);
+    const h = Math.max(calcRowHeight(r.displayName, 44, 22, 18), calcRowHeight(r.note || '', 22, 22, 18));
+    const qtyOpts = (r.qtyFormula && String(r.qtyFormula).trim())
+      ? { type: 'Number', formula: r.qtyFormula }
+      : { type: 'Number' };
     pr1Rows.push(xlRow([
       xlCell(idx + 1, 'sTdCenter' + z, { type: 'Number' }),
       xlCell(r.displayName, 'sTdLeft' + z),
       xlCell(r.unit, 'sTdCenter' + z),
-      xlCell(round2(r.qty), 'sTdNum' + z, { type: 'Number' }),
+      xlCell(round2(r.qty), 'sTdNum' + z, qtyOpts),
       xlCell(round2(r.unitPrice), 'sTdNum' + z, { type: 'Number' }),
       xlCell(round2(r.cost), 'sTdNum' + z, { type: 'Number', formula: '=ROUND(RC[-2]*RC[-1],2)' }),
       xlCell(ff, 'sTdFF' + z, { type: 'Number', formula: `=R${totalRowIdx}C7` }),
       xlCell(round2(r.unitPriceFF), 'sTdNum' + z, { type: 'Number', formula: '=ROUND(RC[-3]*RC[-1],2)' }),
-      xlCell(round2(r.totalFF), 'sTdNumBold' + z, { type: 'Number', formula: '=ROUND(RC[-3]*RC[-2],2)' })
+      xlCell(round2(r.totalFF), 'sTdNumBold' + z, { type: 'Number', formula: '=ROUND(RC[-3]*RC[-2],2)' }),
+      xlCell(r.note || '', 'sTdLeft' + z)
     ], h));
   });
 
@@ -7037,19 +7409,21 @@ function exportExcelWorkbook() {
     xlCell(round2(directTotal), 'sTotNum', { type: 'Number', formula: sumCostFormula }),
     xlCell(ff, 'sTotFF', { type: 'Number' }),
     xlCell('', 'sTotLabel'),
-    xlCell(round2(grandTotal), 'sTotNum', { type: 'Number', formula: sumGrandFormula })
+    xlCell(round2(grandTotal), 'sTotNum', { type: 'Number', formula: sumGrandFormula }),
+    xlCell('', 'sTotLabel')
   ], 24));
 
   const adjustVal = getNum('adjustTotal', 0);
   pr1Rows.push(xlRow([
     xlCell('สรุปราคากลางสุทธิ (ปรับยอด)', 'sNetLabel', { mergeAcross: 7 }),
-    xlCell(round2(finalTotal), 'sNetNum', adjustVal > 0 ? { type: 'Number' } : { type: 'Number', formula: '=R[-1]C' })
+    xlCell(round2(finalTotal), 'sNetNum', adjustVal > 0 ? { type: 'Number' } : { type: 'Number', formula: '=R[-1]C' }),
+    xlCell('', 'sNetLabel')
   ], 26));
 
   pr1Rows.push(xlRow([
-    xlCell(`ตัวอักษร: ( ${bahtText(finalTotal)} )`, 'sBoldLeft', { mergeAcross: 8, formula: '="ตัวอักษร: ( " & BAHTTEXT(R[-1]C[8]) & " )"' })
+    xlCell(`ตัวอักษร: ( ${bahtText(finalTotal)} )`, 'sBoldLeft', { mergeAcross: 9, formula: '="ตัวอักษร: ( " & BAHTTEXT(R[-1]C[8]) & " )"' })
   ], 22));
-  pr1Rows.push(xlRow([xlCell(mocRef, 'sNoteLeft', { mergeAcross: 8 })], 19));
+  pr1Rows.push(xlRow([xlCell(mocRef, 'sNoteLeft', { mergeAcross: 9 })], 19));
   pr1Rows.push(xlRow([xlCell('', 'sPlain')], 14));
   pr1Rows.push(xlRow([
     xlCell('(ลงชื่อ)..............................................', 'sSig', { mergeAcross: 2 }),
@@ -7602,12 +7976,252 @@ function saveStaffList() {
 // ==================== 8. ระบบจัดเก็บแฟ้มโครงการ (สร้าง / แก้ไข / คัดลอก / ลบ) ====================
 let PROJECTS = [];
 let CURRENT_PROJECT_ID = null;
+let PROJECT_FILTER_MODE = 'all';
+
+const SEED_CSV_PROJECTS_20261130 = [{"ID": "PRJ-1789549190152-59", "ปีงบประมาณ": "2570", "เลขที่แบบ": "", "ชื่อโครงการ": "เพื่อจ่ายเป็นค่าก่อสร้างถนนหินคลุก บ้านบุกุดจอก หมูที่ 5 จากบริเวณบ้านนางสาวบังอร ค่ากระโทก ถึงไร่นายณรงค์ พลยุทธภูมิ", "เป้าหมาย": "ปริมาณงาน ก่อสร้างถนนหินคลุก ขนาดกว้าง 3 เมตร ยาว 500 เมตร หนา 0.15 เมตร หรือมีพื้นที่ดำเนินการไม่น้อยกว่า 1,500 ตารางเมตร ตามรูปแบบและรายการก่อสร้างเทศบาลตำบลหนองหัวแรต ที่ 11/2570", "วงเงินงบประมาณ": 500000, "สถานะ": "เตรียมโครงการ", "ผู้ควบคุมงาน": ""}, {"ID": "PRJ-1789549190152-57", "ปีงบประมาณ": "2570", "เลขที่แบบ": "", "ชื่อโครงการ": "โครงการก่อสร้างถนนหินคลุก บ้านหนองหวาย หมู่ที่ 14 จากบริเวณไร่นายวินัย จีนดอน ถึงนานางนารี แก้วกงพาน", "เป้าหมาย": "ปริมาณงาน ก่อสร้างถนนหินคลุก กว้าง 3 เมตร ยาว 200 เมตร หนา 0.15 เมตร หรือมีพื้นที่ไม่น้อยกว่า 600 ตารางเมตร ตามรูปแบบและรายการก่อสร้างเทศบาลตำบลหนองหัวแรต ที่ 10/2570", "วงเงินงบประมาณ": 150000, "สถานะ": "เตรียมโครงการ", "ผู้ควบคุมงาน": ""}, {"ID": "PRJ-1789549190152-844", "ปีงบประมาณ": "2570", "เลขที่แบบ": "", "ชื่อโครงการ": "โครงการปรับปรุงถนนคอนกรีตเสริมเหล็ก บ้านคลองสารเพชร หมู่ที่ 7 จากแยกซอยปรารถนา ถึงศูนย์การเรียนบ้านคลองสารเพชร", "เป้าหมาย": "ปริมาณงาน ปรับปรุงถนนคอนกรีตเสริมเหล็ก โดยเสริมผิวจราจรแอสฟัลท์คอนกรีต ขนาดกว้าง 5 เมตร ยาว 278 เมตร หนาเฉลี่ย 0.05 เมตร หรือมีพื้นที่ไม่น้อยกว่า 1,390 ตารางเมตร ตามรูปแบบและรายการก่อสร้างเทศบาลตำบลหนองหัวแรต ที่ 08/2570", "วงเงินงบประมาณ": 765000, "สถานะ": "เตรียมโครงการ", "ผู้ควบคุมงาน": ""}, {"ID": "PRJ-1789549190152-912", "ปีงบประมาณ": "2570", "เลขที่แบบ": "", "ชื่อโครงการ": "โครงการปรับปรุงถนนคอนกรีตเสริมเหล็ก บ้านหนองหัวแรต หมู่ที่ 6 จากบ้านนางทองใบ สัททานุ ถึงบ้านทรงไทย", "เป้าหมาย": "ปรับปรุงถนนคอนกรีตเสริมเหล็ก โดย เสริมผิวจราจรแอสฟัลท์คอนกรีต ขนาดกว้าง 4 เมตร ยาว 223 เมตร หนาเฉลี่ย 0.15 เมตร หรือมีพื้นที่ไม่น้อยกว่า 892 ตารางเมตร ตามรูปแบบและรายการก่อสร้างเทศบาลตำบลหนองหัวแรต ที่ 04/2570", "วงเงินงบประมาณ": 500000, "สถานะ": "เตรียมโครงการ", "ผู้ควบคุมงาน": "นายกิตติ พลแหลม"}];
+
+function parseCsvProjectRowToRecord(row) {
+  const rawId = String(row['ID'] || row['id'] || ('proj_' + Date.now() + '_' + Math.floor(Math.random()*1000))).trim();
+  const budgetYear = String(row['ปีงบประมาณ'] || '2570').trim();
+  let rawName = String(row['ชื่อโครงการ'] || '').replace(/\s+/g, ' ').trim();
+  if (!rawName) return null;
+  const target = String(row['เป้าหมาย'] || '').replace(/\s+/g, ' ').trim();
+  const budget = parseFloat(String(row['วงเงินงบประมาณ'] || '0').replace(/,/g, '')) || 0;
+  const statusStr = String(row['สถานะ'] || 'เตรียมโครงการ').trim();
+  const supervisor = String(row['ผู้ควบคุมงาน'] || '').trim();
+
+  // Extract drawingNo from เลขที่แบบ column or เป้าหมาย text
+  let drawingNo = String(row['เลขที่แบบ'] || '').trim();
+  if (!drawingNo) {
+    const mDraw = target.match(/ที่\s*(\d+\s*\/\s*\d{4})/);
+    if (mDraw) drawingNo = mDraw[1].replace(/\s+/g, '');
+  }
+
+  // Clean projectName & extract roadName / location
+  let cleanTitle = rawName.replace(/^เพื่อจ่ายเป็นค่า/, '').replace(/^โครงการ/, '').trim();
+  cleanTitle = cleanTitle.replace(/หมูที่/g, 'หมู่ที่');
+  let projectName = cleanTitle;
+  let roadName = cleanTitle;
+  let location = 'ตำบลหนองหัวแรต อำเภอหนองบุญมาก จังหวัดนครราชสีมา';
+
+  const idxFrom = cleanTitle.indexOf('จาก');
+  if (idxFrom > 0) {
+    projectName = cleanTitle.slice(0, idxFrom).trim();
+    roadName = cleanTitle.slice(idxFrom).trim();
+  }
+  const mLoc = cleanTitle.match(/(บ้าน[^\s]+(?:\s*หมู่ที่\s*\d+)?)/);
+  if (mLoc) {
+    location = mLoc[1].trim() + ' ตำบลหนองหัวแรต อำเภอหนองบุญมาก จังหวัดนครราชสีมา';
+  }
+
+  // Detect roadType from เป้าหมาย + ชื่อโครงการ
+  const combo = (target + ' ' + cleanTitle);
+  let roadType = 'concrete';
+  const isAsphaltOverlay = /แอสฟัลท์|ลาดยาง|asphalt/i.test(combo);
+  if (isAsphaltOverlay) roadType = 'asphalt';
+  else if (/หินคลุก/.test(combo)) roadType = 'crushed';
+  else if (/ลูกรัง|ถนนดิน/.test(combo)) roadType = 'earth';
+  else if (/คอนกรีต|คสล\./.test(combo)) roadType = 'concrete';
+
+  // Extract dimensions (กว้าง W, ยาว L, หนา T)
+  const mW = target.match(/กว้าง(?:เฉลี่ย)?\s*([\d.]+)/);
+  const mL = target.match(/ยาว(?:รวม)?\s*([\d.]+)/);
+  const mT = target.match(/หนา(?:เฉลี่ย)?\s*([\d.]+)/);
+  const W = mW ? parseFloat(mW[1]) : 4.0;
+  const L = mL ? parseFloat(mL[1]) : 200;
+  const T = mT ? parseFloat(mT[1]) : (roadType === 'asphalt' ? 0.05 : 0.15);
+
+  const inputs = {
+    projectName,
+    roadName,
+    location,
+    drawingNo: drawingNo || '-',
+    budgetYear: budgetYear || '2570',
+    orgName: 'เทศบาลตำบลหนองหัวแรต',
+    multiSecMode: 'single',
+    roadW: String(W),
+    roadL: String(L),
+    shoulderW: roadType === 'asphalt' && /คอนกรีตเสริมเหล็ก/.test(combo) ? '0' : '0.30',
+    adjustTotal: '0',
+    pipe30Len: '0',
+    pipe40Len: '0',
+    pipe60Len: '0',
+    pipe80Len: '0',
+    pipe100Len: '0'
+  };
+
+  if (roadType === 'crushed') {
+    inputs.crBaseT = String(T);
+    inputs.crSubbaseT = '0';
+    inputs.crFillH = '0';
+  } else if (roadType === 'asphalt') {
+    inputs.acSurfaceType = 'AC';
+    inputs.acThickCm = String(round2(T * 100));
+    if (/คอนกรีตเสริมเหล็ก|เสริมผิวจราจร|ปูทับ/.test(combo)) {
+      inputs.acCoatType = 'tack';
+      inputs.acCoatMat = 'crs2';
+      inputs.acCoatRate = '0.30';
+      inputs.acBaseT = '0';
+      inputs.acSubbaseT = '0';
+    } else {
+      inputs.acCoatType = 'prime_base';
+      inputs.acCoatMat = 'css1';
+      inputs.acCoatRate = '1.00';
+      inputs.acBaseT = '0.15';
+      inputs.acSubbaseT = '0.15';
+    }
+  } else if (roadType === 'concrete') {
+    inputs.roadT = String(T);
+    inputs.sandT = '0.05';
+  } else if (roadType === 'earth') {
+    inputs.earthLaterT = String(T);
+  }
+
+  if (supervisor) {
+    inputs.sigEstName = supervisor;
+  }
+
+  const isDone = /เสร็จ|เรียบร้อย|ส่งมอบ/.test(statusStr);
+  return {
+    id: rawId,
+    name: projectName,
+    roadName,
+    drawingNo: drawingNo || '-',
+    roadType,
+    budget,
+    finalTotal: budget,
+    targetDesc: target,
+    statusText: statusStr,
+    completed: isDone,
+    completedAt: isDone ? new Date().toLocaleString('th-TH') : '',
+    updatedAt: new Date().toLocaleString('th-TH'),
+    data: {
+      roadType,
+      inputs,
+      boq: getDefaultBoq(roadType)
+    }
+  };
+}
+
+function seedInitialCsvProjectsOnce() {
+  try {
+    if (localStorage.getItem('road_est_seeded_csv_20261130_v50') === '1') return;
+    let added = 0;
+    SEED_CSV_PROJECTS_20261130.forEach(row => {
+      const rec = parseCsvProjectRowToRecord(row);
+      if (rec && !PROJECTS.some(p => p.id === rec.id)) {
+        PROJECTS.push(rec);
+        added++;
+      }
+    });
+    if (added > 0) {
+      localStorage.setItem('road_est_projects_v6', JSON.stringify(PROJECTS));
+    }
+    localStorage.setItem('road_est_seeded_csv_20261130_v50', '1');
+  } catch (e) {}
+}
+
+function parseCSVTextToObjects(text) {
+  const rows = [];
+  let cur = '', row = [], inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], nxt = text[i + 1];
+    if (ch === '"') {
+      if (inQ && nxt === '"') { cur += '"'; i++; }
+      else inQ = !inQ;
+    } else if (ch === ',' && !inQ) {
+      row.push(cur); cur = '';
+    } else if ((ch === '\n' || ch === '\r') && !inQ) {
+      if (ch === '\r' && nxt === '\n') i++;
+      row.push(cur); cur = '';
+      if (row.some(c => c.trim() !== '')) rows.push(row);
+      row = [];
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur.length > 0 || row.length > 0) {
+    row.push(cur);
+    if (row.some(c => c.trim() !== '')) rows.push(row);
+  }
+  if (rows.length < 2) return [];
+  const headers = rows[0].map(h => h.replace(/^\uFEFF/, '').trim());
+  return rows.slice(1).map(r => {
+    const obj = {};
+    headers.forEach((h, idx) => { obj[h] = r[idx] !== undefined ? r[idx] : ''; });
+    return obj;
+  });
+}
+
+function handleImportProjectsCSV(evt) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const fname = (file.name || '').toLowerCase();
+  const processObjects = objs => {
+    let added = 0, updated = 0;
+    objs.forEach(obj => {
+      const rec = parseCsvProjectRowToRecord(obj);
+      if (!rec) return;
+      const existIdx = PROJECTS.findIndex(p => p.id === rec.id);
+      if (existIdx >= 0) {
+        rec.completed = PROJECTS[existIdx].completed;
+        rec.completedAt = PROJECTS[existIdx].completedAt || '';
+        PROJECTS[existIdx] = rec;
+        updated++;
+      } else {
+        PROJECTS.unshift(rec);
+        added++;
+      }
+    });
+    if (added + updated === 0) {
+      alert('ไม่พบข้อมูลโครงการที่สามารถนำเข้าได้ กรุณาตรวจสอบคอลัมน์ "ชื่อโครงการ" และ "เป้าหมาย"');
+      return;
+    }
+    persistProjectsStore();
+    updateActiveProjBanner();
+    if (getCloudUrl()) cloudPush(true);
+    alert(`นำเข้าโครงการจากไฟล์เรียบร้อยแล้ว! (เพิ่มใหม่ ${added} โครงการ, อัปเดต ${updated} โครงการ)`);
+  };
+
+  if (fname.endsWith('.xlsx') || fname.endsWith('.xls')) {
+    if (typeof XLSX === 'undefined') {
+      alert('ไม่สามารถโหลดตัวอ่าน Excel ได้ กรุณาใช้ไฟล์ .csv แทนครับ');
+      evt.target.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        const objs = XLSX.utils.sheet_to_json(ws, { defval: '' });
+        processObjects(objs);
+      } catch (err) {
+        alert('อ่านไฟล์ Excel ไม่สำเร็จ: ' + err.message);
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  } else {
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const objs = parseCSVTextToObjects(e.target.result);
+        processObjects(objs);
+      } catch (err) {
+        alert('อ่านไฟล์ CSV ไม่สำเร็จ: ' + err.message);
+      }
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+  evt.target.value = '';
+}
 
 function loadProjectsStore() {
   try {
     const raw = localStorage.getItem('road_est_projects_v6');
     if (raw) PROJECTS = JSON.parse(raw);
   } catch(e) { PROJECTS = []; }
+  seedInitialCsvProjectsOnce();
   renderProjectList();
 }
 
@@ -7618,16 +8232,72 @@ function persistProjectsStore() {
 
 function buildProjectRecord(id) {
   const data = collectData();
+  const existing = PROJECTS.find(p => p.id === id);
   return {
     id: id || ('proj_' + Date.now()),
     name: getStr('projectName', 'โครงการไม่มีชื่อ'),
     roadName: getStr('roadName', ''),
     drawingNo: getStr('drawingNo', '-'),
     roadType: CURRENT_ROAD_TYPE,
+    budget: existing ? (existing.budget || 0) : 0,
     finalTotal: lastState.finalTotal || 0,
+    targetDesc: existing ? (existing.targetDesc || '') : '',
+    completed: existing ? !!existing.completed : false,
+    completedAt: existing ? (existing.completedAt || '') : '',
     updatedAt: new Date().toLocaleString('th-TH'),
     data
   };
+}
+
+function toggleProjectDone(id, checked) {
+  const p = PROJECTS.find(x => x.id === id);
+  if (!p) return;
+  p.completed = !!checked;
+  p.completedAt = p.completed ? new Date().toLocaleString('th-TH') : '';
+  persistProjectsStore();
+  updateActiveProjBanner();
+  if (getCloudUrl()) cloudPush(true);
+}
+
+function setProjectFilter(mode) {
+  PROJECT_FILTER_MODE = mode;
+  ['pFilterAll', 'pFilterPending', 'pFilterDone'].forEach(bid => {
+    const el = document.getElementById(bid);
+    if (el) el.classList.remove('active');
+  });
+  const actId = mode === 'done' ? 'pFilterDone' : (mode === 'pending' ? 'pFilterPending' : 'pFilterAll');
+  const actEl = document.getElementById(actId);
+  if (actEl) actEl.classList.add('active');
+  renderProjectList();
+}
+
+function updateProjectProgressBars() {
+  const total = PROJECTS.length;
+  const done = PROJECTS.filter(p => p.completed).length;
+  const pend = total - done;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  const sumEl = document.getElementById('projProgressSummary');
+  if (sumEl) {
+    sumEl.textContent = total === 0
+      ? 'ยังไม่มีโครงการในแฟ้ม'
+      : (pct === 100
+        ? `✅ ดำเนินการเสร็จครบทุกโครงการแล้ว (${done} / ${total} โครงการ · 100%)`
+        : `ดำเนินการเสร็จแล้ว ${done} / ${total} โครงการ (${pct}%)`);
+  }
+  const fillEl = document.getElementById('projProgressFill');
+  if (fillEl) {
+    fillEl.style.width = pct + '%';
+    fillEl.textContent = pct >= 12 ? (pct + '%') : '';
+  }
+  const cAll = document.getElementById('cntAllProj'); if (cAll) cAll.textContent = total;
+  const cPend = document.getElementById('cntPendProj'); if (cPend) cPend.textContent = pend;
+  const cDone = document.getElementById('cntDoneProj'); if (cDone) cDone.textContent = done;
+
+  const topTxt = document.getElementById('topProjProgressTxt');
+  const topFill = document.getElementById('topProjProgressFill');
+  if (topTxt) topTxt.textContent = pct === 100 && total > 0 ? `✅ เสร็จครบ ${done}/${total} (100%)` : `📋 เสร็จแล้ว ${done}/${total} (${pct}%)`;
+  if (topFill) topFill.style.width = pct + '%';
 }
 
 function saveCurrentProject() {
@@ -7682,6 +8352,8 @@ function duplicateProject(id) {
   const copy = JSON.parse(JSON.stringify(p));
   copy.id = 'proj_' + Date.now();
   copy.name = copy.name + ' (สำเนา)';
+  copy.completed = false;
+  copy.completedAt = '';
   if (copy.data && copy.data.inputs) copy.data.inputs.projectName = copy.name;
   copy.updatedAt = new Date().toLocaleString('th-TH');
   PROJECTS.unshift(copy);
@@ -7696,6 +8368,7 @@ function deleteProject(id) {
   if (CURRENT_PROJECT_ID === id) CURRENT_PROJECT_ID = null;
   persistProjectsStore();
   updateActiveProjBanner();
+  if (getCloudUrl()) cloudPush(true);
 }
 
 function updateActiveProjBanner() {
@@ -7703,34 +8376,65 @@ function updateActiveProjBanner() {
   if (!banner) return;
   const p = PROJECTS.find(x => x.id === CURRENT_PROJECT_ID);
   if (p) {
-    banner.innerHTML = `📌 กำลังแก้ไขโครงการ: <strong>${p.name}</strong> (แบบเลขที่ ${p.drawingNo}) | บันทึกล่าสุด: ${p.updatedAt}`;
+    banner.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <span>📌 กำลังแก้ไขโครงการ: <strong>${p.name}</strong> (แบบเลขที่ ${p.drawingNo}) | บันทึกล่าสุด: ${p.updatedAt}</span>
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;color:${p.completed ? '#15803d' : '#92400e'};">
+        <input type="checkbox" class="proj-done-chk" ${p.completed ? 'checked' : ''} onchange="toggleProjectDone('${p.id}', this.checked)">
+        ${p.completed ? '✅ ดำเนินการเสร็จแล้ว' : 'ติ๊กเมื่อดำเนินการเสร็จแล้ว'}
+      </label>
+    </div>`;
   } else {
-    banner.innerHTML = '📌 กำลังทำงานบนโครงการใหม่ (ยังไม่ได้บันทึกเข้าแฟ้ม — กดปุ่ม <strong>💾 บันทึกโครงการ</strong> ด้านบนเพื่อจัดเก็บ)';
+    banner.innerHTML = '📌 กำลังทำงานบนโครงการใหม่ (ยังไม่ได้บันทึกเข้าแฟ้ม — กดปุ่ม <strong>💾 บันทึกทับโครงการปัจจุบัน</strong> ด้านบน หรือคลิก <strong>📂 แก้ไข</strong> จากตารางโครงการด้านล่าง)';
   }
 }
 
 function renderProjectList() {
+  updateProjectProgressBars();
   const tb = document.getElementById('projectListTbody');
   if (!tb) return;
-  if (PROJECTS.length === 0) {
-    tb.innerHTML = '<tr><td colspan="7" class="center" style="padding:18px;color:var(--muted);">ยังไม่มีโครงการที่จัดเก็บไว้ — กรอกข้อมูลในแท็บ 1 แล้วกดปุ่ม "💾 บันทึกโครงการ"</td></tr>';
+  const list = PROJECTS.filter(p => {
+    if (PROJECT_FILTER_MODE === 'done') return !!p.completed;
+    if (PROJECT_FILTER_MODE === 'pending') return !p.completed;
+    return true;
+  });
+  if (list.length === 0) {
+    tb.innerHTML = '<tr><td colspan="9" class="center" style="padding:18px;color:var(--muted);">ไม่พบโครงการในหมวดที่เลือก — กดปุ่ม "📥 นำเข้าโครงการจาก CSV / Excel กองช่าง" หรือบันทึกโครงการใหม่</td></tr>';
     return;
   }
-  tb.innerHTML = PROJECTS.map((p, i) => `
-    <tr style="${p.id===CURRENT_PROJECT_ID?'background:#fef9c3;':''}">
+  tb.innerHTML = list.map((p, i) => {
+    const isAct = p.id === CURRENT_PROJECT_ID;
+    const isDone = !!p.completed;
+    const rowCls = isDone ? 'proj-row-done' : '';
+    const rowSty = isAct ? 'outline:2px solid #f59e0b;background:#fef9c3;' : '';
+    const statusBadge = isDone
+      ? `<span class="badge badge-green">✅ ดำเนินการเสร็จแล้ว</span>${p.completedAt ? `<div style="font-size:12px;color:#15803d;margin-top:2px;">${p.completedAt}</div>` : ''}`
+      : `<span class="badge badge-amber">⏳ กำลังดำเนินการ</span>`;
+    const budgetSub = p.budget && p.budget !== p.finalTotal
+      ? `<div style="font-size:12.5px;color:var(--muted);">งบ ${fmt(p.budget, 0)} บ.</div>` : '';
+    return `
+    <tr class="${rowCls}" style="${rowSty}">
+      <td class="center">
+        <input type="checkbox" class="proj-done-chk" ${isDone ? 'checked' : ''} title="ติ๊กเมื่อดำเนินการโครงการนี้เสร็จแล้ว" onchange="toggleProjectDone('${p.id}', this.checked)">
+      </td>
       <td class="center">${i + 1}</td>
-      <td><strong>${p.name}</strong><br><small style="color:var(--muted);">${p.roadName || ''}</small></td>
-      <td class="center">${p.drawingNo || '-'}</td>
+      <td>
+        <strong class="proj-title-txt">${p.name}</strong>
+        <br><small style="color:var(--muted);">${p.roadName || ''}</small>
+        ${p.targetDesc ? `<div style="font-size:12.5px;color:#0f766e;margin-top:2px;">${p.targetDesc}</div>` : ''}
+      </td>
+      <td class="center"><strong>${p.drawingNo || '-'}</strong></td>
       <td class="center"><span class="badge badge-blue">${(ROAD_TYPE_META[p.roadType]||{label:p.roadType}).label}</span></td>
-      <td class="num" style="font-weight:700;color:var(--primary);">${fmt(p.finalTotal)}</td>
-      <td class="center" style="font-size:14px;">${p.updatedAt}</td>
+      <td class="num" style="font-weight:700;color:var(--primary);">${fmt(p.finalTotal)}${budgetSub}</td>
+      <td class="center">${statusBadge}</td>
+      <td class="center" style="font-size:13.5px;">${p.updatedAt}</td>
       <td class="center">
         <button type="button" class="btn btn-primary btn-sm" onclick="openProject('${p.id}')">📂 แก้ไข</button>
         <button type="button" class="btn btn-light btn-sm" onclick="duplicateProject('${p.id}')">📋 คัดลอก</button>
         <button type="button" class="btn btn-danger btn-sm" onclick="deleteProject('${p.id}')">🗑️ ลบ</button>
       </td>
     </tr>
-  `).join('');
+  `;
+  }).join('');
 }
 
 // ==================== 9. สำรองข้อมูลทั้งระบบ + ซิงก์ GitHub Gist ====================
@@ -10150,18 +10854,28 @@ window.addEventListener('DOMContentLoaded', () => {
   const dateEl = document.getElementById('estDate');
   if (dateEl) dateEl.valueAsDate = new Date();
 
+  let loadedDraft = false;
   try {
     const saved = localStorage.getItem('road_est_2569_v6_draft');
-    if (saved) { applyData(JSON.parse(saved)); return; }
+    if (saved) { applyData(JSON.parse(saved)); loadedDraft = true; }
   } catch (e) {}
 
-  toggleMultiSecUI();
-  renderLaborV809();
+  if (!loadedDraft) {
+    loadSavedA3Images();
+    toggleMultiSecUI();
+    renderLaborV809();
     renderMaterialTestsTable();
     const _tcEl = document.getElementById('testCost'); if (_tcEl && parseFloat(_tcEl.value) === 1320) _tcEl.value = getMaterialTestsTotal().toFixed(2);
-  renderMocTab();
-  recalcAll();
-  switchTab('tab-project');
+    renderMocTab();
+    recalcAll();
+    switchTab('tab-project');
+  }
+
+  // อัปเดตสถานะ Cloud และดึงข้อมูลล่าสุดจาก Google Drive Cloud อัตโนมัติเมื่อเปิดโปรแกรม
+  updateCloudUI();
+  if (getCloudUrl() && getCloudAutoPull()) {
+    cloudPull(true, true);
+  }
 });
 </script>
 </body>
