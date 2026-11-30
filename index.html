@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RoadEst 2569 Pro — ประมาณราคาถนน + แบบก่อสร้าง CAD A3 (ส่งออก Excel ชื่อโครงการ + บันทึกวันเวลาส่งออก) v44</title>
+<title>RoadEst 2569 Pro — ประมาณราคาถนน + แบบก่อสร้าง CAD A3 (8 ขั้นตอนหลัก) v49</title>
 <style>
   :root {
     --base-font: 19px;
@@ -2151,6 +2151,123 @@
     .doc-hide-print { display: none !important; }
   }
 
+
+  /* ==================== v47: COLORFUL HIGHWAY THEME TOP HEADER ==================== */
+  .workspace-header.road-hero-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    overflow: visible;
+    background: linear-gradient(112deg, #0f2557 0%, #1d4ed8 28%, #0d9488 64%, #ea580c 100%) !important;
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(90deg, #38bdf8 0%, #2dd4bf 35%, #facc15 70%, #fb923c 100%) 1;
+    padding: 12px 24px;
+    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.22);
+  }
+  body.theme-dark .workspace-header.road-hero-header {
+    background: linear-gradient(112deg, #09142c 0%, #1e3a8a 30%, #0f766e 66%, #c2410c 100%) !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  }
+  .header-road-art {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .header-road-art svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .workspace-header.road-hero-header .ws-brand-inline,
+  .workspace-header.road-hero-header .ws-actions {
+    position: relative;
+    z-index: 2;
+  }
+  .workspace-header.road-hero-header .brand-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #facc15 0%, #f97316 55%, #0ea5e9 100%);
+    border: 2px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .workspace-header.road-hero-header .ws-title {
+    color: #ffffff !important;
+    text-shadow: 0 2px 6px rgba(15, 23, 42, 0.45);
+    letter-spacing: 0.2px;
+  }
+  .workspace-header.road-hero-header .ws-brand-inline {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+  .workspace-header.road-hero-header .ws-brand-text {
+    min-width: 0;
+    flex: 1;
+  }
+  .workspace-header.road-hero-header .ws-app-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: calc(var(--base-font) - 5px);
+    font-weight: 700;
+    color: #fef08a;
+    background: rgba(15, 23, 42, 0.38);
+    border: 1px solid rgba(254, 240, 138, 0.45);
+    border-radius: 999px;
+    padding: 1px 11px;
+    margin-bottom: 3px;
+    letter-spacing: 0.2px;
+  }
+  .workspace-header.road-hero-header .ws-title {
+    font-size: calc(var(--base-font) + 2px);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .workspace-header.road-hero-header .ws-sub {
+    color: #fef9c3 !important;
+    text-shadow: 0 1px 3px rgba(15, 23, 42, 0.55);
+    font-weight: 600;
+    font-size: calc(var(--base-font) - 3px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .workspace-header.road-hero-header .ctrl-group {
+    background: rgba(15, 23, 42, 0.34) !important;
+    border: 1px solid rgba(255, 255, 255, 0.36) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .workspace-header.road-hero-header .ctrl-group select {
+    color: #ffffff !important;
+    background: transparent !important;
+  }
+  .workspace-header.road-hero-header .ctrl-group select option {
+    color: #0f172a;
+    background: #ffffff;
+  }
+  .workspace-header.road-hero-header .btn-outline {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.44) !important;
+    backdrop-filter: blur(6px);
+  }
+  .workspace-header.road-hero-header .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.28) !important;
+  }
+  .workspace-header.road-hero-header .btn-primary {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
 </style>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -2170,13 +2287,62 @@
 
 
 <div class="top-shell">
-  <!-- STICKY FULL-WIDTH TOP HEADER -->
-  <header class="workspace-header no-print">
+  <!-- STICKY FULL-WIDTH TOP HEADER (COLORFUL HIGHWAY THEME) -->
+  <header class="workspace-header road-hero-header no-print">
+    <div class="header-road-art" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hdrSunGlow" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+            <stop offset="50%" stop-color="#facc15" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#fb923c" stop-opacity="0.32"/>
+          </linearGradient>
+          <linearGradient id="hdrAsphalt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0f172a" stop-opacity="0.30"/>
+            <stop offset="100%" stop-color="#020617" stop-opacity="0.62"/>
+          </linearGradient>
+        </defs>
+        <!-- Scenic Sunset & Hills -->
+        <circle cx="1090" cy="24" r="56" fill="#fde047" opacity="0.22"/>
+        <circle cx="1090" cy="24" r="32" fill="#fef08a" opacity="0.28"/>
+        <path d="M0,120 L0,82 Q190,46 410,74 T860,64 T1240,56 L1440,72 L1440,120 Z" fill="url(#hdrSunGlow)"/>
+        <!-- Highway Bridge Pillars Silhouette -->
+        <g opacity="0.20" stroke="#ffffff" stroke-width="2" fill="none">
+          <path d="M520,62 Q690,42 870,58"/>
+          <line x1="560" y1="58" x2="560" y2="105"/>
+          <line x1="650" y1="51" x2="650" y2="105"/>
+          <line x1="740" y1="51" x2="740" y2="105"/>
+          <line x1="830" y1="57" x2="830" y2="105"/>
+        </g>
+        <!-- Perspective Sweeping Highway Road -->
+        <path d="M460,120 C610,92 780,78 1060,68 L1135,68 C945,86 845,102 765,120 Z" fill="url(#hdrAsphalt)"/>
+        <!-- White Road Edge Lines -->
+        <path d="M468,120 C616,93 786,79 1062,69" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.65"/>
+        <path d="M754,120 C836,102 938,86 1130,69" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.65"/>
+        <!-- Yellow Dashed Centerline -->
+        <path d="M610,120 C735,96 865,83 1096,69" fill="none" stroke="#facc15" stroke-width="3.2" stroke-dasharray="18 12" stroke-linecap="round" opacity="0.9"/>
+        <!-- Colorful Road Chevron Accents on Left -->
+        <g opacity="0.22" fill="#facc15">
+          <polygon points="18,108 32,96 42,96 28,108 42,120 32,120"/>
+          <polygon points="40,108 54,96 64,96 50,108 64,120 54,120"/>
+        </g>
+      </svg>
+    </div>
     <div class="ws-brand-inline">
-      <div class="brand-logo">🛣️</div>
-      <div>
-        <h1 class="ws-title" id="pageTitleHeading">1. ข้อมูลโครงการและโครงสร้างถนน</h1>
-        <div class="ws-sub" id="topMocBadge">RoadEst 2569 · ประมาณราคางานถนน 4 ประเภท · Factor F ว 481/69 · ค่าแรง ว 809/68</div>
+      <div class="brand-logo" title="งานวิศวกรรมทาง RoadEst 2569">
+        <svg viewBox="0 0 40 40" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13,5 L27,5 L36,35 L4,35 Z" fill="#0f172a"/>
+          <path d="M14.5,6 L7,34" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M25.5,6 L33,34" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="20" y1="8" x2="20" y2="14" stroke="#facc15" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="20" y1="18" x2="20" y2="25" stroke="#facc15" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="20" y1="29" x2="20" y2="34" stroke="#facc15" stroke-width="3.0" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="ws-brand-text">
+        <div class="ws-app-badge" id="topAppBadge">RoadEst 2569 Pro · โปรแกรมประมาณราคางานถนน &amp; แบบก่อสร้าง CAD A3</div>
+        <h1 class="ws-title" id="pageTitleHeading">โครงการก่อสร้างถนนคอนกรีตเสริมเหล็ก</h1>
+        <div class="ws-sub" id="topRoadSubtitle">สายทาง: จากบ้านหนองหัวแรต หมู่ที่ 6 ถึงบ้านหนองหิน หมู่ที่ 10 ต.หนองหัวแรต อ.หนองบุญมาก จ.นครราชสีมา</div>
       </div>
     </div>
 
@@ -2240,9 +2406,6 @@
       </button>
       <button type="button" class="tab-btn" data-tab="tab-drawing" data-title="8. แบบงานก่อสร้าง CAD A3 ตรงสเกล (ตารางเปล่า + ป้าย 1.2×2.4 ม. สีน้ำเงิน)" onclick="switchTab('tab-drawing', this)">
         <span class="pill-num">8</span><span>แบบ A3</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="tab-docs" data-title="9. บันทึกข้อความขออนุมัติกำหนดราคากลาง" onclick="switchTab('tab-docs', this)">
-        <span class="pill-num">9</span><span>บันทึกข้อความ</span>
       </button>
     </div>
     <div class="pill-nav-group">
@@ -2386,7 +2549,7 @@
     <div class="section-title" style="margin-top:24px;">🌐 คู่มือการนำโปรแกรมนี้ขึ้นเว็บฟรี (GitHub Pages / Google Sites)</div>
     <div class="note-box" style="background:#f8fafc;border-color:#cbd5e1;">
       <strong>วิธีขึ้นเว็บผ่าน GitHub Pages (ใช้งานได้ทั้งคอมพิวเตอร์และ iPhone ฟรี 100%):</strong><br>
-      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v44.html</code> เป็น <strong><code>index.html</code></strong><br>
+      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v49.html</code> เป็น <strong><code>index.html</code></strong><br>
       2. เข้าเว็บ GitHub สร้าง Repository ใหม่ (เช่น <code>road-estimator-2569</code>) แล้วอัปโหลดไฟล์ <code>index.html</code> เข้าไป<br>
       3. ไปที่เมนู <strong>Settings → Pages → Branch: main → กด Save</strong> รอ 1 นาที จะได้ลิงก์เว็บใช้งานทันที (และสามารถนำลิงก์ไปฝังใน <strong>Google Sites</strong> ด้วยเมนู <em>Embed → By URL</em> ได้เช่นกัน)
     </div>
@@ -2791,7 +2954,28 @@
         <div class="field"><label>ท่อ คสล. Ø 0.60 ม. ชั้น 3 (ม.)</label><input type="number" step="1" id="pipe60Len" value="0" oninput="recalcAll()"></div>
         <div class="field"><label>ท่อ คสล. Ø 0.80 ม. ชั้น 3 (ม.)</label><input type="number" step="1" id="pipe80Len" value="0" oninput="recalcAll()"></div>
         <div class="field"><label>ท่อ คสล. Ø 1.00 ม. ชั้น 3 (ม.)</label><input type="number" step="1" id="pipe100Len" value="0" oninput="recalcAll()"></div>
-        <div class="field"><label>แผ่นพื้นสำเร็จรูปรองพื้นงานวางท่อ (ตร.ม.)</label><input type="number" step="0.5" id="pipeSlabArea" value="0" oninput="recalcAll()"></div>
+        <div class="field">
+          <label style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+            <span>แผ่นพื้นสำเร็จรูปรองใต้ท่อ (ตร.ม.)</span>
+            <button type="button" class="btn btn-light btn-sm" style="padding:1px 6px;font-size:12.5px;" onclick="autoFillPipeSlab()">📐 คำนวณตามท่อ</button>
+          </label>
+          <input type="number" step="0.5" id="pipeSlabArea" value="0" oninput="recalcAll()">
+        </div>
+        <div class="field">
+          <label>ความลึกในการวางท่อ (ดินกลบหลังท่อ)</label>
+          <select id="pipeDepthMode" onchange="recalcAll()">
+            <option value="variable" selected>แปรผันตามสภาพพื้นที่จริง</option>
+            <option value="fixed">กำหนดความลึกดินกลบคงที่ (ม.)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>ดินกลบหลังท่อเฉลี่ย (ม. · ใช้คำนวณขุดดิน)</label>
+          <input type="number" step="0.05" min="0.20" id="pipeCoverDepth" value="0.40" oninput="recalcAll()">
+        </div>
+        <div class="field">
+          <label>ข้อความความลึกวางท่อในแบบ A3</label>
+          <input type="text" id="pipeDepthLabel" value="แปรผันตามสภาพพื้นที่" oninput="renderA3Drawings()">
+        </div>
         <div class="field"><label>รางระบายน้ำ คสล. รูปตัวยู (U-Ditch) ยาว (ม.)</label><input type="number" step="1" id="uditchLen" value="0" oninput="recalcAll()"></div>
         <div class="field">
           <label>ขนาดรางตัวยู (กว้าง×ลึก ภายใน)</label>
@@ -3556,12 +3740,20 @@
             </select>
           </div>
           <div class="field">
-            <label>🗺️ อัปโหลดภาพแผนที่สังเขป (Google Earth / Maps)</label>
+            <label style="display:flex;justify-content:space-between;align-items:center;">
+              <span>🗺️ ภาพแผนที่สังเขป (บันทึกอัตโนมัติ)</span>
+              <button type="button" class="btn btn-danger btn-sm" id="btnClearA3Map" style="display:none;padding:1px 7px;font-size:12px;" onclick="clearA3Image('map')">🗑️ ลบรูป</button>
+            </label>
             <input type="file" id="a3MapUpload" accept="image/*" onchange="handleA3ImageUpload(event, 'map')" style="padding:5px;">
+            <small id="a3MapStatus" style="font-size:13px;color:var(--muted);">ยังไม่ได้อัปโหลดภาพแผนที่</small>
           </div>
           <div class="field">
-            <label>🏛️ อัปโหลดรูปตราเทศบาล (ถ้าไม่ใส่จะใช้ตรา SVG)</label>
+            <label style="display:flex;justify-content:space-between;align-items:center;">
+              <span>🏛️ รูปตราเทศบาล (บันทึกอัตโนมัติ)</span>
+              <button type="button" class="btn btn-danger btn-sm" id="btnClearA3Logo" style="display:none;padding:1px 7px;font-size:12px;" onclick="clearA3Image('logo')">🗑️ ลบรูป</button>
+            </label>
             <input type="file" id="a3LogoUpload" accept="image/*" onchange="handleA3ImageUpload(event, 'logo')" style="padding:5px;">
+            <small id="a3LogoStatus" style="font-size:13px;color:var(--muted);">ใช้ตราเทศบาล SVG มาตรฐาน</small>
           </div>
         </div>
 
@@ -3624,26 +3816,6 @@
     </div>
 
     <div class="a3-viewport" id="a3Viewport"></div>
-  </div>
-
-  <!-- TAB 9: บันทึกข้อความขออนุมัติกำหนดราคากลาง -->
-  <div id="tab-docs" class="panel">
-    <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-      <strong style="color:var(--primary);">🏛️ บันทึกข้อความขออนุมัติกำหนดราคากลาง (แบบราชการพร้อมตราครุฑ)</strong>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary" onclick="printOfficialDoc()">🖨️ พิมพ์บันทึกข้อความ (A4)</button>
-        <button type="button" class="btn btn-blue" onclick="exportOfficialWordDoc()">📘 ส่งออก Word (บันทึกข้อความ .doc)</button>
-      </div>
-    </div>
-
-    <div class="no-print grid-3" style="background:var(--surface-subtle);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:16px;">
-      <div class="field"><label>เลขที่หนังสือ (บันทึกข้อความ)</label><input type="text" id="docBookNo" value="นม ๕๕๕๐๓/............" oninput="renderOfficialDocs()"></div>
-      <div class="field"><label>เบอร์โทรศัพท์หน่วยงาน</label><input type="text" id="docOrgPhone" value="๐๔๔-๓๓๐๗๓๙" oninput="renderOfficialDocs()"></div>
-      <div class="field"><label>คำสั่งแต่งตั้งคณะกรรมการฯ ที่ / ลว.</label><input type="text" id="docOrderRef" value="ตามคำสั่งเทศบาลตำบลหนองหัวแรต" oninput="renderOfficialDocs()"></div>
-    </div>
-
-    <!-- บันทึกข้อความขออนุมัติราคากลาง -->
-    <div id="docMemoSheet" class="memo-sheet"></div>
   </div>
 
   <!-- STEP FOOTER NAVIGATION -->
@@ -5058,6 +5230,20 @@ function applyAptMarkingPreset(mode) {
   recalcAll();
 }
 
+function autoFillPipeSlab() {
+  const specs = [
+    { id: 'pipe30Len',  w: 0.70 },
+    { id: 'pipe40Len',  w: 0.80 },
+    { id: 'pipe60Len',  w: 1.00 },
+    { id: 'pipe80Len',  w: 1.20 },
+    { id: 'pipe100Len', w: 1.40 }
+  ];
+  let area = 0;
+  specs.forEach(s => { area += getNum(s.id, 0) * s.w; });
+  const el = document.getElementById('pipeSlabArea');
+  if (el) { el.value = round2(area).toFixed(2); recalcAll(); }
+}
+
 function onAcCoatTypeChange() {
   const ct = getStr('acCoatType', 'prime_base');
   const matEl = document.getElementById('acCoatMat');
@@ -5075,8 +5261,26 @@ function onAcCoatTypeChange() {
   recalcAll();
 }
 
+function updateTopHeaderProjectInfo() {
+  const proj = (getStr('projectName', '') || '').trim();
+  const road = (getStr('roadName', '') || '').trim();
+  const drawNo = (getStr('drawingNo', '') || '').trim();
+  const hEl = document.getElementById('pageTitleHeading');
+  const sEl = document.getElementById('topRoadSubtitle');
+  if (hEl) {
+    const projDisplay = proj ? (proj.startsWith('โครงการ') ? proj : 'โครงการ' + proj) : 'ยังไม่ระบุชื่อโครงการ';
+    hEl.textContent = projDisplay + (drawNo ? ` (แบบเลขที่ ${drawNo})` : '');
+    hEl.title = hEl.textContent;
+  }
+  if (sEl) {
+    sEl.textContent = road ? ('สายทาง: ' + road) : 'สายทาง: (ยังไม่ระบุชื่อสายทาง)';
+    sEl.title = sEl.textContent;
+  }
+}
+
 function recalcAll() {
   try {
+    updateTopHeaderProjectInfo();
     const fuel = getNum('fuelPrice', 39.61);
     const provIdx = parseInt(getStr('province', '0'), 10) || 0;
     const prov = PROVINCES[provIdx] || PROVINCES[0];
@@ -5598,15 +5802,20 @@ function recalcAll() {
     uc.tfCrosswalk  = { val: 2068.00,  desc: 'งานตีเส้นทางม้าลายสีเทอร์โมพลาสติกสะท้อนแสง' };
     uc.tfFlashLight = { val: 12300.00, desc: 'ชุดไฟกะพริบเตือนพลังงานแสงอาทิตย์ (Solar Cell) พร้อมเสาและฐานราก' };
 
-    // ท่อระบายน้ำ คสล. 5 ขนาด (อ้างอิง มอก.128-2529)
+    // ท่อระบายน้ำ คสล. 5 ขนาด (อ้างอิง มอก.128-2529 · ความลึกวางท่อแปรผันตาม pipeCoverDepth)
+    const pipeCoverD = Math.max(0.20, getNum('pipeCoverDepth', 0.40));
+    const hasPipeSlab = getNum('pipeSlabArea', 0) > 0;
+    const pipeBedT = hasPipeSlab ? 0.10 : 0.05; // ทราย 0.05 ม. (+ แผ่นพื้นสำเร็จรูป 0.05 ม.)
     [
-      { id: 'pipe30',  label: 'Ø 0.30 ม.', dig: 1.12, sandW: 1.40, lay: 215 },
-      { id: 'pipe40',  label: 'Ø 0.40 ม.', dig: 1.40, sandW: 1.52, lay: 260 },
-      { id: 'pipe60',  label: 'Ø 0.60 ม.', dig: 2.36, sandW: 1.75, lay: 350 },
-      { id: 'pipe80',  label: 'Ø 0.80 ม.', dig: 3.76, sandW: 1.99, lay: 480 },
-      { id: 'pipe100', label: 'Ø 1.00 ม.', dig: 5.15, sandW: 2.22, lay: 620 }
+      { id: 'pipe30',  label: 'Ø 0.30 ม.', doM: 0.38, sandW: 0.98, lay: 215 },
+      { id: 'pipe40',  label: 'Ø 0.40 ม.', doM: 0.50, sandW: 1.10, lay: 260 },
+      { id: 'pipe60',  label: 'Ø 0.60 ม.', doM: 0.72, sandW: 1.32, lay: 350 },
+      { id: 'pipe80',  label: 'Ø 0.80 ม.', doM: 0.96, sandW: 1.56, lay: 480 },
+      { id: 'pipe100', label: 'Ø 1.00 ม.', doM: 1.20, sandW: 1.80, lay: 620 }
     ].forEach(ps => {
-      const digC = round2(ps.dig * op.pipeDig);
+      const trenchH = round2(pipeCoverD + ps.doM + pipeBedT);
+      const digVol = round2(ps.sandW * trenchH);
+      const digC = round2(digVol * op.pipeDig);
       const sandVol = round2(0.05 * ps.sandW);
       const sandC = round2(sandVol * (matMap.sand.total + getLabor('sandBed')));
       const pC = matMap[ps.id].price;
@@ -5614,7 +5823,7 @@ function recalcAll() {
       const tot = round2(digC + pC + pTrans + sandC + ps.lay);
       uc[ps.id] = {
         val: tot,
-        desc: `1) ขุดดิน ${ps.dig} ลบ.ม. × ${fmt(op.pipeDig)} = ${fmt(digC)} | 2) ค่าท่อ ${ps.label} = ${fmt(pC)} | 3) ค่าขนส่งท่อ = ${fmt(pTrans)} | 4) ทรายรองพื้น ${sandVol} ลบ.ม. = ${fmt(sandC)} | 5) ค่าแรงวางท่อ/ยาแนว = ${fmt(ps.lay)}`
+        desc: `1) ขุดดินร่องท่อ (${ps.sandW.toFixed(2)}×ลึก ${trenchH.toFixed(2)} ม. = ${digVol} ลบ.ม.) × ${fmt(op.pipeDig)} = ${fmt(digC)} | 2) ค่าท่อ ${ps.label} = ${fmt(pC)} | 3) ค่าขนส่งท่อ = ${fmt(pTrans)} | 4) ทรายรองพื้น ${sandVol} ลบ.ม. = ${fmt(sandC)} | 5) ค่าแรงวางท่อ/ยาแนว = ${fmt(ps.lay)}`
       };
     });
 
@@ -6018,7 +6227,6 @@ function recalcAll() {
     };
     renderLiveCrossSection();
     renderA3Drawings();
-    renderOfficialDocs();
 
     const sb = document.getElementById('statusBar');
     sb.classList.remove('err');
@@ -6481,8 +6689,7 @@ const WORKFLOW_STEPS = [
   { id: 'tab-factorf',   label: '5. ตาราง Factor F งานทาง' },
   { id: 'tab-pr1',       label: '6. แบบสรุปราคากลาง ปร.1 (BOQ)' },
   { id: 'tab-pr5',       label: '7. แบบสรุป ปร.5(1) และ ปร.5(2)' },
-  { id: 'tab-drawing',   label: '8. แบบงานก่อสร้าง A3 ตรงสเกลเป๊ะ' },
-  { id: 'tab-docs',      label: '9. บันทึกข้อความขออนุมัติกำหนดราคากลาง' }
+  { id: 'tab-drawing',   label: '8. แบบงานก่อสร้าง A3 ตรงสเกลเป๊ะ' }
 ];
 
 function toggleMobileSidebar() {
@@ -6508,9 +6715,7 @@ function switchTab(id, btn) {
   const navBtn = document.querySelector(`#pillNavBar .tab-btn[data-tab="${id}"]`) || btn;
   if (navBtn) {
     navBtn.classList.add('active');
-    const titleTxt = navBtn.getAttribute('data-title');
-    const hEl = document.getElementById('pageTitleHeading');
-    if (hEl && titleTxt) hEl.textContent = titleTxt;
+    updateTopHeaderProjectInfo();
   }
 
   // Update Step Footer Bar
@@ -6616,16 +6821,15 @@ function printActiveReport() {
   const active = document.querySelector('.panel.active');
   if (!active) return;
   if (active.id === 'tab-drawing') printA3Drawings('all');
-  else if (active.id === 'tab-docs') printOfficialDoc();
   else printSection(active.id);
 }
 
 function collectData() {
   const inputs = {};
-  document.querySelectorAll('#tab-project input, #tab-project select, #concMode, #testCost, #adjustTotal, #tab-drawing input[type="text"], #tab-drawing select, #tab-docs input').forEach(el => {
+  document.querySelectorAll('#tab-project input, #tab-project select, #concMode, #testCost, #adjustTotal, #tab-drawing input[type="text"], #tab-drawing select').forEach(el => {
     if (el.id) inputs[el.id] = el.value;
   });
-  return { roadType: CURRENT_ROAD_TYPE, inputs, materials: MATERIALS, boq: BOQ_ITEMS, moc: MOC_DATA, laborV809: LABOR_V809, materialTests: MATERIAL_TESTS, roadSections: ROAD_SECTIONS, a3Signatories: A3_SIGNATORIES };
+  return { roadType: CURRENT_ROAD_TYPE, inputs, materials: MATERIALS, boq: BOQ_ITEMS, moc: MOC_DATA, laborV809: LABOR_V809, materialTests: MATERIAL_TESTS, roadSections: ROAD_SECTIONS, a3Signatories: A3_SIGNATORIES, a3MapDataUrl: A3_MAP_DATAURL, a3LogoDataUrl: A3_LOGO_DATAURL };
 }
 
 function applyData(data) {
@@ -6660,8 +6864,12 @@ function applyData(data) {
   if (Array.isArray(data.materialTests)) { MATERIAL_TESTS = mergeMissingMaterialTests(data.materialTests); renderMaterialTestsTable(); }
   if (Array.isArray(data.roadSections) && data.roadSections.length > 0) { ROAD_SECTIONS = data.roadSections; }
   if (Array.isArray(data.a3Signatories) && data.a3Signatories.length > 0) { A3_SIGNATORIES = data.a3Signatories; saveA3Signatories(); }
+  if (typeof data.a3MapDataUrl === 'string' && data.a3MapDataUrl) { A3_MAP_DATAURL = data.a3MapDataUrl; }
+  if (typeof data.a3LogoDataUrl === 'string' && data.a3LogoDataUrl) { A3_LOGO_DATAURL = data.a3LogoDataUrl; }
+  loadSavedA3Images();
   renderA3SignatoryEditor();
   toggleMultiSecUI();
+  loadSavedA3Images();
   toggleMultiSecUI();
   renderLaborV809();
   renderA3SignatoryEditor();
@@ -8139,14 +8347,110 @@ function downloadCrossSectionSVG() {
   a.click();
 }
 
+const A3_MAP_STORAGE_KEY = 'road_est_a3_map_v46';
+const A3_LOGO_STORAGE_KEY = 'road_est_a3_logo_v46';
+
+function updateA3ImageStatusUI() {
+  const mSt = document.getElementById('a3MapStatus');
+  const mBtn = document.getElementById('btnClearA3Map');
+  if (mSt) {
+    mSt.textContent = A3_MAP_DATAURL ? '✅ บันทึกภาพแผนที่ไว้ในเครื่องแล้ว' : 'ยังไม่ได้อัปโหลดภาพแผนที่';
+    mSt.style.color = A3_MAP_DATAURL ? '#15803d' : 'var(--muted)';
+  }
+  if (mBtn) mBtn.style.display = A3_MAP_DATAURL ? 'inline-flex' : 'none';
+
+  const lSt = document.getElementById('a3LogoStatus');
+  const lBtn = document.getElementById('btnClearA3Logo');
+  if (lSt) {
+    lSt.textContent = A3_LOGO_DATAURL ? '✅ บันทึกรูปตราเทศบาลไว้ในเครื่องแล้ว' : 'ใช้ตราเทศบาล SVG มาตรฐาน';
+    lSt.style.color = A3_LOGO_DATAURL ? '#15803d' : 'var(--muted)';
+  }
+  if (lBtn) lBtn.style.display = A3_LOGO_DATAURL ? 'inline-flex' : 'none';
+}
+
+function saveA3ImageToStorage(kind, dataUrl) {
+  const key = kind === 'map' ? A3_MAP_STORAGE_KEY : A3_LOGO_STORAGE_KEY;
+  try {
+    if (dataUrl) localStorage.setItem(key, dataUrl);
+    else localStorage.removeItem(key);
+  } catch (e) {
+    console.warn('localStorage image quota warning:', e);
+  }
+  try {
+    localStorage.setItem('road_est_2569_v6_draft', JSON.stringify(collectData()));
+  } catch (e) {}
+  updateA3ImageStatusUI();
+}
+
+function loadSavedA3Images() {
+  try {
+    if (!A3_MAP_DATAURL) {
+      const sm = localStorage.getItem(A3_MAP_STORAGE_KEY);
+      if (sm) A3_MAP_DATAURL = sm;
+    }
+    if (!A3_LOGO_DATAURL) {
+      const sl = localStorage.getItem(A3_LOGO_STORAGE_KEY);
+      if (sl) A3_LOGO_DATAURL = sl;
+    }
+  } catch (e) {}
+  updateA3ImageStatusUI();
+}
+
+function clearA3Image(kind) {
+  if (kind === 'map') {
+    A3_MAP_DATAURL = '';
+    const inp = document.getElementById('a3MapUpload');
+    if (inp) inp.value = '';
+  } else {
+    A3_LOGO_DATAURL = '';
+    const inp = document.getElementById('a3LogoUpload');
+    if (inp) inp.value = '';
+  }
+  saveA3ImageToStorage(kind, '');
+  renderA3Drawings();
+}
+
+function compressImageDataUrl(dataUrl, maxW, asPng, cb) {
+  const img = new Image();
+  img.onload = () => {
+    let w = img.width, h = img.height;
+    if (w > maxW) {
+      h = Math.round(h * (maxW / w));
+      w = maxW;
+    }
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d');
+    if (!asPng) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+    }
+    ctx.drawImage(img, 0, 0, w, h);
+    try {
+      const out = asPng ? cv.toDataURL('image/png') : cv.toDataURL('image/jpeg', 0.82);
+      cb(out);
+    } catch (err) {
+      cb(dataUrl);
+    }
+  };
+  img.onerror = () => cb(dataUrl);
+  img.src = dataUrl;
+}
+
 function handleA3ImageUpload(evt, kind) {
   const file = evt.target.files[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = e => {
-    if (kind === 'map') A3_MAP_DATAURL = e.target.result;
-    else A3_LOGO_DATAURL = e.target.result;
-    renderA3Drawings();
+    const isLogo = (kind === 'logo');
+    compressImageDataUrl(e.target.result, isLogo ? 480 : 1500, isLogo, compressed => {
+      if (kind === 'map') A3_MAP_DATAURL = compressed;
+      else A3_LOGO_DATAURL = compressed;
+      saveA3ImageToStorage(kind, compressed);
+      renderA3Drawings();
+      const stEl = document.getElementById('statusText');
+      if (stEl) stEl.textContent = isLogo ? '💾 บันทึกรูปตราเทศบาลเรียบร้อยแล้ว' : '💾 บันทึกภาพแผนที่สังเขปเรียบร้อยแล้ว';
+    });
   };
   reader.readAsDataURL(file);
 }
@@ -8692,16 +8996,30 @@ function buildAsphaltMarkingPlanSVG(st) {
 }
 
 function buildDrainageDetailsSVGs(st) {
+  const pr1Active = (st.computedRows || []).filter(r => r.enabled !== false && (r.qty || 0) > 0);
+  const pr1QtyById = id => {
+    const row = pr1Active.find(r => r.id === id || r.autoKey === id);
+    return row ? (row.qty || 0) : 0;
+  };
   const activePipes = [
-    { dia: '0.30', len: getNum('pipe30Len', 0) },
-    { dia: '0.40', len: getNum('pipe40Len', 0) },
-    { dia: '0.60', len: getNum('pipe60Len', 0) },
-    { dia: '0.80', len: getNum('pipe80Len', 0) },
-    { dia: '1.00', len: getNum('pipe100Len', 0) }
+    { dia: '0.30', len: pr1QtyById('pipe30') },
+    { dia: '0.40', len: pr1QtyById('pipe40') },
+    { dia: '0.60', len: pr1QtyById('pipe60') },
+    { dia: '0.80', len: pr1QtyById('pipe80') },
+    { dia: '1.00', len: pr1QtyById('pipe100') }
   ].filter(p => p.len > 0);
-  const pipeLabel = activePipes.length > 0 ? activePipes.map(p => `Ø ${p.dia} ม.`).join(', ') : 'Ø 0.60 ม.';
-  const mainPipeDia = activePipes.length > 0 ? activePipes[0].dia : '0.60';
-  const hasSlab = getNum('pipeSlabArea', 0) > 0;
+  const pipeLabel = activePipes.length > 0 ? activePipes.map(p => `Ø ${p.dia} ม. (ยาว ${fmt(p.len, 0)} ม.)`).join(', ') : 'Ø 0.30 ม.';
+  const mainPipeDia = activePipes.length > 0 ? activePipes[0].dia : '0.30';
+  const slabQtyPr1 = pr1QtyById('pipeSlab');
+  const hasSlab = true; // แสดงแผ่นพื้นสำเร็จรูปใต้ท่อในแบบขยายเสมอ (พร้อมระบุปริมาณเมื่อมีใน ปร.1)
+  const pipeDepthMode = getStr('pipeDepthMode', 'variable');
+  const pipeCoverD = Math.max(0.20, getNum('pipeCoverDepth', 0.40));
+  const pipeDepthLbl = getStr('pipeDepthLabel', 'แปรผันตามสภาพพื้นที่').trim() || 'แปรผันตามสภาพพื้นที่';
+  const coverDimTxt = pipeDepthMode === 'variable' ? `ดินกลบแปรผัน (≥${Number(pipeCoverD.toFixed(2))})` : `ดินกลบ ${pipeCoverD.toFixed(2)} ม.`;
+  const totalDepthTxt = pipeDepthMode === 'variable' ? 'ลึกแปรผัน (H)' : `ลึก ${(pipeCoverD + parseFloat(mainPipeDia) + 0.18).toFixed(2)} ม.`;
+  const slabCalloutTitle = slabQtyPr1 > 0
+    ? `แผ่นพื้นสำเร็จรูป คสล. หนา 0.05 ม. (${fmt(slabQtyPr1)} ตร.ม.)`
+    : 'แผ่นพื้นสำเร็จรูป คสล. หนา 0.05 ม. รองใต้ท่อ';
 
   // ==================== 1) PIPE TRENCH CROSS-SECTION (DOH DS-101 / DRR STANDARD) ====================
   const pipeSvg = `<svg viewBox="0 0 186 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;font-family:'TH Sarabun New','Sarabun',sans-serif;">
@@ -8718,9 +9036,10 @@ function buildDrainageDetailsSVGs(st) {
     <line x1="46" y1="45" x2="102" y2="45" stroke="#475569" stroke-width="0.22" stroke-dasharray="2.5,1.5"/>
     <line x1="46" y1="52" x2="102" y2="52" stroke="#475569" stroke-width="0.22" stroke-dasharray="2.5,1.5"/>
 
-    <!-- Bedding Layer: Sand (and Precast Plank if enabled) -->
-    <rect x="46" y="87" width="56" height="8" fill="url(#dp_cad_sand)" stroke="#000" stroke-width="0.45"/>
-    ${hasSlab ? `<rect x="52" y="84.5" width="44" height="3.2" fill="url(#dp_cad_conc)" stroke="#000" stroke-width="0.55"/>` : ''}
+    <!-- Bedding Layer: Precast Concrete Slab (0.05 m) resting on Sand Bedding (0.05 m) — NO Lean Concrete -->
+    <rect x="46" y="89.5" width="56" height="5.5" fill="url(#dp_cad_sand)" stroke="#000" stroke-width="0.45"/>
+    ${hasSlab ? `<rect x="50" y="85.8" width="48" height="3.7" fill="url(#dp_cad_conc)" stroke="#000" stroke-width="0.62"/>
+    <line x1="51.5" y1="87.6" x2="96.5" y2="87.6" stroke="#000" stroke-width="0.3" stroke-dasharray="2.5,1.2"/>` : ''}
 
     <!-- Ground surface line (heavy) & Trench side walls -->
     <line x1="8" y1="32" x2="128" y2="32" stroke="#000" stroke-width="0.65"/>
@@ -8744,16 +9063,18 @@ function buildDrainageDetailsSVGs(st) {
     ${cadDimHExt(58, 90, 24.5, `Do (ท่อ Ø ${mainPipeDia})`, 55, 3.6)}
     ${cadDimHExt(90, 102, 24.5, '0.30', 32, 3.6)}
 
-    ${cadDimVRot(34, 32, 55, 'ดินกลบ ≥ 0.60', 46, 3.6)}
-    ${cadDimVRot(34, 55, 87, 'Do', 58, 3.6)}
-    ${cadDimVRot(34, 87, 95, '≥0.05', 46, 3.3)}
+    ${cadDimVRot(24, 32, 95, totalDepthTxt, 46, 3.6)}
+    ${cadDimVRot(35, 32, 55, coverDimTxt, 46, 3.4)}
+    ${cadDimVRot(35, 55, 85.8, 'Do', 58, 3.5)}
+    ${cadDimVRot(35, 85.8, 95, '0.10', 46, 3.2)}
 
     <!-- AutoCAD Crisp Leader Callouts (Right Side) -->
-    ${cadCallout(98, 35, 112, 25, 118, 'ชั้นพื้นทาง/ผิวทางเดิม (คืนสภาพ)', '', false, 3.7)}
-    ${cadCallout(96, 46, 112, 41, 118, 'ดินถมคืนบดอัดแน่นเป็นชั้น ≤ 0.20 ม.', '(ความแน่น ≥ 95% Standard Proctor)', false, 3.7)}
-    ${cadCallout(89, 64, 112, 60, 118, `ท่อ คสล. ปากลิ้นราง มอก.128 ชั้น 3`, `ขนาด ${pipeLabel} ยาแนวปูนทราย 1:2`, false, 3.7)}
-    ${cadCallout(96, 90, 112, 79, 118, hasSlab ? 'แผ่นพื้น คสล. 0.05 ม. + ทรายรองพื้น' : 'ทรายหยาบรองพื้นบดอัดแน่น ≥ 0.05 ม.', '(ปรับระดับท้องท่อตามแนวลาดเอียง)', false, 3.7)}
-    ${cadCallout(92, 97, 112, 97, 118, 'ดินเดิมแน่น (UNDISTURBED SOIL)', '', false, 3.6)}
+    ${cadCallout(98, 35, 112, 22, 118, 'ชั้นพื้นทาง/ผิวทางเดิม (คืนสภาพ)', `ความลึกวางท่อ: ${escAttr(pipeDepthLbl)}`, false, 3.6)}
+    ${cadCallout(96, 46, 112, 38, 118, 'ดินถมคืนบดอัดแน่นเป็นชั้น ≤ 0.20 ม.', '', false, 3.6)}
+    ${cadCallout(89, 64, 112, 56, 118, `ท่อ คสล. ปากลิ้นราง มอก.128 ชั้น 3`, `ขนาด ${pipeLabel} ยาแนวปูนทราย 1:2`, false, 3.6)}
+    ${cadCallout(97, 87.6, 112, 73, 118, slabCalloutTitle, '(วางใต้ท้องท่อตลอดแนว · รับน้ำหนักกดทับ)', false, 3.6)}
+    ${cadCallout(98, 92.5, 112, 87, 118, 'ทรายหยาบรองพื้นบดอัดแน่น ≥ 0.05 ม.', '(ไม่มีงานคอนกรีตหยาบ · ปรับระดับตามแนวลาด)', false, 3.6)}
+    ${cadCallout(92, 98, 112, 100, 118, 'ดินเดิมแน่น (UNDISTURBED SOIL)', '', false, 3.5)}
 
     <!-- Section Title & Scale -->
     <text x="93" y="111" text-anchor="middle" font-size="4.4" font-weight="700" text-decoration="underline" fill="#000">รูปตัดตามขวาง แสดงการวางท่อระบายน้ำ คสล. (มาตราส่วน 1 : 20)</text>
@@ -9079,12 +9400,13 @@ function renderA3Drawings() {
   const signTheme = getStr('a3SignTheme', 'blue');
   const qtyText = getQuantitySummaryText();
 
-  const hasDrainageOrBridge = (
-    getNum('pipe30Len',0) + getNum('pipe40Len',0) + getNum('pipe60Len',0) + getNum('pipe80Len',0) + getNum('pipe100Len',0) +
-    getNum('uditchLen',0) + getNum('vditchLen',0) + getNum('pipeSlabArea',0) +
-    getNum('mh3040Qty',0) + getNum('mh60Qty',0) + getNum('mh80Qty',0) + getNum('mh100Qty',0) + getNum('mh120Qty',0) +
-    (st.bcQty || 0) + (st.hwQty || 0) + (st.brQty || 0)
-  ) > 0;
+  const pr1ActiveRows = (st.computedRows || []).filter(r => r.enabled !== false && (r.qty || 0) > 0);
+  const hasPr1Item = ids => pr1ActiveRows.some(r => ids.includes(r.id) || ids.includes(r.autoKey));
+  const hasPipeInPr1  = hasPr1Item(['pipe30','pipe40','pipe60','pipe80','pipe100','pipeSlab']);
+  const hasMhInPr1    = hasPr1Item(['mh3040','mh60','mh80','mh100','mh120']);
+  const hasDitchInPr1 = hasPr1Item(['uditch','vditch']);
+  const hasBoxInPr1   = (st.bcQty || 0) > 0;
+  const hasDrainageOrBridge = hasPipeInPr1 || hasMhInPr1 || hasDitchInPr1 || hasBoxInPr1;
   const drainMode = getStr('a3DrainSheetMode', 'auto');
   const includeDrainSheet = (drainMode === 'always') || (drainMode === 'auto' && hasDrainageOrBridge);
 
@@ -9542,36 +9864,49 @@ function renderA3Drawings() {
   let sheet5Drain = '';
   if (includeDrainSheet) {
     const dr = buildDrainageDetailsSVGs(st);
+    const drainItems = [];
+    const drainNotes = [];
+    if (hasPipeInPr1 || (!hasMhInPr1 && !hasDitchInPr1 && !hasBoxInPr1)) {
+      drainItems.push({ svg: dr.pipeSvg, cap: 'รูปตัดตามขวาง แสดงการวางท่อระบายน้ำ คสล. มอก.128 ชั้น 3 (แผ่นพื้นสำเร็จรูปใต้ท่อ + ความลึกแปรผัน · ไม่มีงานคอนกรีตหยาบ)' });
+      drainNotes.push('ท่อ คสล. ปากลิ้นราง มอก.128 ชั้น 3 ความลึกในการวางท่อแปรผันตามสภาพพื้นที่จริง วางบนแผ่นพื้นสำเร็จรูป คสล. หนา 0.05 ม. และทรายหยาบรองพื้นบดอัดแน่น ≥ 0.05 ม. (ไม่มีงานคอนกรีตหยาบ) ยาแนวรอยต่อปูนทราย 1:2 และถมดินบดอัดแน่นเป็นชั้น ≤ 0.20 ม.');
+    }
+    if (hasMhInPr1) {
+      drainItems.push({ svg: dr.mhSvg, cap: 'แบบขยายบ่อพัก คสล. มาตรฐานกรมทางหลวง (DWG NO. DS-402)' });
+      drainNotes.push('บ่อพัก คสล. แบบ ทล. DS-402 คอนกรีต 210 Ksc ผนังหนา 0.15 ม. เหล็ก RB9 @0.15 ม. ทรายรอง 0.10 ม.');
+    }
+    if (hasDitchInPr1) {
+      drainItems.push({ svg: dr.udSvg, cap: 'แบบขยายรางระบายน้ำ คสล. รูปตัวยู (U-Ditch) และรูปตัววี (V-Ditch)' });
+      drainNotes.push('รางระบายน้ำ คสล. บ่มคอนกรีตไม่น้อยกว่า 7 วัน');
+    }
+    if (hasBoxInPr1) {
+      drainItems.push({ svg: dr.bcSvg, cap: 'แบบขยายท่อลอดเหลี่ยม คสล. (BOX CULVERT)' });
+      drainNotes.push('ท่อลอดเหลี่ยม คสล. ฐานรากทรายบดอัดแน่น บ่มคอนกรีตไม่น้อยกว่า 7 วัน');
+    }
+    const gridStyle = drainItems.length === 1
+      ? 'display:grid;grid-template-columns:1fr;grid-template-rows:1fr;gap:3.5mm;flex:1;min-height:0;'
+      : (drainItems.length === 2
+        ? 'display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr;gap:3.5mm;flex:1;min-height:0;'
+        : 'display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3.5mm;flex:1;min-height:0;');
+    const drainCellsHtml = drainItems.map((it, i) => `
+      <div class="a3-detail-cell">
+        ${it.svg}
+        <div class="a3-detail-cap">${i + 1}. ${it.cap}</div>
+      </div>`).join('');
+    const drainNotesHtml = drainNotes.map((n, i) => `${i + 1}) ${n}`).join(' | ');
+    const drainSheetShort = drainItems.length === 1 && hasPipeInPr1 ? 'แบบขยายการวางท่อระบายน้ำ' : 'แบบขยายงานระบายน้ำ';
     sheet5Drain = `
     <div class="a3-sheet-wrap"><div class="a3-sheet" data-sheet="${nextSheetNo}">
       <div class="a3-outer-frame">
         <div class="a3-content" style="justify-content:space-between;">
-          <div class="a3-detail-grid-2">
-            <div class="a3-detail-cell">
-              ${dr.pipeSvg}
-              <div class="a3-detail-cap">1. รูปตัดตามขวาง แสดงการวางท่อระบายน้ำ คสล. มอก.ชั้น 3</div>
-            </div>
-            <div class="a3-detail-cell">
-              ${dr.mhSvg}
-              <div class="a3-detail-cap">2. แบบขยายบ่อพัก คสล. มาตรฐานกรมทางหลวง (DWG NO. DS-402)</div>
-            </div>
-            <div class="a3-detail-cell">
-              ${dr.udSvg}
-              <div class="a3-detail-cap">3. แบบขยายรางระบายน้ำ คสล. รูปตัวยู (U-Ditch) และรูปตัววี (V-Ditch)</div>
-            </div>
-            <div class="a3-detail-cell">
-              ${dr.bcSvg}
-              <div class="a3-detail-cap">4. แบบขยายท่อลอดเหลี่ยม คสล. (BOX CULVERT)</div>
-            </div>
+          <div style="${gridStyle}">
+            ${drainCellsHtml}
           </div>
           <div style="font-size:12.5pt;border:0.35mm solid #000;padding:1.8mm 3.5mm;flex-shrink:0;line-height:1.3;">
-            <strong>ข้อกำหนดงานระบายน้ำและโครงสร้าง:</strong>
-            1) ท่อ คสล. ปากลิ้นราง มอก.128 ชั้น 3 ยาแนวปูนทราย 1:2 |
-            2) บ่อพัก คสล. แบบ ทล. DS-402 คอนกรีต 210 Ksc ผนังหนา 0.15 ม. เหล็ก RB9 @0.15 ม. ทรายรอง 0.10 ม. คอนกรีตหยาบ 0.05 ม. |
-            3) รางระบายน้ำและท่อลอดเหลี่ยมบ่มคอนกรีตไม่น้อยกว่า 7 วัน
+            <strong>ข้อกำหนดงานระบายน้ำ (แสดงเฉพาะรายการที่มีในแบบ ปร.1):</strong>
+            ${drainNotesHtml}
           </div>
         </div>
-        ${buildA3TitleBlock(nextSheetNo, totalSheets, 'แบบขยายงานระบายน้ำ')}
+        ${buildA3TitleBlock(nextSheetNo, totalSheets, drainSheetShort)}
       </div>
     </div></div>`;
     nextSheetNo++;
@@ -9793,112 +10128,6 @@ function printA3Drawings(which) {
     document.querySelectorAll('.a3-sheet').forEach(sh => sh.classList.remove('a3-hide-print'));
     document.querySelectorAll('.a3-sheet-wrap').forEach(w => w.classList.remove('a3-wrap-hide'));
   }, 500);
-}
-
-// ==================== 11. OFFICIAL DOCUMENT: บันทึกข้อความขออนุมัติราคากลาง + WORD EXPORT ====================
-function renderOfficialDocs() {
-  const mmEl = document.getElementById('docMemoSheet');
-  if (!mmEl || !lastState || !lastState.finalTotal) return;
-
-  const st = lastState;
-  const org = getStr('orgName', 'เทศบาลตำบลหนองหัวแรต');
-  const proj = getStr('projectName', '');
-  const road = getStr('roadName', '');
-  const loc = getStr('location', '');
-  const drawNo = getStr('drawingNo', '');
-  const thaiDate = getThaiDate();
-  const qtyText = getQuantitySummaryText();
-  const bookNo = getStr('docBookNo', 'นม ๕๕๕๐๓/............');
-  const phone = getStr('docOrgPhone', '๐๔๔-๓๓๐๗๓๙');
-  const orderRef = getStr('docOrderRef', 'ตามคำสั่งเทศบาลตำบลหนองหัวแรต');
-
-  mmEl.innerHTML = `
-    <div class="memo-header-grid">
-      <div>${getGarudaSVG(26)}</div>
-      <div class="memo-title">บันทึกข้อความ</div>
-      <div></div>
-    </div>
-    <div class="memo-meta-row">
-      <span><strong>ส่วนราชการ</strong> กองช่าง ${org} โทร. ${phone}</span>
-    </div>
-    <div class="memo-meta-row">
-      <span><strong>ที่</strong> ${bookNo}</span>
-      <span><strong>วันที่</strong> ${thaiDate}</span>
-    </div>
-    <div class="memo-meta-row" style="margin-bottom:5mm;">
-      <span><strong>เรื่อง</strong> ขออนุมัติกำหนดราคากลางโครงการ${proj} ${road}</span>
-    </div>
-    <div><strong>เรียน</strong> นายกเทศมนตรีตำบลหนองหัวแรต</div>
-    <div class="memo-indent">
-      ${orderRef} ได้แต่งตั้งคณะกรรมการกำหนดราคากลางโครงการ${proj} ${road} สถานที่ก่อสร้าง ${loc} ปริมาณงาน ${qtyText} ตามแบบแปลนเลขที่ ${drawNo} นั้น
-    </div>
-    <div class="memo-indent">
-      บัดนี้ คณะกรรมการกำหนดราคากลางได้ร่วมกันคำนวณราคากลางตามหลักเกณฑ์การคำนวณราคากลางงานก่อสร้างของทางราชการ (งานก่อสร้างทาง สะพาน และท่อเหลี่ยม) อ้างอิงตาราง Factor F ตามหนังสือกรมบัญชีกลาง ด่วนที่สุด ที่ กค ๐๔๓๓.๒/ว ๔๘๑ ลงวันที่ ๒๖ มิถุนายน ๒๕๖๙ (งานทาง Factor F = ${st.ff.toFixed(4)}${st.bridgeDirectTotal>0 ? ', งานสะพาน/ท่อเหลี่ยม Factor F = ' + st.ffBridge.toFixed(4) : ''}) บัญชีค่าแรงงาน/ดำเนินการ ว ๘๐๙/๒๕๖๘ ราคาน้ำมันโซล่า ณ อำเภอเมือง ${st.fuel.toFixed(2)} บาท/ลิตร และราคาพาณิชย์จังหวัดงวดเดือน ${cleanPeriodLabel(MOC_DATA.period)} เรียบร้อยแล้ว สรุปรายละเอียดดังนี้
-    </div>
-    <div style="margin:3mm 0 3mm 15mm;">
-      • ค่างานต้นทุนรวม (Direct Cost): <strong>${fmt(round2(st.directTotal + st.bridgeDirectTotal))} บาท</strong><br>
-      • ราคากลางคำนวณได้ทั้งสิ้น (รวม Factor F และภาษีมูลค่าเพิ่ม ${st.vat}%): <strong>${fmt(st.finalTotal)} บาท (${bahtText(st.finalTotal)})</strong>
-    </div>
-    <div class="memo-indent">
-      จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติใช้ราคากลางดังกล่าวเป็นราคากลางในการจัดจ้างต่อไป รายละเอียดปรากฏตามแบบ ปร.๑ และแบบ ปร.๕ ที่แนบมาพร้อมนี้
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:12mm;text-align:center;">
-      <div>
-        (ลงชื่อ)..............................................<br>
-        (${getStr('sigCom1Name')})<br>
-        ประธานกรรมการกำหนดราคากลาง
-      </div>
-      <div>
-        (ลงชื่อ)..............................................<br>
-        (${getStr('sigEstName')})<br>
-        ${getStr('sigEstPos')} / ผู้ประมาณราคา
-      </div>
-      <div style="margin-top:8mm;">
-        <strong>ความเห็นปลัดเทศบาล</strong><br>
-        ..............................................................<br><br>
-        (ลงชื่อ)..............................................<br>
-        (${getStr('sigApp1Name')})<br>
-        ${getStr('sigApp1Pos')}
-      </div>
-      <div style="margin-top:8mm;">
-        <strong>คำสั่งนายกเทศมนตรี</strong><br>
-        [ &nbsp; ] อนุมัติ &nbsp;&nbsp;&nbsp; [ &nbsp; ] ไม่อนุมัติ<br><br>
-        (ลงชื่อ)..............................................<br>
-        (${getStr('sigApp2Name')})<br>
-        ${getStr('sigApp2Pos')}
-      </div>
-    </div>
-  `;
-}
-
-function printOfficialDoc() {
-  renderOfficialDocs();
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('print-target'));
-  document.getElementById('tab-docs').classList.add('print-target');
-
-  let dynStyle = document.getElementById('dynamicPrintPage');
-  if (!dynStyle) { dynStyle = document.createElement('style'); dynStyle.id = 'dynamicPrintPage'; document.head.appendChild(dynStyle); }
-  dynStyle.textContent = '@media print { @page { size: A4 portrait; margin: 16mm 18mm 16mm 24mm; } }';
-  window.print();
-}
-
-function exportOfficialWordDoc() {
-  renderOfficialDocs();
-  const target = document.getElementById('docMemoSheet');
-  if (!target) return;
-  const wordHtml = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
-  <head><meta charset="utf-8"><style>
-    @page { size: A4 portrait; margin: 20mm 20mm 20mm 28mm; }
-    body { font-family: 'TH Sarabun New', 'TH Sarabun PSK', sans-serif; font-size: 16pt; line-height: 1.4; color: #000; }
-    .memo-indent { text-indent: 25mm; text-align: justify; margin: 3mm 0; }
-    .memo-meta-row { border-bottom: 1px solid #000; padding: 2px 0; }
-  </style></head><body>${target.innerHTML}</body></html>`;
-  const blob = new Blob(['\ufeff' + wordHtml], { type: 'application/msword;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  const drawNo = (getStr('drawingNo', 'doc') || 'doc').replace(/[\\/:*?"<>|]/g, '_');
-  a.download = 'บันทึกข้อความขออนุมัติราคากลาง_' + drawNo + '.doc';
-  a.click();
 }
 
 window.addEventListener('DOMContentLoaded', () => {
