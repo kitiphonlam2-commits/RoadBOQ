@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RoadEst 2569 Pro — ประมาณราคาถนน + แบบก่อสร้าง CAD A3 (แก้ปรับเกลี่ยหินคลุก/ดิน + สูตรคำนวณช่องจำนวน + ช่องหมายเหตุ ปร.1) v51</title>
+<title>RoadEst 2569 Pro — ประมาณราคาถนน + แบบก่อสร้าง CAD A3 (บริหารแฟ้มโครงการ + หินคลุก/ลูกรังไม่มีไหล่ทาง + วัสดุฝาบ่อ/รางระบายน้ำ + ชื่อไฟล์ Excel ครบถ้วน) v52</title>
 <style>
   :root {
     --base-font: 19px;
@@ -2446,6 +2446,47 @@
     }
   }
 
+
+  /* ==================== v52: PROJECT PORTFOLIO MANAGEMENT BAR ==================== */
+  .proj-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .proj-kpi-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 9px 13px;
+  }
+  .proj-kpi-box.blue { border-left-color: #2563eb; }
+  .proj-kpi-box.amber { border-left-color: #d97706; }
+  .proj-kpi-box.green { border-left-color: #16a34a; }
+  .proj-kpi-lbl { font-size: calc(var(--base-font) - 4px); color: var(--muted); font-weight: 700; }
+  .proj-kpi-val { font-size: calc(var(--base-font) + 2px); color: var(--primary); font-weight: 700; line-height: 1.25; }
+  .proj-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .proj-toolbar input, .proj-toolbar select {
+    padding: 7px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: calc(var(--base-font) - 2px);
+    background: var(--input-bg);
+    color: var(--text);
+  }
+
 </style>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -2679,6 +2720,46 @@
       </div>
     </div>
 
+    <!-- สรุปภาพรวมแฟ้มโครงการ (Portfolio KPIs) -->
+    <div class="proj-kpi-grid" id="projPortfolioKpis">
+      <div class="proj-kpi-box blue">
+        <div class="proj-kpi-lbl">📁 โครงการทั้งหมด</div>
+        <div class="proj-kpi-val" id="pkpiTotal">0 โครงการ</div>
+      </div>
+      <div class="proj-kpi-box green">
+        <div class="proj-kpi-lbl">✅ เสร็จแล้ว / ⏳ คงเหลือ</div>
+        <div class="proj-kpi-val" id="pkpiDonePend">0 / 0 โครงการ</div>
+      </div>
+      <div class="proj-kpi-box amber">
+        <div class="proj-kpi-lbl">💰 รวมวงเงินงบประมาณ</div>
+        <div class="proj-kpi-val" id="pkpiBudget">0.00 บาท</div>
+      </div>
+      <div class="proj-kpi-box">
+        <div class="proj-kpi-lbl">📊 รวมราคากลางสุทธิ</div>
+        <div class="proj-kpi-val" id="pkpiEstTotal">0.00 บาท</div>
+      </div>
+    </div>
+
+    <!-- แถบค้นหา กรอง และเรียงลำดับแฟ้มโครงการ -->
+    <div class="proj-toolbar">
+      <input type="text" id="projSearchInput" placeholder="🔍 ค้นหาชื่อโครงการ / สายทาง / เลขที่แบบ..." style="flex:1 1 260px;" oninput="renderProjectList()">
+      <select id="projTypeFilter" onchange="renderProjectList()" title="กรองตามประเภทถนน">
+        <option value="all">🛣️ ทุกประเภทถนน</option>
+        <option value="concrete">ถนน คสล.</option>
+        <option value="asphalt">ถนนลาดยาง</option>
+        <option value="crushed">ถนนหินคลุก</option>
+        <option value="earth">ถนนดิน / ลูกรัง</option>
+      </select>
+      <select id="projSortSelect" onchange="renderProjectList()" title="เรียงลำดับโครงการ">
+        <option value="default">เรียงตามลำดับล่าสุด</option>
+        <option value="name">เรียงตามชื่อโครงการ (ก–ฮ)</option>
+        <option value="drawing">เรียงตามเลขที่แบบ</option>
+        <option value="total_desc">เรียงตามวงเงิน (มาก → น้อย)</option>
+        <option value="pending_first">ยังไม่เสร็จขึ้นก่อน</option>
+      </select>
+      <button type="button" class="btn btn-light btn-sm" onclick="exportProjectsPortfolioCSV()">📊 ส่งออกแฟ้มโครงการ (CSV)</button>
+    </div>
+
     <!-- แถบสถานะความคืบหน้าโครงการ (Progress Bar) -->
     <div class="proj-progress-card" id="projProgressCard">
       <div class="proj-progress-head">
@@ -2754,7 +2835,7 @@
     <div class="section-title" style="margin-top:24px;">🌐 คู่มือการนำโปรแกรมนี้ขึ้นเว็บฟรี (GitHub Pages / Google Sites)</div>
     <div class="note-box" style="background:#f8fafc;border-color:#cbd5e1;">
       <strong>วิธีขึ้นเว็บผ่าน GitHub Pages (ใช้งานได้ทั้งคอมพิวเตอร์และ iPhone ฟรี 100%):</strong><br>
-      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v51.html</code> เป็น <strong><code>index.html</code></strong><br>
+      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v52.html</code> เป็น <strong><code>index.html</code></strong><br>
       2. เข้าเว็บ GitHub สร้าง Repository ใหม่ (เช่น <code>road-estimator-2569</code>) แล้วอัปโหลดไฟล์ <code>index.html</code> เข้าไป<br>
       3. ไปที่เมนู <strong>Settings → Pages → Branch: main → กด Save</strong> รอ 1 นาที จะได้ลิงก์เว็บใช้งานทันที (และสามารถนำลิงก์ไปฝังใน <strong>Google Sites</strong> ด้วยเมนู <em>Embed → By URL</em> ได้เช่นกัน)
     </div>
@@ -3738,6 +3819,41 @@
             </tr>
           </thead>
           <tbody id="asphaltDetailTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- รายละเอียดการคำนวณรางระบายน้ำ คสล. (U-Ditch & V-Ditch) -->
+    <div style="margin-top:22px;padding-top:16px;border-top:2px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <strong style="color:var(--primary);font-size:calc(var(--base-font) + 1px);">
+          🌊 รายละเอียดถอดแบบและวิเคราะห์ราคารางระบายน้ำ คสล. รูปตัวยู (U-Ditch) และรูปตัววี (V-Ditch) ต่อ 1 เมตร
+        </strong>
+        <div class="no-print" style="display:flex;align-items:center;gap:8px;">
+          <label style="font-weight:700;">เลือกดูแบบรางระบายน้ำ:</label>
+          <select id="ditchDetailSelect" onchange="renderDitchDetailTable()" style="padding:6px 10px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:calc(var(--base-font) - 1px);background:var(--input-bg);color:var(--text);">
+            <option value="u_0.30x0.40" selected>รางตัวยู U-Ditch 0.30 × 0.40 ม. (พร้อมฝา คสล.)</option>
+            <option value="u_0.40x0.50">รางตัวยู U-Ditch 0.40 × 0.50 ม. (พร้อมฝา คสล.)</option>
+            <option value="u_0.50x0.60">รางตัวยู U-Ditch 0.50 × 0.60 ม. (พร้อมฝา คสล.)</option>
+            <option value="v_ditch">รางตัววี V-Ditch (ปากกว้าง 1.00 ม. ลึก 0.40 ม. หนา 0.10 ม.)</option>
+          </select>
+        </div>
+      </div>
+      <div id="ditchDetailMeta" class="note-box" style="margin-bottom:10px;"></div>
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:48px;">ข้อ</th>
+              <th style="min-width:240px;">รายการงานย่อย (ต่อความยาว 1.00 ม.)</th>
+              <th style="min-width:260px;">สูตรและรายละเอียดการถอดปริมาณ</th>
+              <th style="width:95px;">ปริมาณ</th>
+              <th style="width:72px;">หน่วย</th>
+              <th style="width:110px;">ราคา/หน่วย</th>
+              <th style="width:120px;">เป็นเงิน (บาท)</th>
+            </tr>
+          </thead>
+          <tbody id="ditchDetailTbody"></tbody>
         </table>
       </div>
     </div>
@@ -4819,7 +4935,16 @@ let MATERIALS = [
   { id: 'pipe60', mocCode: '0512020102200000', kw: ['ท่อระบายน้ำคอนกรีตเสริมเหล็ก','ชั้น 3','0.60'], name: 'ท่อ คสล. ชั้น 3 Ø 0.60×1.00 ม.', unit: 'บ./ท่อน', price: 579.44, truck: '10ล้อ', pFlat: 24, pHill: 0, gFlat: 0, load: 0, perTon: false },
   { id: 'pipe80', mocCode: '0512020102300000', kw: ['ท่อระบายน้ำคอนกรีตเสริมเหล็ก','ชั้น 3','0.80'], name: 'ท่อ คสล. ชั้น 3 Ø 0.80×1.00 ม.', unit: 'บ./ท่อน', price: 920.56, truck: '10ล้อ', pFlat: 24, pHill: 0, gFlat: 0, load: 0, perTon: false },
   { id: 'pipe100',mocCode: '0512020102400000', kw: ['ท่อระบายน้ำคอนกรีตเสริมเหล็ก','ชั้น 3','1.00'], name: 'ท่อ คสล. ชั้น 3 Ø 1.00×1.00 ม.', unit: 'บ./ท่อน', price: 1588.79, truck: '10ล้อ', pFlat: 24, pHill: 0, gFlat: 0, load: 0, perTon: false },
-  { id: 'plank',  mocCode: '',                 kw: ['แผ่นพื้นสำเร็จรูป'], name: 'แผ่นพื้นสำเร็จรูป คสล. หนา 0.05 ม. (รองพื้นงานวางท่อ)', unit: 'บ./ตร.ม.', price: 240.00, truck: '10ล้อ', pFlat: 24, pHill: 0, gFlat: 0, load: 15, perTon: false }
+  { id: 'plank',  mocCode: '',                 kw: ['แผ่นพื้นสำเร็จรูป'], name: 'แผ่นพื้นสำเร็จรูป คสล. หนา 0.05 ม. (รองพื้นงานวางท่อ)', unit: 'บ./ตร.ม.', price: 240.00, truck: '10ล้อ', pFlat: 24, pHill: 0, gFlat: 0, load: 15, perTon: false },
+  // วัสดุงานโครงสร้าง ฝาบ่อพัก ฝารางระบายน้ำ และไม้แบบ (แสดงและปรับราคา/ค่าขนส่งได้โดยตรง)
+  { id: 'formWood',       mocCode: '',                 kw: ['ไม้แบบ'], name: 'ไม้แบบหล่อคอนกรีต + ตะปูตอกไม้ (โครงสร้าง / ราง / บ่อพัก)', unit: 'บ./ตร.ม.', price: 191.00, truck: '10ล้อ', pFlat: 0, pHill: 0, gFlat: 0, load: 0, perTon: false },
+  { id: 'mhAngle50',      mocCode: '0402010100400000', kw: ['เหล็กฉาก','50 x 50','6 มม'], name: 'เหล็กฉากขอบฝาบ่อพัก L50×50×6 มม. (รวมทาสีกันสนิม 2 + สีน้ำมัน 1 ชั้น)', unit: 'บ./ม.', price: 145.00, truck: '10ล้อ', pFlat: 0, pHill: 0, gFlat: 0, load: 0, perTon: false },
+  { id: 'mhCoverPrecast', mocCode: '',                 kw: ['ฝาบ่อพัก','คสล'], name: 'ฝาบ่อพัก คสล. สำเร็จรูป หนา 0.10 ม. (รวมเหล็กเสริมและขอบเหล็กฉาก)', unit: 'บ./ตร.ม.', price: 1450.00, truck: '10ล้อ', pFlat: 24, pHill: 0, gFlat: 0, load: 25, perTon: false },
+  { id: 'mhCoverSteel',   mocCode: '',                 kw: ['ฝาตะแกรงเหล็ก'], name: 'ฝาตะแกรงเหล็กฉาก+เหล็กเส้น (Steel Grating Cover · ทาสีกันสนิม)', unit: 'บ./ตร.ม.', price: 2850.00, truck: '10ล้อ', pFlat: 24, pHill: 0, gFlat: 0, load: 25, perTon: false },
+  { id: 'mhCoverCast',    mocCode: '',                 kw: ['ฝาตะแกรงเหล็กหล่อ'], name: 'ฝาตะแกรงเหล็กหล่อสำเร็จรูป (Cast-Iron Grating Cover)', unit: 'บ./ตร.ม.', price: 4200.00, truck: '10ล้อ', pFlat: 24, pHill: 0, gFlat: 0, load: 25, perTon: false },
+  { id: 'udCover30',      mocCode: '',                 kw: ['ฝาราง','0.30'], name: 'ฝาปิดรางระบายน้ำ คสล. สำเร็จรูป (สำหรับรางตัวยู 0.30×0.40 ม.)', unit: 'บ./ม.', price: 320.00, truck: '10ล้อ', pFlat: 24, pHill: 0, gFlat: 0, load: 15, perTon: false },
+  { id: 'udCover40',      mocCode: '',                 kw: ['ฝาราง','0.40'], name: 'ฝาปิดรางระบายน้ำ คสล. สำเร็จรูป (สำหรับรางตัวยู 0.40×0.50 ม.)', unit: 'บ./ม.', price: 380.00, truck: '10ล้อ', pFlat: 24, pHill: 0, gFlat: 0, load: 15, perTon: false },
+  { id: 'udCover50',      mocCode: '',                 kw: ['ฝาราง','0.50'], name: 'ฝาปิดรางระบายน้ำ คสล. สำเร็จรูป (สำหรับรางตัวยู 0.50×0.60 ม.)', unit: 'บ./ม.', price: 450.00, truck: '10ล้อ', pFlat: 24, pHill: 0, gFlat: 0, load: 15, perTon: false }
 ];
 const DEFAULT_MATERIALS = JSON.parse(JSON.stringify(MATERIALS));
 
@@ -4914,8 +5039,7 @@ function getDefaultBoq(roadType) {
       { id: 'subgradeComp', name: 'งานบดอัดคันทางเดิม (Subgrade Compaction)', unit: 'ลบ.ม.', autoKey: 'subgradeComp', qtyOverride: null, customPrice: null, enabled: true, note: '' },
       { id: 'soil',         name: 'งานดินถมเสริมคันทางบดอัดแน่น', unit: 'ลบ.ม.', autoKey: 'crFill', qtyOverride: null, customPrice: null, enabled: true, note: '' },
       { id: 'subbase',      name: 'งานรองพื้นทางลูกรังบดอัดแน่น', unit: 'ลบ.ม.', autoKey: 'crSubbase', qtyOverride: null, customPrice: null, enabled: true, note: '' },
-      { id: 'base',         name: 'งานผิวจราจรหินคลุกบดอัดแน่น (Crushed Rock)', unit: 'ลบ.ม.', autoKey: 'crBase', qtyOverride: null, customPrice: null, enabled: true, note: '' },
-      { id: 'shoulder',     name: 'งานไหล่ทางหินคลุก', unit: 'ลบ.ม.', autoKey: 'crShoulder', qtyOverride: null, customPrice: null, enabled: true, note: '' }
+      { id: 'base',         name: 'งานผิวจราจรหินคลุกบดอัดแน่น (Crushed Rock)', unit: 'ลบ.ม.', autoKey: 'crBase', qtyOverride: null, customPrice: null, enabled: true, note: '' }
     ];
   }
   const demoRow = [{ id: 'demoConc', name: 'งานรื้อถนนคอนกรีตเสริมเหล็กเดิม', unit: 'ตร.ม.', autoKey: 'demoConc', qtyOverride: null, customPrice: null, enabled: true }];
@@ -4949,6 +5073,18 @@ function setRoadType(type) {
   const sbox = document.getElementById('struct-' + type);
   if (sbox) sbox.classList.add('active');
 
+  const shEl = document.getElementById('shoulderW');
+  if (shEl) {
+    if (type === 'crushed' || type === 'earth') {
+      shEl.value = '0';
+      shEl.disabled = true;
+      shEl.title = 'ถนนหินคลุกและถนนดิน/ลูกรังไม่ต้องมีไหล่ทาง (0.00 ม.)';
+    } else {
+      shEl.disabled = (getStr('multiSecMode', 'single') === 'multi');
+      shEl.title = '';
+      if (parseFloat(shEl.value) === 0) shEl.value = '0.30';
+    }
+  }
   const meta = ROAD_TYPE_META[type];
   document.getElementById('roadModeBadge').textContent = 'ประเภทงานปัจจุบัน: ' + meta.label;
   document.getElementById('projectName').value = meta.defaultProject;
@@ -5629,12 +5765,18 @@ function recalcAll() {
     const multiMode = getStr('multiSecMode', 'single');
     let W = getNum('roadW', 5.0);
     let L = getNum('roadL', 200);
-    let shW = getNum('shoulderW', 0.30);
+    const isNoShoulderRoad = (CURRENT_ROAD_TYPE === 'crushed' || CURRENT_ROAD_TYPE === 'earth');
+    let shW = isNoShoulderRoad ? 0 : getNum('shoulderW', 0.30);
+    const _shInp = document.getElementById('shoulderW');
+    if (_shInp) {
+      if (isNoShoulderRoad) { _shInp.value = '0'; _shInp.disabled = true; }
+      else { _shInp.disabled = (multiMode === 'multi'); }
+    }
     let multiAreaSurface = 0, multiAreaGrade = 0, multiShLen = 0;
     if (multiMode === 'multi' && ROAD_SECTIONS.length > 0) {
       L = 0;
       ROAD_SECTIONS.forEach(s => {
-        const sw = parseFloat(s.W) || 0, sl = parseFloat(s.L) || 0, ssh = parseFloat(s.shW) || 0;
+        const sw = parseFloat(s.W) || 0, sl = parseFloat(s.L) || 0, ssh = isNoShoulderRoad ? 0 : (parseFloat(s.shW) || 0);
         L = round2(L + sl);
         multiAreaSurface = round2(multiAreaSurface + sw * sl);
         multiAreaGrade = round2(multiAreaGrade + (sw + 2 * ssh) * sl);
@@ -5861,7 +6003,8 @@ function recalcAll() {
     const lbConcReady = isStructGrade ? getLabor('concReadyStr') : getLabor('concReadyRoad');
     const lbConcMix   = concGradeKey === 'lean' ? getLabor('concMixLean') : (isStructGrade ? getLabor('concMixStruct') : getLabor('concMixRoad'));
     const lbForm      = getLabor('formwork');
-    const formRateTot = round2(191 + lbForm); // ค่าไม้แบบ+ตะปู 191 + ค่าแรงประกอบแบบ ว 809 (163) = 354 บ./ตร.ม.
+    const formWoodMat = matMap.formWood ? matMap.formWood.total : 191;
+    const formRateTot = round2(formWoodMat + lbForm); // ค่าไม้แบบ+ตะปู (จากตารางวัสดุ) + ค่าแรงประกอบแบบ ว 809
 
     // เหล็กเสริมผิวทาง คสล. + ค่าแรง ว 809 (1.10.1–1.10.4)
     toggleWireMeshSelect();
@@ -6178,26 +6321,73 @@ function recalcAll() {
 
     // งานรางระบายน้ำ คสล. รูปตัวยู (U-Ditch) พร้อมฝาปิด (วิเคราะห์ต่อ 1 ม.)
     const udSize = getStr('uditchSize', '0.30x0.40');
-    const udSpec = udSize === '0.50x0.60'
-      ? { dig: 0.72, conc: 0.24, steel: 18, form: 1.70, cover: 450 }
-      : (udSize === '0.40x0.50' ? { dig: 0.52, conc: 0.19, steel: 14, form: 1.40, cover: 380 } : { dig: 0.36, conc: 0.15, steel: 11, form: 1.10, cover: 320 });
-    const udDigC = round2(udSpec.dig * op.pipeDig);
-    const udConcC = round2(udSpec.conc * (matMap.rmc.total + getLabor('concReadyRoad'))); // ว 809 ข้อ 1.7 ทางระบายน้ำ/บ่อพัก = 329 บ./ลบ.ม.
+    const udConcRate = round2(matMap.rmc.total + getLabor('concReadyRoad')); // ว 809 ข้อ 1.7 ทางระบายน้ำ/บ่อพัก
+    const udSandRate = round2(matMap.sand.total * 1.30 + getLabor('sandBed'));
+    const udLeanRate = round2(matMap.rmc180.total + getLabor('concReadyRoad'));
     const udSteelKgP = round2((matMap.db12.total + getLabor('rebarMed')) / 1000);
-    const udSteelC = round2(udSpec.steel * udSteelKgP);
-    const udFormC = round2(udSpec.form * formRateTot);
+    const udCov30 = matMap.udCover30 ? matMap.udCover30.total : 320;
+    const udCov40 = matMap.udCover40 ? matMap.udCover40.total : 380;
+    const udCov50 = matMap.udCover50 ? matMap.udCover50.total : 450;
+
+    const UD_SPECS_ALL = {
+      '0.30x0.40': { label: 'รางตัวยู U-Ditch 0.30 × 0.40 ม.', wIn: 0.30, hIn: 0.40, dig: 0.36, sand: 0.03, lean: 0.03, conc: 0.15, steel: 11, form: 1.10, cover: udCov30 },
+      '0.40x0.50': { label: 'รางตัวยู U-Ditch 0.40 × 0.50 ม.', wIn: 0.40, hIn: 0.50, dig: 0.52, sand: 0.035, lean: 0.035, conc: 0.19, steel: 14, form: 1.40, cover: udCov40 },
+      '0.50x0.60': { label: 'รางตัวยู U-Ditch 0.50 × 0.60 ม.', wIn: 0.50, hIn: 0.60, dig: 0.72, sand: 0.04, lean: 0.04, conc: 0.24, steel: 18, form: 1.70, cover: udCov50 }
+    };
+    window.LAST_DRAIN_DITCH_DETAIL = {};
+    Object.entries(UD_SPECS_ALL).forEach(([k, sp]) => {
+      const cDig = round2(sp.dig * op.pipeDig);
+      const cSand = round2(sp.sand * udSandRate);
+      const cLean = round2(sp.lean * udLeanRate);
+      const cConc = round2(sp.conc * udConcRate);
+      const cSteel = round2(sp.steel * udSteelKgP);
+      const cForm = round2(sp.form * formRateTot);
+      const cCov = round2(sp.cover);
+      const tot = round2(cDig + cSand + cLean + cConc + cSteel + cForm + cCov);
+      window.LAST_DRAIN_DITCH_DETAIL['u_' + k] = {
+        title: `${sp.label} (ผนัง/พื้นหนา 0.10 ม. + ฝาปิด คสล.)`,
+        meta: `กว้างใน ${sp.wIn.toFixed(2)} ม. × ลึกใน ${sp.hIn.toFixed(2)} ม. | คอนกรีตโครงสร้าง + ค่าแรงเท ${fmt(udConcRate)} บ./ลบ.ม. | ไม้แบบ+ค่าแรง ${fmt(formRateTot)} บ./ตร.ม. | ฝาปิด คสล. (จากตารางวัสดุ) ${fmt(cCov)} บ./ม.`,
+        total: tot,
+        items: [
+          ['งานขุดดินและปรับแต่งท้องราง', `พื้นที่หน้าตัดร่องขุด × ยาว 1.00 ม.`, sp.dig, 'ลบ.ม.', op.pipeDig, cDig],
+          ['งานทรายหยาบรองพื้นหนา 0.05 ม.', `(กว้างนอก ${(sp.wIn+0.20).toFixed(2)} ม.) × 0.05 × 1.00 ม.`, sp.sand, 'ลบ.ม.', udSandRate, cSand],
+          ['งานคอนกรีตหยาบ 1:3:6 หนา 0.05 ม.', `(กว้างนอก ${(sp.wIn+0.20).toFixed(2)} ม.) × 0.05 × 1.00 ม.`, sp.lean, 'ลบ.ม.', udLeanRate, cLean],
+          ['งานคอนกรีตโครงสร้างตัวราง คสล.', `พื้น+ผนัง 2 ข้าง หนา 0.10 ม. × 1.00 ม.`, sp.conc, 'ลบ.ม.', udConcRate, cConc],
+          ['งานเหล็กเสริม DB12 / RB9 (รวมค่าแรงตัดดัดผูก)', `เหล็กตะแกรงพื้นและผนัง @ 0.15 ม.`, sp.steel, 'กก.', udSteelKgP, cSteel],
+          ['งานไม้แบบหล่อคอนกรีตและค้ำยัน', `แบบด้านใน + ด้านนอก 2 ข้าง`, sp.form, 'ตร.ม.', formRateTot, cForm],
+          ['งานฝาปิดรางระบายน้ำ คสล. สำเร็จรูป', `ราคาถึงหน้างานจากตารางวัสดุ (แท็บ 2)`, 1.00, 'ม.', cCov, cCov]
+        ]
+      };
+    });
+
+    const curUd = window.LAST_DRAIN_DITCH_DETAIL['u_' + udSize] || window.LAST_DRAIN_DITCH_DETAIL['u_0.30x0.40'];
     uc.uditch = {
-      val: round2(udDigC + udConcC + udSteelC + udFormC + udSpec.cover),
-      desc: `ขนาด ${udSize} ม. (ต่อ 1 ม.): 1) ขุดดิน ${udSpec.dig} ลบ.ม. (${fmt(udDigC)}) | 2) คอนกรีต+เท ${udSpec.conc} ลบ.ม. (${fmt(udConcC)}) | 3) เหล็กเสริม ${udSpec.steel} กก. (${fmt(udSteelC)}) | 4) ไม้แบบ ${udSpec.form} ตร.ม. (${fmt(udFormC)}) | 5) ฝาปิด คสล. (${fmt(udSpec.cover)})`
+      val: curUd.total,
+      desc: `ขนาด ${udSize} ม. (ต่อ 1 ม.): ` + curUd.items.map((x, idx) => `${idx+1}) ${x[0]} ${x[2]} ${x[3]} (${fmt(x[5])})`).join(' | ')
     };
 
     // งานรางระบายน้ำ คสล. รูปตัววี (V-Ditch) (วิเคราะห์ต่อ 1 ม.)
     const vdDigC = round2(0.25 * op.pipeDig);
-    const vdConcC = round2(0.11 * (matMap.rmc.total + getLabor('concReadyRoad')));
+    const vdSandC = round2(0.05 * udSandRate);
+    const vdConcC = round2(0.11 * udConcRate);
     const vdSteelC = round2(5.5 * udSteelKgP);
+    const vdFormC = round2(0.24 * formRateTot);
+    const vdTot = round2(vdDigC + vdSandC + vdConcC + vdSteelC + vdFormC);
+    window.LAST_DRAIN_DITCH_DETAIL['v_ditch'] = {
+      title: 'รางระบายน้ำ คสล. รูปตัววี (V-Ditch · ปากกว้าง 1.00 ม. ลึก 0.40 ม. หนา 0.10 ม.)',
+      meta: `ความหนาคอนกรีต 0.10 ม. | คอนกรีต+ค่าแรงเท ${fmt(udConcRate)} บ./ลบ.ม. | เหล็กเสริม+ค่าแรง ${fmt(udSteelKgP)} บ./กก. | ไม้แบบขอบ+ค่าแรง ${fmt(formRateTot)} บ./ตร.ม.`,
+      total: vdTot,
+      items: [
+        ['งานขุดแต่งร่องรางรูปตัววี', `หน้าตัดรูปตัววี × ยาว 1.00 ม.`, 0.25, 'ลบ.ม.', op.pipeDig, vdDigC],
+        ['งานทรายหยาบรองพื้นหนา 0.05 ม.', `กว้างคลี่ 1.00 ม. × 0.05 × 1.00 ม.`, 0.05, 'ลบ.ม.', udSandRate, vdSandC],
+        ['งานคอนกรีตโครงสร้างรางตัววี หนา 0.10 ม.', `ความยาวคลี่ 1.10 ม. × 0.10 × 1.00 ม.`, 0.11, 'ลบ.ม.', udConcRate, vdConcC],
+        ['งานเหล็กเสริมตะแกรง / Wire Mesh', `เหล็กเสริมรับแรงดึงและกันร้าว`, 5.50, 'กก.', udSteelKgP, vdSteelC],
+        ['งานแบบขอบข้างและแต่งผิวเรียบ', `แบบขอบซ้าย-ขวา (0.12×2) × 1.00 ม.`, 0.24, 'ตร.ม.', formRateTot, vdFormC]
+      ]
+    };
     uc.vditch = {
-      val: round2(vdDigC + vdConcC + vdSteelC + 85),
-      desc: `ต่อ 1 ม.: 1) ขุดแต่งราง 0.25 ลบ.ม. (${fmt(vdDigC)}) | 2) คอนกรีต+เท 0.11 ลบ.ม. (${fmt(vdConcC)}) | 3) เหล็กเสริม 5.5 กก. (${fmt(vdSteelC)}) | 4) แบบข้าง/แต่งผิว (85.00)`
+      val: vdTot,
+      desc: `ต่อ 1 ม.: 1) ขุดแต่งราง 0.25 ลบ.ม. (${fmt(vdDigC)}) | 2) ทรายรองพื้น 0.05 ลบ.ม. (${fmt(vdSandC)}) | 3) คอนกรีต+เท 0.11 ลบ.ม. (${fmt(vdConcC)}) | 4) เหล็กเสริม 5.5 กก. (${fmt(vdSteelC)}) | 5) แบบขอบข้าง 0.24 ตร.ม. (${fmt(vdFormC)})`
     };
 
     // งานบดอัดคันทางเดิม (Subgrade Compaction)
@@ -6278,15 +6468,15 @@ function recalcAll() {
       const covW = round2(sp.W + 0.10), covL = 1.09;
       if (mhCoverType === 'steel_grating') {
         const gArea = round2(sp.W * sp.L_in);
-        const gRate = 2850; // ตะแกรงเหล็กฉาก L50x50x6 + เหล็กเส้น RB19 @ 0.05 ม. + ทาสีกันสนิม 2 ชั้น + สีน้ำมัน 1 ชั้น
+        const gRate = matMap.mhCoverSteel ? matMap.mhCoverSteel.total : 2850;
         coverCost = round2(gArea * gRate);
-        coverDesc = 'ฝาตะแกรงเหล็ก (Steel Grating Cover) ทาสีกันสนิม 2 ชั้น + สีน้ำมัน 1 ชั้น';
+        coverDesc = 'ฝาตะแกรงเหล็ก (Steel Grating Cover · ราคาจากตารางวัสดุแท็บ 2)';
         coverFormula = `${sp.W.toFixed(2)}×${sp.L_in.toFixed(2)} ม. = ${gArea.toFixed(2)} ตร.ม. × ${fmt(gRate)}`;
       } else if (mhCoverType === 'cast_iron') {
         const gArea = round2(sp.W * sp.L_in);
-        const gRate = 4200; // ตะแกรงเหล็กหล่อ Cast-Iron Grating
+        const gRate = matMap.mhCoverCast ? matMap.mhCoverCast.total : 4200;
         coverCost = round2(gArea * gRate);
-        coverDesc = 'ฝาตะแกรงเหล็กหล่อ (Cast-Iron Grating Cover)';
+        coverDesc = 'ฝาตะแกรงเหล็กหล่อ (Cast-Iron Grating Cover · ราคาจากตารางวัสดุแท็บ 2)';
         coverFormula = `${sp.W.toFixed(2)}×${sp.L_in.toFixed(2)} ม. = ${gArea.toFixed(2)} ตร.ม. × ${fmt(gRate)}`;
       } else {
         const covVol = round4(covW * covL * tc);
@@ -6294,7 +6484,8 @@ function recalcAll() {
         const covSteelKg = round2((covW * covL) * 12.5); // เหล็กเสริม DB12/RB9 บน-ล่างในฝา คสล.
         const covSteelC = round2(covSteelKg * db12PriceKg);
         const covAngleM = round2(2 * (covW + covL) + 2 * covL); // เหล็กฉากขอบฝา 2 แผ่น (W1×2)
-        const covAngleC = round2(covAngleM * 145); // เหล็กฉาก L50×50×6 + ทาสีกันสนิม 2 ชั้น + สีน้ำมัน 1 ชั้น
+        const angleRate = matMap.mhAngle50 ? matMap.mhAngle50.total : 145;
+        const covAngleC = round2(covAngleM * angleRate); // เหล็กฉาก L50×50×6 จากตารางวัสดุแท็บ 2
         coverCost = round2(covConcC + covSteelC + covAngleC);
         coverDesc = `ฝา คสล. สำเร็จรูป หนา 0.10 ม. (2 แผ่น กว้าง W1=${sp.W1.toFixed(2)} ม.) + ขอบเหล็กฉากทาสีกันสนิม`;
         coverFormula = `คอนกรีต ${covVol.toFixed(3)} ลบ.ม.(${fmt(covConcC)}) + เหล็ก ${covSteelKg} กก.(${fmt(covSteelC)}) + ขอบเหล็กฉาก ${covAngleM} ม.(${fmt(covAngleC)})`;
@@ -6767,6 +6958,7 @@ function renderUnitCost(uc) {
     </tr>
   `).join('');
   renderAsphaltDetail();
+  renderDitchDetailTable();
   renderManholeDS402Detail();
 }
 
@@ -6779,6 +6971,33 @@ function renderAsphaltDetail() {
   let h = d.rows.map(r => `<tr><td class="center">${r.no}</td><td><strong>${r.name}</strong></td><td style="font-size:14.5px;color:#475569;">${r.formula}</td><td class="num" style="font-weight:700;">${fmt(r.val)}</td><td class="center">${r.unit}</td></tr>`).join('');
   h += `<tr class="total-row"><td colspan="3" class="num">รวมค่างานต้นทุนผิวทางลาดยางต่อตารางเมตร</td><td class="num" style="font-size:18px;">${fmt(d.totalSqm)}</td><td class="center">บ./ตร.ม.</td></tr>`;
   tb.innerHTML = h;
+}
+
+function renderDitchDetailTable() {
+  const tb = document.getElementById('ditchDetailTbody');
+  const meta = document.getElementById('ditchDetailMeta');
+  if (!tb || !window.LAST_DRAIN_DITCH_DETAIL) return;
+  const sel = document.getElementById('ditchDetailSelect');
+  const key = sel ? sel.value : 'u_0.30x0.40';
+  const d = window.LAST_DRAIN_DITCH_DETAIL[key] || window.LAST_DRAIN_DITCH_DETAIL['u_0.30x0.40'];
+  if (!d) return;
+  if (meta) meta.innerHTML = `<strong>${d.title}</strong> — ${d.meta}`;
+  let rowsHtml = d.items.map((it, idx) => `
+    <tr>
+      <td class="center">${idx + 1}</td>
+      <td><strong>${it[0]}</strong></td>
+      <td style="font-size:15px;color:#475569;">${it[1]}</td>
+      <td class="num">${fmt(it[2])}</td>
+      <td class="center">${it[3]}</td>
+      <td class="num">${fmt(it[4])}</td>
+      <td class="num" style="font-weight:700;">${fmt(it[5])}</td>
+    </tr>
+  `).join('');
+  rowsHtml += `<tr class="total-row">
+    <td colspan="6" class="num">รวมค่างานต้นทุนรางระบายน้ำ คสล. ต่อความยาว 1.00 เมตร</td>
+    <td class="num">${fmt(d.total)}</td>
+  </tr>`;
+  tb.innerHTML = rowsHtml;
 }
 
 function renderManholeDS402Detail() {
@@ -7785,9 +8004,12 @@ function exportExcelWorkbook() {
  ${makeSheet('ตาราง Factor F', ffCols, ffRowsXml, false, 1)}
 </Workbook>`;
 
-  const rawProjTitle = (projName || 'ประมาณราคางานถนน').trim().replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, ' ').slice(0, 100);
-  const safeProjName = rawProjTitle || 'ประมาณราคางานถนน';
-  const fileName = `${safeProjName}_${exportStampFile}.xls`;
+  const cleanFilePart = (s, maxLen) => String(s || '').trim().replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, ' ').slice(0, maxLen);
+  const safeProjName = cleanFilePart(projName, 60) || 'ประมาณราคางานถนน';
+  const safeRoadName = cleanFilePart(roadName, 60);
+  const fileName = safeRoadName
+    ? `${safeProjName}_${safeRoadName}_${exportStampFile}.xls`
+    : `${safeProjName}_${exportStampFile}.xls`;
   const blob = new Blob(['\uFEFF' + workbookXml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -8277,6 +8499,16 @@ function updateProjectProgressBars() {
   const pend = total - done;
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
+  let sumBudget = 0, sumEst = 0;
+  PROJECTS.forEach(p => {
+    sumBudget = round2(sumBudget + (parseFloat(p.budget) || 0));
+    sumEst = round2(sumEst + (parseFloat(p.finalTotal) || 0));
+  });
+  const kTot = document.getElementById('pkpiTotal'); if (kTot) kTot.textContent = `${total} โครงการ`;
+  const kDp  = document.getElementById('pkpiDonePend'); if (kDp) kDp.textContent = `${done} / ${pend} โครงการ`;
+  const kBud = document.getElementById('pkpiBudget'); if (kBud) kBud.textContent = `${fmt(sumBudget)} บาท`;
+  const kEst = document.getElementById('pkpiEstTotal'); if (kEst) kEst.textContent = `${fmt(sumEst)} บาท`;
+
   const sumEl = document.getElementById('projProgressSummary');
   if (sumEl) {
     sumEl.textContent = total === 0
@@ -8298,6 +8530,54 @@ function updateProjectProgressBars() {
   const topFill = document.getElementById('topProjProgressFill');
   if (topTxt) topTxt.textContent = pct === 100 && total > 0 ? `✅ เสร็จครบ ${done}/${total} (100%)` : `📋 เสร็จแล้ว ${done}/${total} (${pct}%)`;
   if (topFill) topFill.style.width = pct + '%';
+}
+
+function quickEditProjectMeta(id) {
+  const p = PROJECTS.find(x => x.id === id);
+  if (!p) return;
+  const newName = prompt('แก้ไขชื่อโครงการ:', p.name || '');
+  if (newName === null) return;
+  const newRoad = prompt('แก้ไขชื่อสายทาง:', p.roadName || '');
+  if (newRoad === null) return;
+  const newDraw = prompt('แก้ไขเลขที่แบบแปลน:', p.drawingNo || '');
+  if (newDraw === null) return;
+  const newBudStr = prompt('แก้ไขวงเงินงบประมาณ (บาท):', String(p.budget || 0));
+  if (newBudStr === null) return;
+
+  p.name = newName.trim() || p.name;
+  p.roadName = newRoad.trim();
+  p.drawingNo = newDraw.trim() || '-';
+  p.budget = parseFloat(String(newBudStr).replace(/,/g, '')) || 0;
+  p.updatedAt = new Date().toLocaleString('th-TH');
+  if (p.data && p.data.inputs) {
+    p.data.inputs.projectName = p.name;
+    p.data.inputs.roadName = p.roadName;
+    p.data.inputs.drawingNo = p.drawingNo;
+  }
+  if (CURRENT_PROJECT_ID === p.id) {
+    const elP = document.getElementById('projectName'); if (elP) elP.value = p.name;
+    const elR = document.getElementById('roadName'); if (elR) elR.value = p.roadName;
+    const elD = document.getElementById('drawingNo'); if (elD) elD.value = p.drawingNo;
+    recalcAll();
+  }
+  persistProjectsStore();
+  updateActiveProjBanner();
+  if (getCloudUrl()) cloudPush(true);
+}
+
+function exportProjectsPortfolioCSV() {
+  if (PROJECTS.length === 0) { alert('ยังไม่มีโครงการในแฟ้มสำหรับส่งออก'); return; }
+  let csv = '\uFEFFลำดับ,สถานะ,ชื่อโครงการ,สายทาง,เลขที่แบบ,ประเภทถนน,วงเงินงบประมาณ,ราคากลางสุทธิ,แก้ไขล่าสุด,เสร็จสิ้นเมื่อ\n';
+  PROJECTS.forEach((p, i) => {
+    const q = s => `"${String(s == null ? '' : s).replace(/"/g, '""')}"`;
+    const typeLbl = (ROAD_TYPE_META[p.roadType] || { label: p.roadType }).label;
+    csv += `${i+1},${q(p.completed ? 'ดำเนินการเสร็จแล้ว' : 'กำลังดำเนินการ')},${q(p.name)},${q(p.roadName)},${q(p.drawingNo)},${q(typeLbl)},${p.budget||0},${p.finalTotal||0},${q(p.updatedAt)},${q(p.completedAt||'')}\n`;
+  });
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Portfolio_Projects_2569_' + new Date().toISOString().slice(0, 10) + '.csv';
+  a.click();
 }
 
 function saveCurrentProject() {
@@ -8384,7 +8664,7 @@ function updateActiveProjBanner() {
       </label>
     </div>`;
   } else {
-    banner.innerHTML = '📌 กำลังทำงานบนโครงการใหม่ (ยังไม่ได้บันทึกเข้าแฟ้ม — กดปุ่ม <strong>💾 บันทึกทับโครงการปัจจุบัน</strong> ด้านบน หรือคลิก <strong>📂 แก้ไข</strong> จากตารางโครงการด้านล่าง)';
+    banner.innerHTML = '📌 กำลังทำงานบนโครงการใหม่ (ยังไม่ได้บันทึกเข้าแฟ้ม — กดปุ่ม <strong>💾 บันทึกทับโครงการปัจจุบัน</strong> ด้านบน หรือคลิก <strong>📂 เปิด</strong> จากตารางโครงการด้านล่าง)';
   }
 }
 
@@ -8392,13 +8672,28 @@ function renderProjectList() {
   updateProjectProgressBars();
   const tb = document.getElementById('projectListTbody');
   if (!tb) return;
-  const list = PROJECTS.filter(p => {
-    if (PROJECT_FILTER_MODE === 'done') return !!p.completed;
-    if (PROJECT_FILTER_MODE === 'pending') return !p.completed;
+  const q = (getStr('projSearchInput', '') || '').trim().toLowerCase();
+  const typeF = getStr('projTypeFilter', 'all');
+  const sortMode = getStr('projSortSelect', 'default');
+
+  let list = PROJECTS.filter(p => {
+    if (PROJECT_FILTER_MODE === 'done' && !p.completed) return false;
+    if (PROJECT_FILTER_MODE === 'pending' && p.completed) return false;
+    if (typeF !== 'all' && p.roadType !== typeF) return false;
+    if (q) {
+      const hay = `${p.name || ''} ${p.roadName || ''} ${p.drawingNo || ''} ${p.targetDesc || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
     return true;
   });
+
+  if (sortMode === 'name') list.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'th'));
+  else if (sortMode === 'drawing') list.sort((a, b) => (a.drawingNo || '').localeCompare(b.drawingNo || '', 'th'));
+  else if (sortMode === 'total_desc') list.sort((a, b) => (b.finalTotal || 0) - (a.finalTotal || 0));
+  else if (sortMode === 'pending_first') list.sort((a, b) => (a.completed ? 1 : 0) - (b.completed ? 1 : 0));
+
   if (list.length === 0) {
-    tb.innerHTML = '<tr><td colspan="9" class="center" style="padding:18px;color:var(--muted);">ไม่พบโครงการในหมวดที่เลือก — กดปุ่ม "📥 นำเข้าโครงการจาก CSV / Excel กองช่าง" หรือบันทึกโครงการใหม่</td></tr>';
+    tb.innerHTML = '<tr><td colspan="9" class="center" style="padding:18px;color:var(--muted);">ไม่พบโครงการตามเงื่อนไขที่ค้นหา — กดปุ่ม "📥 นำเข้าโครงการจาก CSV / Excel กองช่าง" หรือบันทึกโครงการใหม่</td></tr>';
     return;
   }
   tb.innerHTML = list.map((p, i) => {
@@ -8427,10 +8722,11 @@ function renderProjectList() {
       <td class="num" style="font-weight:700;color:var(--primary);">${fmt(p.finalTotal)}${budgetSub}</td>
       <td class="center">${statusBadge}</td>
       <td class="center" style="font-size:13.5px;">${p.updatedAt}</td>
-      <td class="center">
-        <button type="button" class="btn btn-primary btn-sm" onclick="openProject('${p.id}')">📂 แก้ไข</button>
-        <button type="button" class="btn btn-light btn-sm" onclick="duplicateProject('${p.id}')">📋 คัดลอก</button>
-        <button type="button" class="btn btn-danger btn-sm" onclick="deleteProject('${p.id}')">🗑️ ลบ</button>
+      <td class="center" style="white-space:nowrap;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="openProject('${p.id}')">📂 เปิด</button>
+        <button type="button" class="btn btn-light btn-sm" onclick="quickEditProjectMeta('${p.id}')" title="แก้ไขชื่อ/สายทาง/เลขที่แบบ/งบ">✏️</button>
+        <button type="button" class="btn btn-light btn-sm" onclick="duplicateProject('${p.id}')" title="คัดลอกโครงการ">📋</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="deleteProject('${p.id}')" title="ลบโครงการ">🗑️</button>
       </td>
     </tr>
   `;
