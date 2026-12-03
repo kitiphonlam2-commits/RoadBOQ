@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RoadEst 2569 Pro — ประมาณราคาถนน + แบบก่อสร้าง CAD A3 (บริหารแฟ้มโครงการ + หินคลุก/ลูกรังไม่มีไหล่ทาง + วัสดุฝาบ่อ/รางระบายน้ำ + ชื่อไฟล์ Excel ครบถ้วน) v52</title>
+<title>RoadEst 2569 Pro — ประมาณราคาถนน + แบบก่อสร้าง CAD A3 (จัดวางรูปตัดและรูปแปลนกึ่งกลางเป๊ะ) v55</title>
 <style>
   :root {
     --base-font: 19px;
@@ -1616,8 +1616,17 @@
     background: #ffffff;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
-    padding: 10px;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     text-align: center;
+  }
+  .xsec-preview-wrap svg,
+  .a3-cad-panel svg,
+  .a3-detail-cell svg {
+    display: block;
+    margin: auto;
   }
 
   /* A3 Drawing Sheet (Exact 420mm x 297mm Landscape) */
@@ -2835,7 +2844,7 @@
     <div class="section-title" style="margin-top:24px;">🌐 คู่มือการนำโปรแกรมนี้ขึ้นเว็บฟรี (GitHub Pages / Google Sites)</div>
     <div class="note-box" style="background:#f8fafc;border-color:#cbd5e1;">
       <strong>วิธีขึ้นเว็บผ่าน GitHub Pages (ใช้งานได้ทั้งคอมพิวเตอร์และ iPhone ฟรี 100%):</strong><br>
-      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v52.html</code> เป็น <strong><code>index.html</code></strong><br>
+      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v55.html</code> เป็น <strong><code>index.html</code></strong><br>
       2. เข้าเว็บ GitHub สร้าง Repository ใหม่ (เช่น <code>road-estimator-2569</code>) แล้วอัปโหลดไฟล์ <code>index.html</code> เข้าไป<br>
       3. ไปที่เมนู <strong>Settings → Pages → Branch: main → กด Save</strong> รอ 1 นาที จะได้ลิงก์เว็บใช้งานทันที (และสามารถนำลิงก์ไปฝังใน <strong>Google Sites</strong> ด้วยเมนู <em>Embed → By URL</em> ได้เช่นกัน)
     </div>
@@ -2922,6 +2931,7 @@
           </div>
         </div>
         <div class="xsec-preview-wrap" id="liveCrossSectionBox"></div>
+        <div class="xsec-preview-wrap" id="livePlanViewBox" style="margin-top:10px;"></div>
       </div>
     </details>
 
@@ -8892,71 +8902,73 @@ function getGarudaSVG(widthMm) {
   </svg>`;
 }
 
-function getCadHatchDefs(prefix) {
+function getCadHatchDefs(prefix, hatchScale) {
+  const hs = (hatchScale != null) ? hatchScale : 0.62;
+  const pt = `patternTransform="scale(${hs})"`;
   return `<defs>
-    <!-- Authentic AutoCAD Monochrome Engineering Hatches (DOH / DRR Blueprint Standard) -->
-    <pattern id="${prefix}_cad_conc" width="7" height="7" patternUnits="userSpaceOnUse">
+    <!-- Authentic Fine AutoCAD Monochrome Engineering Hatches (DOH / DRR Blueprint Standard) -->
+    <pattern id="${prefix}_cad_conc" width="7" height="7" patternUnits="userSpaceOnUse" ${pt}>
       <rect width="7" height="7" fill="#ffffff"/>
-      <polygon points="1.0,5.4 2.4,2.6 3.9,5.4" fill="none" stroke="#1e293b" stroke-width="0.22"/>
-      <polygon points="4.8,2.6 5.6,1.2 6.4,2.6" fill="none" stroke="#1e293b" stroke-width="0.20"/>
-      <circle cx="5.4" cy="5.3" r="0.26" fill="#1e293b"/>
-      <circle cx="1.2" cy="1.6" r="0.22" fill="#1e293b"/>
-      <circle cx="3.8" cy="1.4" r="0.18" fill="#1e293b"/>
+      <polygon points="1.0,5.4 2.4,2.6 3.9,5.4" fill="none" stroke="#1e293b" stroke-width="0.28"/>
+      <polygon points="4.8,2.6 5.6,1.2 6.4,2.6" fill="none" stroke="#1e293b" stroke-width="0.26"/>
+      <circle cx="5.4" cy="5.3" r="0.30" fill="#1e293b"/>
+      <circle cx="1.2" cy="1.6" r="0.25" fill="#1e293b"/>
+      <circle cx="3.8" cy="1.4" r="0.22" fill="#1e293b"/>
     </pattern>
-    <pattern id="${prefix}_cad_ac" width="4" height="4" patternUnits="userSpaceOnUse">
+    <pattern id="${prefix}_cad_ac" width="4" height="4" patternUnits="userSpaceOnUse" ${pt}>
       <rect width="4" height="4" fill="#ffffff"/>
-      <path d="M0,4 L4,0 M-1,1 L1,-1 M3,5 L5,3" stroke="#0f172a" stroke-width="0.26"/>
-      <path d="M0,0 L4,4 M-1,3 L1,5 M3,-1 L5,1" stroke="#334155" stroke-width="0.18"/>
-      <circle cx="2.0" cy="2.0" r="0.28" fill="#0f172a"/>
+      <path d="M0,4 L4,0 M-1,1 L1,-1 M3,5 L5,3" stroke="#0f172a" stroke-width="0.30"/>
+      <path d="M0,0 L4,4 M-1,3 L1,5 M3,-1 L5,1" stroke="#334155" stroke-width="0.22"/>
+      <circle cx="2.0" cy="2.0" r="0.30" fill="#0f172a"/>
     </pattern>
-    <pattern id="${prefix}_cad_base" width="7" height="5" patternUnits="userSpaceOnUse">
+    <pattern id="${prefix}_cad_base" width="7" height="5" patternUnits="userSpaceOnUse" ${pt}>
       <rect width="7" height="5" fill="#ffffff"/>
-      <polygon points="0.8,4.0 2.0,1.3 3.4,3.8" fill="none" stroke="#1e293b" stroke-width="0.24"/>
-      <polygon points="4.0,4.2 5.2,2.0 6.3,4.0" fill="none" stroke="#334155" stroke-width="0.22"/>
-      <circle cx="3.5" cy="1.1" r="0.22" fill="#1e293b"/>
-      <circle cx="1.0" cy="1.2" r="0.18" fill="#334155"/>
+      <polygon points="0.8,4.0 2.0,1.3 3.4,3.8" fill="none" stroke="#1e293b" stroke-width="0.28"/>
+      <polygon points="4.0,4.2 5.2,2.0 6.3,4.0" fill="none" stroke="#334155" stroke-width="0.26"/>
+      <circle cx="3.5" cy="1.1" r="0.26" fill="#1e293b"/>
+      <circle cx="1.0" cy="1.2" r="0.22" fill="#334155"/>
     </pattern>
-    <pattern id="${prefix}_cad_later" width="8" height="4.5" patternUnits="userSpaceOnUse">
+    <pattern id="${prefix}_cad_later" width="8" height="4.5" patternUnits="userSpaceOnUse" ${pt}>
       <rect width="8" height="4.5" fill="#ffffff"/>
-      <line x1="0" y1="2.2" x2="8" y2="2.2" stroke="#334155" stroke-width="0.18" stroke-dasharray="3.2,1.6"/>
-      <line x1="1.5" y1="4.0" x2="6.2" y2="4.0" stroke="#334155" stroke-width="0.18" stroke-dasharray="2.4,2.0"/>
-      <circle cx="1.2" cy="1.0" r="0.22" fill="#1e293b"/>
-      <circle cx="5.2" cy="1.2" r="0.24" fill="#1e293b"/>
-      <circle cx="7.2" cy="3.3" r="0.20" fill="#1e293b"/>
+      <line x1="0" y1="2.2" x2="8" y2="2.2" stroke="#334155" stroke-width="0.24" stroke-dasharray="3.2,1.6"/>
+      <line x1="1.5" y1="4.0" x2="6.2" y2="4.0" stroke="#334155" stroke-width="0.24" stroke-dasharray="2.4,2.0"/>
+      <circle cx="1.2" cy="1.0" r="0.26" fill="#1e293b"/>
+      <circle cx="5.2" cy="1.2" r="0.28" fill="#1e293b"/>
+      <circle cx="7.2" cy="3.3" r="0.24" fill="#1e293b"/>
     </pattern>
-    <pattern id="${prefix}_cad_sand" width="4" height="4" patternUnits="userSpaceOnUse">
+    <pattern id="${prefix}_cad_sand" width="4" height="4" patternUnits="userSpaceOnUse" ${pt}>
       <rect width="4" height="4" fill="#ffffff"/>
-      <circle cx="0.9" cy="1.0" r="0.26" fill="#1e293b"/>
-      <circle cx="2.9" cy="1.8" r="0.22" fill="#1e293b"/>
-      <circle cx="1.6" cy="3.1" r="0.24" fill="#1e293b"/>
-      <circle cx="3.4" cy="3.4" r="0.20" fill="#1e293b"/>
+      <circle cx="0.9" cy="1.0" r="0.30" fill="#1e293b"/>
+      <circle cx="2.9" cy="1.8" r="0.26" fill="#1e293b"/>
+      <circle cx="1.6" cy="3.1" r="0.28" fill="#1e293b"/>
+      <circle cx="3.4" cy="3.4" r="0.24" fill="#1e293b"/>
     </pattern>
-    <pattern id="${prefix}_cad_earth" width="10" height="10" patternUnits="userSpaceOnUse">
+    <pattern id="${prefix}_cad_earth" width="10" height="10" patternUnits="userSpaceOnUse" ${pt}>
       <rect width="10" height="10" fill="#ffffff"/>
-      <path d="M0.6,4.2 L4.2,0.6 M1.8,5.0 L5.0,1.8 M3.0,5.8 L5.8,3.0" stroke="#334155" stroke-width="0.22"/>
-      <path d="M5.6,5.8 L9.2,9.4 M6.8,5.0 L9.8,8.0 M4.6,6.8 L8.0,10.0" stroke="#334155" stroke-width="0.22"/>
+      <path d="M0.6,4.2 L4.2,0.6 M1.8,5.0 L5.0,1.8 M3.0,5.8 L5.8,3.0" stroke="#334155" stroke-width="0.28"/>
+      <path d="M5.6,5.8 L9.2,9.4 M6.8,5.0 L9.8,8.0 M4.6,6.8 L8.0,10.0" stroke="#334155" stroke-width="0.28"/>
     </pattern>
-    <pattern id="${prefix}_cad_lean" width="5" height="5" patternUnits="userSpaceOnUse">
+    <pattern id="${prefix}_cad_lean" width="5" height="5" patternUnits="userSpaceOnUse" ${pt}>
       <rect width="5" height="5" fill="#ffffff"/>
-      <path d="M0,5 L5,0" stroke="#334155" stroke-width="0.20"/>
-      <circle cx="1.5" cy="1.5" r="0.22" fill="#1e293b"/>
+      <path d="M0,5 L5,0" stroke="#334155" stroke-width="0.26"/>
+      <circle cx="1.5" cy="1.5" r="0.26" fill="#1e293b"/>
     </pattern>
-    <pattern id="${prefix}_cad_gravel" width="6" height="5" patternUnits="userSpaceOnUse">
+    <pattern id="${prefix}_cad_gravel" width="6" height="5" patternUnits="userSpaceOnUse" ${pt}>
       <rect width="6" height="5" fill="#ffffff"/>
-      <ellipse cx="1.8" cy="2.0" rx="1.1" ry="0.65" fill="none" stroke="#1e293b" stroke-width="0.22"/>
-      <ellipse cx="4.5" cy="3.7" rx="1.0" ry="0.6" fill="none" stroke="#1e293b" stroke-width="0.22"/>
-      <circle cx="4.4" cy="1.3" r="0.22" fill="#1e293b"/>
+      <ellipse cx="1.8" cy="2.0" rx="1.1" ry="0.65" fill="none" stroke="#1e293b" stroke-width="0.28"/>
+      <ellipse cx="4.5" cy="3.7" rx="1.0" ry="0.6" fill="none" stroke="#1e293b" stroke-width="0.28"/>
+      <circle cx="4.4" cy="1.3" r="0.26" fill="#1e293b"/>
     </pattern>
-    <pattern id="${prefix}_cad_fiber" width="4" height="4" patternUnits="userSpaceOnUse">
+    <pattern id="${prefix}_cad_fiber" width="4" height="4" patternUnits="userSpaceOnUse" ${pt}>
       <rect width="4" height="4" fill="#ffffff"/>
-      <path d="M0,4 L4,0 M0,0 L4,4" stroke="#0f172a" stroke-width="0.28"/>
+      <path d="M0,4 L4,0 M0,0 L4,4" stroke="#0f172a" stroke-width="0.32"/>
     </pattern>
-    <pattern id="${prefix}_cad_gnd" width="6" height="3.5" patternUnits="userSpaceOnUse">
-      <path d="M0,3.5 L2.8,0 M2.2,3.5 L5.0,0 M4.4,3.5 L6.0,1.4" stroke="#1e293b" stroke-width="0.25"/>
+    <pattern id="${prefix}_cad_gnd" width="6" height="3.5" patternUnits="userSpaceOnUse" ${pt}>
+      <path d="M0,3.5 L2.8,0 M2.2,3.5 L5.0,0 M4.4,3.5 L6.0,1.4" stroke="#1e293b" stroke-width="0.30"/>
     </pattern>
-    <pattern id="${prefix}_cad_mark" width="3.5" height="3.5" patternUnits="userSpaceOnUse">
+    <pattern id="${prefix}_cad_mark" width="3.5" height="3.5" patternUnits="userSpaceOnUse" ${pt}>
       <rect width="3.5" height="3.5" fill="#ffffff"/>
-      <path d="M0,3.5 L3.5,0" stroke="#0f172a" stroke-width="0.32"/>
+      <path d="M0,3.5 L3.5,0" stroke="#0f172a" stroke-width="0.36"/>
     </pattern>
   </defs>`;
 }
@@ -9052,24 +9064,58 @@ function cadDimV(x, y1, y2, label, fontSize) {
     <text x="${x + 1.8}" y="${mid + 1.3}" font-size="${fs}" font-weight="700" fill="#000">${label}</text>`;
 }
 
+function cadMiniNorthArrow(x, y, scale) {
+  const s = scale || 1;
+  return `<g transform="translate(${x},${y}) scale(${s})">
+    <circle cx="0" cy="0" r="5.6" fill="#fff" stroke="#000" stroke-width="0.45"/>
+    <circle cx="0" cy="0" r="4.6" fill="none" stroke="#000" stroke-width="0.22"/>
+    <line x1="0" y1="-7.2" x2="0" y2="6.8" stroke="#000" stroke-width="0.24"/>
+    <line x1="-6.6" y1="0" x2="6.6" y2="0" stroke="#000" stroke-width="0.24"/>
+    <polygon points="0,-6.6 2.1,0.2 0,-1.3" fill="#000"/>
+    <polygon points="0,-6.6 -2.1,0.2 0,-1.3" fill="#fff" stroke="#000" stroke-width="0.32"/>
+    <text x="0" y="-7.8" text-anchor="middle" font-size="3.6" font-weight="700" fill="#000">N</text>
+  </g>`;
+}
+
+function cadSectionCutLine(x, yTop, yBot, label) {
+  const lbl = label || 'A';
+  return `<g>
+    <line x1="${x}" y1="${yTop}" x2="${x}" y2="${yBot}" stroke="#000" stroke-width="0.52" stroke-dasharray="5.5,1.6,1.2,1.6"/>
+    <!-- Top Section Flag -->
+    <line x1="${x}" y1="${yTop}" x2="${x + 5.2}" y2="${yTop}" stroke="#000" stroke-width="0.58"/>
+    <polygon points="${x + 5.8},${yTop} ${x + 3.0},${yTop - 1.35} ${x + 3.0},${yTop + 1.35}" fill="#000"/>
+    <circle cx="${x}" cy="${yTop - 3.6}" r="2.8" fill="#fff" stroke="#000" stroke-width="0.45"/>
+    <text x="${x}" y="${yTop - 2.3}" text-anchor="middle" font-size="3.6" font-weight="700" fill="#000">${lbl}</text>
+    <!-- Bottom Section Flag -->
+    <line x1="${x}" y1="${yBot}" x2="${x + 5.2}" y2="${yBot}" stroke="#000" stroke-width="0.58"/>
+    <polygon points="${x + 5.8},${yBot} ${x + 3.0},${yBot - 1.35} ${x + 3.0},${yBot + 1.35}" fill="#000"/>
+    <circle cx="${x}" cy="${yBot + 3.6}" r="2.8" fill="#fff" stroke="#000" stroke-width="0.45"/>
+    <text x="${x}" y="${yBot + 4.9}" text-anchor="middle" font-size="3.6" font-weight="700" fill="#000">${lbl}</text>
+  </g>`;
+}
+
 function buildCrossSectionSVG(scaleDenom, useMmUnits, customIdPrefix) {
   if (!lastState || !lastState.W) return '';
   const st = lastState;
   const pfx = customIdPrefix || ('h' + Math.floor(Math.random() * 1e5));
   const W = Math.max(2, st.W || 4);
-  const shW = Math.max(0, st.shW || 0);
+  const shW = (CURRENT_ROAD_TYPE === 'crushed' || CURRENT_ROAD_TYPE === 'earth') ? 0 : Math.max(0, st.shW || 0);
   const mmPerM = 1000 / (scaleDenom || 50);
 
-  const svgWmm = 326;
-  const svgHmm = 112;
+  const svgWmm = 328;
+  const svgHmm = 132;
   const cx = svgWmm / 2;
-  const topY = 33;
+  const topY = 35.5;
 
-  // Keep road section well-proportioned inside center 150mm so left & right CAD callouts never clip!
+  // Enlarged road cross-section body (148..174mm wide) with crisp left/right CAD callouts
   const rawRoadW = W * mmPerM;
   const rawShW = shW * mmPerM;
-  const maxBodyW = 148;
-  const drawScaleFix = (rawRoadW + 2 * rawShW > maxBodyW) ? (maxBodyW / (rawRoadW + 2 * rawShW)) : Math.min(1, maxBodyW / Math.max(100, rawRoadW + 2 * rawShW));
+  const rawTotalW = rawRoadW + 2 * rawShW;
+  const maxBodyW = 172;
+  const minBodyW = 148;
+  const drawScaleFix = rawTotalW > maxBodyW
+    ? (maxBodyW / rawTotalW)
+    : (rawTotalW < minBodyW ? (minBodyW / Math.max(1, rawTotalW)) : 1.0);
   const roadPxW = rawRoadW * drawScaleFix;
   const shPxW = rawShW * drawScaleFix;
 
@@ -9078,138 +9124,183 @@ function buildCrossSectionSVG(scaleDenom, useMmUnits, customIdPrefix) {
   const xShL = xL - shPxW;
   const xShR = xR + shPxW;
   const slopePct = (CURRENT_ROAD_TYPE === 'concrete' || CURRENT_ROAD_TYPE === 'asphalt') ? 2 : 4;
-  const crownDrop = Math.min(2.8, (W / 2) * (slopePct / 100) * mmPerM * 2.0);
-  const shDrop = shW > 0 ? Math.min(2.2, Math.max(1.2, shPxW * 0.08)) : 0;
+  const crownDrop = Math.min(3.8, (W / 2) * (slopePct / 100) * mmPerM * 2.75);
+  const shDrop = shW > 0 ? Math.min(2.8, Math.max(1.5, shPxW * 0.095)) : 0;
 
   let layersSvg = '';
   let calloutsSvg = '';
   let sideDimsSvg = '';
+  let thickStackSvg = '';
   let titleText = '';
-  let bottomY = topY + 18;
-  const lxShelf = Math.max(62, xShL - 18);
-  const rxShelf = Math.min(svgWmm - 62, xShR + 18);
+  let bottomY = topY + 28;
+  let toeLeftX = xShL - 12;
+  let toeRightX = xShR + 12;
+  const lxShelf = Math.max(54, xShL - 18);
+  const rxShelf = Math.min(svgWmm - 54, xShR + 18);
 
   if (CURRENT_ROAD_TYPE === 'concrete') {
-    const tMm = Math.max(7.2, Math.min(11.5, (st.T || 0.15) * mmPerM * 2.4));
-    const sMm = Math.max(3.6, Math.min(6.0, (st.sandT || 0.05) * mmPerM * 2.4));
+    const tMm = Math.max(11.5, Math.min(16.5, (st.T || 0.15) * mmPerM * 3.5));
+    const sMm = Math.max(5.5, Math.min(8.2, (st.sandT || 0.05) * mmPerM * 3.5));
     const baseT = getNum('concBaseT', 0);
     const subT = getNum('concSubbaseT', 0);
-    const bMm = baseT > 0 ? Math.max(5.0, Math.min(7.5, baseT * mmPerM * 1.6)) : 0;
-    const sbMm = subT > 0 ? Math.max(5.0, Math.min(7.5, subT * mmPerM * 1.6)) : 0;
+    const bMm = baseT > 0 ? Math.max(6.8, Math.min(9.8, baseT * mmPerM * 2.2)) : 0;
+    const sbMm = subT > 0 ? Math.max(6.8, Math.min(9.8, subT * mmPerM * 2.2)) : 0;
+    const sgT = getNum('subgradeCompT', 0.15);
+    const sgMm = sgT > 0 ? 5.6 : 0;
     bottomY = topY + tMm + sMm + bMm + sbMm;
     const cSpec = CONC_SPECS[getStr('concGrade', 'c3')] || CONC_SPECS.c3;
     const hasLong = getStr('hasLongJoint', 'มี') === 'มี';
-    titleText = `รูปตัดตามขวางมาตรฐานถนนคอนกรีตเสริมเหล็ก (คสล.) — มาตราส่วน 1 : ${scaleDenom}`;
+    titleText = `รูปตัดตามขวางมาตรฐานถนนคอนกรีตเสริมเหล็ก (SECTION A-A · มาตราส่วน 1 : ${scaleDenom})`;
 
-    // Rebar mesh longitudinal line + transverse steel dots at 5 cm cover
+    // Wire mesh longitudinal wire + transverse dots at 5 cm cover
     let meshDots = '';
-    const dotStep = Math.max(7, roadPxW / 14);
-    for (let x = xL + 4; x <= xR - 4; x += dotStep) {
-      meshDots += `<circle cx="${x.toFixed(1)}" cy="${(topY + crownDrop * Math.abs(x - cx) / (roadPxW / 2) + tMm * 0.36).toFixed(1)}" r="0.55" fill="#000"/>`;
+    const dotStep = Math.max(6.8, roadPxW / 18);
+    for (let x = xL + 4.0; x <= xR - 4.0; x += dotStep) {
+      if (hasLong && Math.abs(x - cx) < 3.0) continue;
+      meshDots += `<circle cx="${x.toFixed(1)}" cy="${(topY + crownDrop * Math.abs(x - cx) / (roadPxW / 2) + tMm * 0.34).toFixed(1)}" r="0.68" fill="#000"/>`;
     }
-    const toeOut = 10;
+    // Deformed Tie Bar ribs across centerline longitudinal joint
+    let tieRibs = '';
+    if (hasLong) {
+      for (let tx = cx - 7.5; tx <= cx + 7.5; tx += 2.0) {
+        tieRibs += `<line x1="${tx.toFixed(1)}" y1="${(topY + tMm * 0.56 - 1.0).toFixed(1)}" x2="${(tx + 0.7).toFixed(1)}" y2="${(topY + tMm * 0.56 + 1.0).toFixed(1)}" stroke="#000" stroke-width="0.36"/>`;
+      }
+    }
+    const toeOut = 11.5;
+    toeLeftX = xShL - toeOut;
+    toeRightX = xShR + toeOut;
 
     layersSvg = `
-      <!-- Subgrade Ground Line + Monochrome CAD Ground Hatch -->
-      <rect x="${xShL - toeOut - 12}" y="${bottomY}" width="${(xShR - xShL) + 2 * toeOut + 24}" height="4.2" fill="url(#${pfx}_cad_gnd)"/>
-      <line x1="${xShL - toeOut - 14}" y1="${bottomY}" x2="${xShR + toeOut + 14}" y2="${bottomY}" stroke="#000" stroke-width="0.6"/>
-      ${cadElevTri(xShL - toeOut - 7, bottomY, '', false)}
+      <!-- Subgrade Compaction Zone (0.15 m) + Natural Ground Line (N.G.L.) -->
+      ${sgMm > 0 ? `<rect x="${toeLeftX - 4}" y="${bottomY}" width="${(toeRightX - toeLeftX) + 8}" height="${sgMm}" fill="url(#${pfx}_cad_earth)" opacity="0.45" stroke="#000" stroke-width="0.32" stroke-dasharray="2.6,1.4"/>` : ''}
+      <rect x="${toeLeftX - 16}" y="${bottomY + sgMm}" width="${(toeRightX - toeLeftX) + 32}" height="4.2" fill="url(#${pfx}_cad_gnd)"/>
+      <line x1="${toeLeftX - 18}" y1="${bottomY}" x2="${toeRightX + 18}" y2="${bottomY}" stroke="#000" stroke-width="0.68"/>
+      ${cadElevTri(toeLeftX - 10, bottomY, 'N.G.L.', false)}
+      ${cadElevTri(cx, topY, 'F.G.L.', false)}
 
       <!-- Optional Subbase & Base -->
-      ${sbMm > 0 ? `<polygon points="${xShL - 5},${topY + tMm + sMm + bMm} ${xShR + 5},${topY + tMm + sMm + bMm} ${xShR + toeOut},${bottomY} ${xShL - toeOut},${bottomY}" fill="url(#${pfx}_cad_later)" stroke="#000" stroke-width="0.45"/>` : ''}
-      ${bMm > 0 ? `<polygon points="${xShL - 2},${topY + tMm + sMm} ${xShR + 2},${topY + tMm + sMm} ${xShR + 5},${topY + tMm + sMm + bMm} ${xShL - 5},${topY + tMm + sMm + bMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.45"/>` : ''}
+      ${sbMm > 0 ? `<polygon points="${xShL - 5.5},${topY + tMm + sMm + bMm} ${xShR + 5.5},${topY + tMm + sMm + bMm} ${toeRightX},${bottomY} ${toeLeftX},${bottomY}" fill="url(#${pfx}_cad_later)" stroke="#000" stroke-width="0.52"/>` : ''}
+      ${bMm > 0 ? `<polygon points="${xShL - 2.5},${topY + tMm + sMm} ${xShR + 2.5},${topY + tMm + sMm} ${xShR + 5.5},${topY + tMm + sMm + bMm} ${xShL - 5.5},${topY + tMm + sMm + bMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.52"/>` : ''}
 
-      <!-- Sand Bedding Layer + Waterproof Plastic Sheet -->
-      <rect x="${xL}" y="${topY + tMm}" width="${roadPxW}" height="${sMm}" fill="url(#${pfx}_cad_sand)" stroke="#000" stroke-width="0.45"/>
-      <line x1="${xL}" y1="${topY + tMm + 0.35}" x2="${xR}" y2="${topY + tMm + 0.35}" stroke="#000" stroke-width="0.85" stroke-dasharray="3.5,0.8"/>
+      <!-- Sand Bedding Layer + Waterproof Plastic Sheet (0.07 mm) -->
+      <rect x="${xL}" y="${topY + tMm}" width="${roadPxW}" height="${sMm}" fill="url(#${pfx}_cad_sand)" stroke="#000" stroke-width="0.52"/>
+      <line x1="${xL}" y1="${topY + tMm + 0.45}" x2="${xR}" y2="${topY + tMm + 0.45}" stroke="#000" stroke-width="1.0" stroke-dasharray="3.2,0.8"/>
 
       <!-- Concrete Pavement Slab -->
-      <polygon points="${xL},${topY + crownDrop} ${cx},${topY} ${xR},${topY + crownDrop} ${xR},${topY + tMm} ${xL},${topY + tMm}" fill="url(#${pfx}_cad_conc)" stroke="#000" stroke-width="0.72"/>
-      <!-- Reinforcement Wire Mesh / Rebar Line + Transverse Dots -->
-      <polyline points="${xL + 2},${topY + crownDrop + tMm * 0.36} ${cx},${topY + tMm * 0.36} ${xR - 2},${topY + crownDrop + tMm * 0.36}" fill="none" stroke="#000" stroke-width="0.48"/>
+      <polygon points="${xL},${topY + crownDrop} ${cx},${topY} ${xR},${topY + crownDrop} ${xR},${topY + tMm} ${xL},${topY + tMm}" fill="url(#${pfx}_cad_conc)" stroke="#000" stroke-width="0.84"/>
+      <!-- Reinforcement Wire Mesh / Rebar Line + Transverse Dots (5 cm cover) -->
+      <polyline points="${xL + 2.0},${topY + crownDrop + tMm * 0.34} ${cx - (hasLong ? 1.8 : 0)},${topY + tMm * 0.34}" fill="none" stroke="#000" stroke-width="0.56"/>
+      <polyline points="${cx + (hasLong ? 1.8 : 0)},${topY + tMm * 0.34} ${xR - 2.0},${topY + crownDrop + tMm * 0.34}" fill="none" stroke="#000" stroke-width="0.56"/>
       ${meshDots}
-      <!-- Longitudinal Joint & Tie Bar at Centerline -->
+      <!-- Longitudinal Saw-Cut Joint & Deformed Tie Bar at Centerline -->
       ${hasLong ? `
-        <rect x="${cx - 0.65}" y="${topY}" width="1.3" height="2.4" fill="#000"/>
-        <line x1="${cx}" y1="${topY + 2.4}" x2="${cx}" y2="${topY + tMm}" stroke="#000" stroke-width="0.35" stroke-dasharray="1.2,0.8"/>
-        <line x1="${cx - 6.5}" y1="${topY + tMm * 0.56}" x2="${cx + 6.5}" y2="${topY + tMm * 0.56}" stroke="#000" stroke-width="0.85"/>
+        <rect x="${cx - 0.85}" y="${topY}" width="1.7" height="3.2" fill="#000"/>
+        <line x1="${cx}" y1="${topY + 3.2}" x2="${cx}" y2="${topY + tMm}" stroke="#000" stroke-width="0.4" stroke-dasharray="1.4,0.8"/>
+        <line x1="${cx - 8.5}" y1="${topY + tMm * 0.56}" x2="${cx + 8.5}" y2="${topY + tMm * 0.56}" stroke="#000" stroke-width="1.05"/>
+        ${tieRibs}
       ` : ''}
 
       <!-- Crushed Rock Shoulders with Tapered Side Slope 1:1.5 -->
       ${shW > 0 ? `
-        <polygon points="${xShL},${topY + crownDrop + shDrop} ${xL},${topY + crownDrop} ${xL},${topY + tMm + sMm} ${xShL - toeOut},${topY + tMm + sMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.55"/>
-        <polygon points="${xR},${topY + crownDrop} ${xShR},${topY + crownDrop + shDrop} ${xShR + toeOut},${topY + tMm + sMm} ${xR},${topY + tMm + sMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.55"/>
-        <text x="${(xShL + xL)/2}" y="${topY + crownDrop - 0.8}" text-anchor="middle" font-size="3.1" font-weight="700">4%</text>
-        <text x="${(xR + xShR)/2}" y="${topY + crownDrop - 0.8}" text-anchor="middle" font-size="3.1" font-weight="700">4%</text>
-        ${cadSlopeTri(xShR + 1.5, topY + crownDrop + shDrop + 1.5, 5.5, 3.8, '1.5', '1')}
+        <polygon points="${xShL},${topY + crownDrop + shDrop} ${xL},${topY + crownDrop} ${xL},${topY + tMm + sMm} ${toeLeftX},${topY + tMm + sMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.62"/>
+        <polygon points="${xR},${topY + crownDrop} ${xShR},${topY + crownDrop + shDrop} ${toeRightX},${topY + tMm + sMm} ${xR},${topY + tMm + sMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.62"/>
+        <text x="${(xShL + xL)/2}" y="${topY + crownDrop - 1.0}" text-anchor="middle" font-size="3.2" font-weight="700">4%</text>
+        <text x="${(xR + xShR)/2}" y="${topY + crownDrop - 1.0}" text-anchor="middle" font-size="3.2" font-weight="700">4%</text>
+        ${cadSlopeTri(xShR + 1.8, topY + crownDrop + shDrop + 1.6, 5.8, 3.9, '1.5', '1')}
+        ${cadSlopeTri(xShL - 1.8, topY + crownDrop + shDrop + 1.6, -5.8, 3.9, '1.5', '1')}
         ${cadDimHExt(xShL, xL, topY - 6.2, shW.toFixed(2), topY + crownDrop + shDrop, 3.6)}
         ${cadDimHExt(xR, xShR, topY - 6.2, shW.toFixed(2), topY + crownDrop + shDrop, 3.6)}
       ` : ''}
     `;
 
-    // Direct CAD Callouts (Right Side: Concrete, Steel, Sand; Left Side: Shoulder, Base/Subbase, Subgrade)
-    calloutsSvg =
-      cadCallout(cx + roadPxW * 0.28, topY + tMm * 0.22, xShR + 14, topY + 2, rxShelf, `ผิวทาง คสล. ${cSpec.cubeKsc} Ksc (ทรงกระบอก ${cSpec.cylKsc})`, `หนา ${(st.T||0.15).toFixed(2)} ม. (บ่ม ≥ 7 วัน · รับแรงตามเกณฑ์)`, false, 3.7) +
-      cadCallout(cx + roadPxW * 0.16, topY + tMm * 0.42, xShR + 14, topY + 14.5, rxShelf, `${getSelectedSteelLabel(true)}`, `วางต่ำกว่าผิวบน 5 ซม.${hasLong ? ' + Tie DB'+getStr('tieDia','12') : ''}`, false, 3.7) +
-      cadCallout(xR - 4, topY + tMm + sMm * 0.5, xShR + 14, topY + 27, rxShelf, `ทรายหยาบรองพื้นหนา ${(st.sandT||0.05).toFixed(2)} ม.`, `บดอัดแน่น + แผ่นพลาสติก 0.07 มม.`, false, 3.8) +
-      cadCallout(shW > 0 ? (xShL + shPxW * 0.5) : xL, topY + crownDrop + shDrop + 2.5, xShL - 14, topY + 5, lxShelf, shW > 0 ? `ไหล่ทางหินคลุกข้างละ ${shW.toFixed(2)} ม.` : `ขอบผิวจราจร คสล. เก็บงานเรียบร้อย`, shW > 0 ? `บดอัดแน่น ≥ 95% Mod. Proctor` : ``, true, 3.8) +
-      (bMm > 0 ? cadCallout(xL + 6, topY + tMm + sMm + bMm * 0.5, xShL - 14, topY + 18, lxShelf, `พื้นทางหินคลุกหนา ${baseT.toFixed(2)} ม.`, `CBR ≥ 80%, 95% Mod. Proctor`, true, 3.7) : '') +
-      (sbMm > 0 ? cadCallout(xL + 10, topY + tMm + sMm + bMm + sbMm * 0.5, xShL - 14, topY + (bMm>0?30:18), lxShelf, `รองพื้นทางลูกรังหนา ${subT.toFixed(2)} ม.`, `CBR ≥ 25%, 95% Mod. Proctor`, true, 3.7) : '') +
-      cadCallout(cx - roadPxW * 0.22, bottomY + 1.5, xShL - 14, Math.max(bottomY + 12, topY + (bMm>0&&sbMm>0?42:30)), lxShelf, `คันทางเดิมเกรดปรับแต่งบดอัดแน่น`, `ความแน่น ≥ 95% Standard Proctor`, true, 3.8);
+    // Vertical Layer Thickness Indicator Stack on Right Side of Slab
+    const xThk = toeRightX + 3.5;
+    thickStackSvg =
+      cadDimV(xThk, topY + crownDrop, topY + tMm, `${(st.T||0.15).toFixed(2)}`, 3.1) +
+      cadDimV(xThk, topY + tMm, topY + tMm + sMm, `${(st.sandT||0.05).toFixed(2)}`, 3.0) +
+      (bMm > 0 ? cadDimV(xThk, topY + tMm + sMm, topY + tMm + sMm + bMm, `${baseT.toFixed(2)}`, 3.0) : '') +
+      (sbMm > 0 ? cadDimV(xThk, topY + tMm + sMm + bMm, bottomY, `${subT.toFixed(2)}`, 3.0) : '');
 
-    // Bottom overall width dimension
+    // Direct CAD Callouts (cleanly spaced so zero overlap)
+    calloutsSvg =
+      cadCallout(cx + roadPxW * 0.28, topY + tMm * 0.22, xShR + 17, topY + 1.5, rxShelf + 4, `ผิวทาง คสล. ${cSpec.cubeKsc} Ksc (ทรงกระบอก ${cSpec.cylKsc})`, `หนา ${(st.T||0.15).toFixed(2)} ม. (บ่ม ≥ 7 วัน · ผิวหยาบกันลื่น)`, false, 3.45) +
+      cadCallout(cx + roadPxW * 0.16, topY + tMm * 0.42, xShR + 17, topY + 15.0, rxShelf + 4, `${getSelectedSteelLabel(true)}`, `วางต่ำกว่าผิวบน 5 ซม.${hasLong ? ' + Tie DB'+getStr('tieDia','12')+' @0.50' : ''}`, false, 3.45) +
+      cadCallout(xR - 4, topY + tMm + sMm * 0.5, xShR + 17, topY + 28.5, rxShelf + 4, `ทรายหยาบรองพื้นหนา ${(st.sandT||0.05).toFixed(2)} ม.`, `บดอัดแน่น + แผ่นพลาสติกหนา ≥ 0.07 มม.`, false, 3.45) +
+      cadCallout(shW > 0 ? (xShL + shPxW * 0.5) : xL, topY + crownDrop + shDrop + 2.4, xShL - 15, topY + 4.5, lxShelf - 4, shW > 0 ? `ไหล่ทางหินคลุกข้างละ ${shW.toFixed(2)} ม.` : `ขอบผิวจราจร คสล. เก็บงานเรียบร้อย`, shW > 0 ? `บดอัดแน่น ≥ 95% Mod. Proctor (ลาด 4%)` : ``, true, 3.45) +
+      (bMm > 0 ? cadCallout(xL + 6, topY + tMm + sMm + bMm * 0.5, xShL - 15, topY + 18.0, lxShelf - 4, `พื้นทางหินคลุกหนา ${baseT.toFixed(2)} ม.`, `CBR ≥ 80%, ≥ 95% Mod. Proctor`, true, 3.4) : '') +
+      (sbMm > 0 ? cadCallout(xL + 10, topY + tMm + sMm + bMm + sbMm * 0.5, xShL - 15, topY + (bMm>0?31.0:18.0), lxShelf - 4, `รองพื้นทางลูกรังหนา ${subT.toFixed(2)} ม.`, `CBR ≥ 25%, ≥ 95% Mod. Proctor`, true, 3.4) : '') +
+      cadCallout(cx - roadPxW * 0.22, bottomY + (sgMm>0?sgMm*0.5:1.5), xShL - 15, Math.max(bottomY + sgMm + 10, topY + (bMm>0&&sbMm>0?44.0:31.0)), lxShelf - 4, `คันทางเดิมเกรดปรับแต่งบดอัดแน่น${sgT>0?' ('+sgT.toFixed(2)+' ม.)':''}`, `ความแน่น ≥ 95% Standard Proctor`, true, 3.45);
+
     if (shW > 0) {
-      sideDimsSvg = cadDimHExt(xShL, xShR, bottomY + 15.5, `ความกว้างรวมผิวจราจรและไหล่ทาง = ${(W + 2 * shW).toFixed(2)} ม.`, bottomY, 4.0);
+      sideDimsSvg = cadDimHExt(xShL, xShR, bottomY + sgMm + 16.5, `ความกว้างรวมผิวจราจรและไหล่ทาง = ${(W + 2 * shW).toFixed(2)} ม.`, bottomY + sgMm, 4.1);
     }
 
   } else if (CURRENT_ROAD_TYPE === 'asphalt') {
-    const acMm = Math.max(5.0, Math.min(8.5, ((st.acThickCm || 5) / 100) * mmPerM * 3.0));
-    const bMm = (st.acBaseT || 0) > 0 ? Math.max(5.5, Math.min(8.5, st.acBaseT * mmPerM * 1.8)) : 0;
-    const scMm = (st.acSoilCemT || 0) > 0 ? Math.max(5.5, Math.min(8.5, st.acSoilCemT * mmPerM * 1.8)) : 0;
-    const sbMm = (st.acSubbaseT || 0) > 0 ? Math.max(5.5, Math.min(8.5, st.acSubbaseT * mmPerM * 1.8)) : 0;
-    const existConcMm = (bMm === 0 && scMm === 0 && sbMm === 0) ? 6.5 : 0;
+    const acMm = Math.max(8.2, Math.min(12.2, ((st.acThickCm || 5) / 100) * mmPerM * 4.2));
+    const bMm = (st.acBaseT || 0) > 0 ? Math.max(7.2, Math.min(10.5, st.acBaseT * mmPerM * 2.3)) : 0;
+    const scMm = (st.acSoilCemT || 0) > 0 ? Math.max(7.2, Math.min(10.5, st.acSoilCemT * mmPerM * 2.3)) : 0;
+    const sbMm = (st.acSubbaseT || 0) > 0 ? Math.max(7.2, Math.min(10.5, st.acSubbaseT * mmPerM * 2.3)) : 0;
+    const existConcMm = (bMm === 0 && scMm === 0 && sbMm === 0) ? 9.5 : 0;
+    const sgT = getNum('subgradeCompT', 0.15);
+    const sgMm = (existConcMm === 0 && sgT > 0) ? 5.5 : 0;
     bottomY = topY + acMm + bMm + scMm + sbMm + existConcMm;
-    titleText = `รูปตัดตามขวางมาตรฐานถนนลาดยาง ${st.acSurfaceType === 'AC' ? 'แอสฟัลท์ติกคอนกรีต (AC)' : st.acSurfaceType} — มาตราส่วน 1 : ${scaleDenom}`;
+    titleText = `รูปตัดตามขวางมาตรฐานถนนลาดยาง ${st.acSurfaceType === 'AC' ? 'แอสฟัลท์ติกคอนกรีต (AC)' : st.acSurfaceType} (SECTION A-A · มาตราส่วน 1 : ${scaleDenom})`;
 
     let curY = topY + acMm;
+    const edgeOut = (bMm>0?3.5:0) + (scMm>0?3.5:0) + (sbMm>0?5.5:0) + 5.5;
+    toeLeftX = xShL - edgeOut;
+    toeRightX = xShR + edgeOut;
+
     layersSvg = `
-      <!-- AC / Surface Wearing Course -->
-      <polygon points="${xL},${topY + crownDrop} ${cx},${topY} ${xR},${topY + crownDrop} ${xR},${topY + acMm} ${xL},${topY + acMm}" fill="url(#${pfx}_cad_ac)" stroke="#000" stroke-width="0.72"/>
-      <!-- Prime / Tack Coat Bold Dashed Line -->
-      <line x1="${xL}" y1="${topY + acMm}" x2="${xR}" y2="${topY + acMm}" stroke="#000" stroke-width="1.05" stroke-dasharray="3.2,1.2"/>
+      <!-- AC / Wearing Course with Edge Marking Ticks -->
+      <polygon points="${xL},${topY + crownDrop} ${cx},${topY} ${xR},${topY + crownDrop} ${xR},${topY + acMm} ${xL},${topY + acMm}" fill="url(#${pfx}_cad_ac)" stroke="#000" stroke-width="0.84"/>
+      <rect x="${cx - 1.0}" y="${topY - 0.55}" width="2.0" height="1.0" fill="#000"/>
+      <rect x="${xL + 1.8}" y="${topY + crownDrop - 0.55}" width="2.2" height="0.9" fill="#000"/>
+      <rect x="${xR - 4.0}" y="${topY + crownDrop - 0.55}" width="2.2" height="0.9" fill="#000"/>
+      <!-- Prime / Tack Coat Bold Dashed Interface -->
+      <line x1="${xL}" y1="${topY + acMm}" x2="${xR}" y2="${topY + acMm}" stroke="#000" stroke-width="1.2" stroke-dasharray="3.2,1.1"/>
+      ${cadElevTri(cx, topY, 'F.G.L.', false)}
       ${shW > 0 ? `
-        <polygon points="${xShL},${topY + crownDrop + shDrop} ${xL},${topY + crownDrop} ${xL},${topY + acMm} ${xShL - 3},${topY + acMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.5"/>
-        <polygon points="${xR},${topY + crownDrop} ${xShR},${topY + crownDrop + shDrop} ${xShR + 3},${topY + acMm} ${xR},${topY + acMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.5"/>
+        <polygon points="${xShL},${topY + crownDrop + shDrop} ${xL},${topY + crownDrop} ${xL},${topY + acMm} ${xShL - 4.0},${topY + acMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.6"/>
+        <polygon points="${xR},${topY + crownDrop} ${xShR},${topY + crownDrop + shDrop} ${xShR + 4.0},${topY + acMm} ${xR},${topY + acMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.6"/>
+        ${cadSlopeTri(xShR + 1.8, topY + crownDrop + shDrop + 1.4, 5.4, 3.6, '1.5', '1')}
         ${cadDimHExt(xShL, xL, topY - 6.2, shW.toFixed(2), topY + crownDrop + shDrop, 3.6)}
         ${cadDimHExt(xR, xShR, topY - 6.2, shW.toFixed(2), topY + crownDrop + shDrop, 3.6)}
       ` : ''}
     `;
 
+    const xThk = toeRightX + 3.5;
+    thickStackSvg = cadDimV(xThk, topY + crownDrop, topY + acMm, `${(st.acThickCm||5).toFixed(0)} ซม.`, 3.0);
+
     const extraRight = [], extraLeft = [];
     if (bMm > 0) {
-      layersSvg += `<polygon points="${xShL - 3},${curY} ${xShR + 3},${curY} ${xShR + 6},${curY + bMm} ${xShL - 6},${curY + bMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.48"/>`;
+      layersSvg += `<polygon points="${xShL - 4.0},${curY} ${xShR + 4.0},${curY} ${xShR + 7.5},${curY + bMm} ${xShL - 7.5},${curY + bMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.54"/>`;
+      thickStackSvg += cadDimV(xThk, curY, curY + bMm, `${st.acBaseT.toFixed(2)}`, 3.0);
       extraRight.push({ x: xR - 4, y: curY + bMm * 0.5, l1: `พื้นทางหินคลุกหนา ${st.acBaseT.toFixed(2)} ม.`, l2: `CBR ≥ 80%, ≥ 95% Mod. Proctor` });
       curY += bMm;
     }
     if (scMm > 0) {
-      layersSvg += `<polygon points="${xShL - 6},${curY} ${xShR + 6},${curY} ${xShR + 9},${curY + scMm} ${xShL - 9},${curY + scMm}" fill="url(#${pfx}_cad_lean)" stroke="#000" stroke-width="0.48"/>`;
+      layersSvg += `<polygon points="${xShL - 7.5},${curY} ${xShR + 7.5},${curY} ${xShR + 11.0},${curY + scMm} ${xShL - 11.0},${curY + scMm}" fill="url(#${pfx}_cad_lean)" stroke="#000" stroke-width="0.54"/>`;
+      thickStackSvg += cadDimV(xThk, curY, curY + scMm, `${st.acSoilCemT.toFixed(2)}`, 3.0);
       extraLeft.push({ x: xL + 4, y: curY + scMm * 0.5, l1: `พื้นทางลูกรังผสมซีเมนต์ 5%`, l2: `หนา ${st.acSoilCemT.toFixed(2)} ม. (UCS ≥ 17.5 ksc)` });
       curY += scMm;
     }
     if (sbMm > 0) {
-      layersSvg += `<polygon points="${xShL - 6},${curY} ${xShR + 6},${curY} ${xShR + 11},${curY + sbMm} ${xShL - 11},${curY + sbMm}" fill="url(#${pfx}_cad_later)" stroke="#000" stroke-width="0.48"/>`;
+      layersSvg += `<polygon points="${xShL - 7.5},${curY} ${xShR + 7.5},${curY} ${xShR + 13.0},${curY + sbMm} ${xShL - 13.0},${curY + sbMm}" fill="url(#${pfx}_cad_later)" stroke="#000" stroke-width="0.54"/>`;
+      thickStackSvg += cadDimV(xThk, curY, curY + sbMm, `${st.acSubbaseT.toFixed(2)}`, 3.0);
       extraLeft.push({ x: xL + 4, y: curY + sbMm * 0.5, l1: `รองพื้นทางลูกรังหนา ${st.acSubbaseT.toFixed(2)} ม.`, l2: `CBR ≥ 25%, ≥ 95% Mod. Proctor` });
       curY += sbMm;
     }
     if (existConcMm > 0) {
-      layersSvg += `<rect x="${xL}" y="${curY}" width="${roadPxW}" height="${existConcMm}" fill="url(#${pfx}_cad_conc)" stroke="#000" stroke-width="0.48" stroke-dasharray="3,1.2"/>`;
+      layersSvg += `<rect x="${xL}" y="${curY}" width="${roadPxW}" height="${existConcMm}" fill="url(#${pfx}_cad_conc)" stroke="#000" stroke-width="0.56" stroke-dasharray="3.2,1.2"/>`;
       extraLeft.push({ x: xL + 8, y: curY + existConcMm * 0.5, l1: `ผิวทาง คสล. / ลาดยางเดิม`, l2: `(กวาดเป่าทำความสะอาดก่อนราดยาง)` });
       curY += existConcMm;
     }
     layersSvg += `
-      <rect x="${xShL - 20}" y="${curY}" width="${(xShR - xShL) + 40}" height="4.2" fill="url(#${pfx}_cad_gnd)"/>
-      <line x1="${xShL - 22}" y1="${curY}" x2="${xShR + 22}" y2="${curY}" stroke="#000" stroke-width="0.6"/>
-      ${cadElevTri(xShL - 15, curY, '', false)}
+      ${sgMm > 0 ? `<rect x="${toeLeftX - 4}" y="${curY}" width="${(toeRightX - toeLeftX) + 8}" height="${sgMm}" fill="url(#${pfx}_cad_earth)" opacity="0.45" stroke="#000" stroke-width="0.32" stroke-dasharray="2.6,1.4"/>` : ''}
+      <rect x="${toeLeftX - 15}" y="${curY + sgMm}" width="${(toeRightX - toeLeftX) + 30}" height="4.2" fill="url(#${pfx}_cad_gnd)"/>
+      <line x1="${toeLeftX - 17}" y1="${curY}" x2="${toeRightX + 17}" y2="${curY}" stroke="#000" stroke-width="0.68"/>
+      ${cadElevTri(toeLeftX - 10, curY, 'N.G.L.', false)}
     `;
 
     const coatL1 = st.acCoatType === 'tack' ? `TACK COAT ยาง ${(st.acCoatMatKey||'CRS-2').toUpperCase()}` : `PRIME COAT ยาง ${(st.acCoatMatKey||'CSS-1').toUpperCase()}`;
@@ -9218,120 +9309,186 @@ function buildCrossSectionSVG(scaleDenom, useMmUnits, customIdPrefix) {
     const surfL2 = st.acSurfaceType === 'AC' ? `หนา ${(st.acThickCm||5).toFixed(1)} ซม. (มทช.230-2562)` : `(ตามมาตรฐาน ทช./ทล.)`;
 
     calloutsSvg =
-      cadCallout(cx + roadPxW * 0.25, topY + acMm * 0.38, xShR + 14, topY + 2, rxShelf, surfL1, surfL2, false, 3.8) +
-      cadCallout(cx + roadPxW * 0.14, topY + acMm, xShR + 14, topY + 15, rxShelf, coatL1, coatL2, false, 3.8);
-    let rY = topY + 28;
-    extraRight.forEach(it => { calloutsSvg += cadCallout(it.x, it.y, xShR + 14, rY, rxShelf, it.l1, it.l2, false, 3.8); rY += 13; });
+      cadCallout(cx + roadPxW * 0.25, topY + acMm * 0.38, xShR + 17, topY + 1.5, rxShelf + 5, surfL1, surfL2, false, 3.45) +
+      cadCallout(cx + roadPxW * 0.14, topY + acMm, xShR + 17, topY + 15.0, rxShelf + 5, coatL1, coatL2, false, 3.45);
+    let rY = topY + 28.5;
+    extraRight.forEach(it => { calloutsSvg += cadCallout(it.x, it.y, xShR + 17, rY, rxShelf + 5, it.l1, it.l2, false, 3.4); rY += 13.5; });
 
-    let lY = topY + 5;
+    let lY = topY + 4.5;
     if (shW > 0) {
-      calloutsSvg += cadCallout(xShL + shPxW * 0.5, topY + crownDrop + shDrop + 1.5, xShL - 14, lY, lxShelf, `ไหล่ทางหินคลุกข้างละ ${shW.toFixed(2)} ม.`, `บดอัดแน่น ≥ 95% Mod. Proctor`, true, 3.8);
-      lY += 13;
+      calloutsSvg += cadCallout(xShL + shPxW * 0.5, topY + crownDrop + shDrop + 1.8, xShL - 15, lY, lxShelf - 4, `ไหล่ทางหินคลุกข้างละ ${shW.toFixed(2)} ม.`, `บดอัดแน่น ≥ 95% Mod. Proctor`, true, 3.45);
+      lY += 13.5;
     }
-    extraLeft.forEach(it => { calloutsSvg += cadCallout(it.x, it.y, xShL - 14, lY, lxShelf, it.l1, it.l2, true, 3.8); lY += 13; });
-    calloutsSvg += cadCallout(cx - roadPxW * 0.2, curY + 1.5, xShL - 14, Math.max(curY + 10, lY + 2), lxShelf, `คันทางเดิมเกรดปรับแต่งบดอัดแน่น`, `ความแน่น ≥ 95% Standard Proctor`, true, 3.8);
+    extraLeft.forEach(it => { calloutsSvg += cadCallout(it.x, it.y, xShL - 15, lY, lxShelf - 4, it.l1, it.l2, true, 3.4); lY += 13.5; });
+    calloutsSvg += cadCallout(cx - roadPxW * 0.2, curY + (sgMm>0?sgMm*0.5:1.5), xShL - 15, Math.max(curY + sgMm + 10, lY + 2), lxShelf - 4, `คันทางเดิมเกรดปรับแต่งบดอัดแน่น`, `ความแน่น ≥ 95% Standard Proctor`, true, 3.45);
     if (shW > 0) {
-      sideDimsSvg = cadDimHExt(xShL, xShR, curY + 15.5, `ความกว้างรวมผิวจราจรและไหล่ทาง = ${(W + 2 * shW).toFixed(2)} ม.`, curY, 4.0);
+      sideDimsSvg = cadDimHExt(xShL, xShR, curY + sgMm + 16.5, `ความกว้างรวมผิวจราจรและไหล่ทาง = ${(W + 2 * shW).toFixed(2)} ม.`, curY + sgMm, 4.1);
     }
 
   } else if (CURRENT_ROAD_TYPE === 'crushed') {
-    const bMm = Math.max(6.2, Math.min(10, (st.crBaseT || 0.15) * mmPerM * 2.0));
-    const sbMm = (st.crSubbaseT || 0) > 0 ? Math.max(5.5, Math.min(9, st.crSubbaseT * mmPerM * 1.8)) : 0;
-    const fMm = (st.crFillH || 0) > 0 ? Math.max(7.0, Math.min(11, st.crFillH * mmPerM * 1.4)) : 0;
+    const bMm = Math.max(10.5, Math.min(15.0, (st.crBaseT || 0.15) * mmPerM * 3.2));
+    const sbMm = (st.crSubbaseT || 0) > 0 ? Math.max(8.0, Math.min(11.8, st.crSubbaseT * mmPerM * 2.5)) : 0;
+    const fMm = (st.crFillH || 0) > 0 ? Math.max(10.5, Math.min(15.5, st.crFillH * mmPerM * 2.0)) : 0;
+    const sgT = getNum('subgradeCompT', 0.15);
+    const sgMm = sgT > 0 ? 5.5 : 0;
     bottomY = topY + bMm + sbMm + fMm;
-    titleText = `รูปตัดตามขวางมาตรฐานถนนหินคลุก — มาตราส่วน 1 : ${scaleDenom}`;
+    titleText = `รูปตัดตามขวางมาตรฐานถนนหินคลุก (SECTION A-A · ไม่มีไหล่ทาง · มาตราส่วน 1 : ${scaleDenom})`;
 
-    const s1 = 4, s2 = sbMm > 0 ? 9 : 4, s3 = fMm > 0 ? 18 : s2;
+    const s1 = 6.5, s2 = sbMm > 0 ? 12.5 : 6.5, s3 = fMm > 0 ? 21 : s2;
+    toeLeftX = xL - s3;
+    toeRightX = xR + s3;
+
+    let fillCompLines = '';
+    if (fMm > 0) {
+      const yF0 = topY + bMm + sbMm;
+      for (let fy = yF0 + 3.8; fy < bottomY - 1.5; fy += 3.8) {
+        const frac = (fy - yF0) / fMm;
+        const dx = s2 + (s3 - s2) * frac;
+        fillCompLines += `<line x1="${(xL - dx).toFixed(1)}" y1="${fy.toFixed(1)}" x2="${(xR + dx).toFixed(1)}" y2="${fy.toFixed(1)}" stroke="#475569" stroke-width="0.24" stroke-dasharray="2.4,1.4"/>`;
+      }
+    }
+
     layersSvg = `
-      <polygon points="${xShL},${topY + crownDrop + shDrop} ${cx},${topY} ${xShR},${topY + crownDrop + shDrop} ${xShR + s1},${topY + bMm} ${xShL - s1},${topY + bMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.72"/>
-      ${sbMm > 0 ? `<polygon points="${xShL - s1},${topY + bMm} ${xShR + s1},${topY + bMm} ${xShR + s2},${topY + bMm + sbMm} ${xShL - s2},${topY + bMm + sbMm}" fill="url(#${pfx}_cad_later)" stroke="#000" stroke-width="0.5"/>` : ''}
-      ${fMm > 0 ? `<polygon points="${xShL - s2},${topY + bMm + sbMm} ${xShR + s2},${topY + bMm + sbMm} ${xShR + s3},${bottomY} ${xShL - s3},${bottomY}" fill="url(#${pfx}_cad_earth)" stroke="#000" stroke-width="0.5"/>` : ''}
-      <rect x="${xShL - s3 - 14}" y="${bottomY}" width="${(xShR - xShL) + 2 * s3 + 28}" height="4.2" fill="url(#${pfx}_cad_gnd)"/>
-      <line x1="${xShL - s3 - 16}" y1="${bottomY}" x2="${xShR + s3 + 16}" y2="${bottomY}" stroke="#000" stroke-width="0.6"/>
-      ${cadElevTri(xShL - s3 - 9, bottomY, '', false)}
-      ${cadSlopeTri(xShR + 3, topY + crownDrop + shDrop + 2, 6.5, 4.3, '1.5', '1')}
+      <polygon points="${xL},${topY + crownDrop} ${cx},${topY} ${xR},${topY + crownDrop} ${xR + s1},${topY + bMm} ${xL - s1},${topY + bMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.84"/>
+      ${sbMm > 0 ? `<polygon points="${xL - s1},${topY + bMm} ${xR + s1},${topY + bMm} ${xR + s2},${topY + bMm + sbMm} ${xL - s2},${topY + bMm + sbMm}" fill="url(#${pfx}_cad_later)" stroke="#000" stroke-width="0.58"/>` : ''}
+      ${fMm > 0 ? `<polygon points="${xL - s2},${topY + bMm + sbMm} ${xR + s2},${topY + bMm + sbMm} ${toeRightX},${bottomY} ${toeLeftX},${bottomY}" fill="url(#${pfx}_cad_earth)" stroke="#000" stroke-width="0.58"/>${fillCompLines}` : ''}
+      ${sgMm > 0 ? `<rect x="${toeLeftX - 4}" y="${bottomY}" width="${(toeRightX - toeLeftX) + 8}" height="${sgMm}" fill="url(#${pfx}_cad_earth)" opacity="0.4" stroke="#000" stroke-width="0.32" stroke-dasharray="2.6,1.4"/>` : ''}
+      <rect x="${toeLeftX - 15}" y="${bottomY + sgMm}" width="${(toeRightX - toeLeftX) + 30}" height="4.2" fill="url(#${pfx}_cad_gnd)"/>
+      <line x1="${toeLeftX - 17}" y1="${bottomY}" x2="${toeRightX + 17}" y2="${bottomY}" stroke="#000" stroke-width="0.68"/>
+      ${cadElevTri(toeLeftX - 10, bottomY, 'N.G.L.', false)}
+      ${cadElevTri(cx, topY, 'F.G.L.', false)}
+      ${cadSlopeTri(xR + 2.8, topY + crownDrop + 1.8, 6.8, 4.5, '1.5', '1')}
+      ${cadSlopeTri(xL - 2.8, topY + crownDrop + 1.8, -6.8, 4.5, '1.5', '1')}
     `;
+
+    const xThk = toeRightX + 3.5;
+    thickStackSvg =
+      cadDimV(xThk, topY + crownDrop, topY + bMm, `${(st.crBaseT||0.15).toFixed(2)}`, 3.1) +
+      (sbMm > 0 ? cadDimV(xThk, topY + bMm, topY + bMm + sbMm, `${st.crSubbaseT.toFixed(2)}`, 3.0) : '') +
+      (fMm > 0 ? cadDimV(xThk, topY + bMm + sbMm, bottomY, `${st.crFillH.toFixed(2)}`, 3.0) : '');
+
     calloutsSvg =
-      cadCallout(cx + roadPxW * 0.24, topY + bMm * 0.45, xShR + 18, topY + 2, rxShelf + 4, `ผิวจราจรหินคลุกหนา ${(st.crBaseT||0.15).toFixed(2)} ม.`, `CBR ≥ 80%, บดอัด ≥ 95% Mod. Proctor`, false, 3.8) +
-      (sbMm > 0 ? cadCallout(cx + roadPxW * 0.15, topY + bMm + sbMm * 0.5, xShR + 18, topY + 16, rxShelf + 4, `รองพื้นทางลูกรังหนา ${st.crSubbaseT.toFixed(2)} ม.`, `CBR ≥ 25%, บดอัด ≥ 95% Mod. Proctor`, false, 3.8) : '') +
-      (fMm > 0 ? cadCallout(cx - roadPxW * 0.16, topY + bMm + sbMm + fMm * 0.5, xShL - 18, topY + 8, lxShelf - 4, `ดินถมคันทางหนาเฉลี่ย ${st.crFillH.toFixed(2)} ม.`, `CBR ≥ 4%, บดอัด ≥ 95% Std. Proctor`, true, 3.8) : '') +
-      cadCallout(cx - roadPxW * 0.2, bottomY + 1.5, xShL - 18, bottomY + 10, lxShelf - 4, `คันทางเดิมเกรดปรับเกลี่ยบดอัดแน่น`, `ความแน่น ≥ 95% Standard Proctor`, true, 3.8);
-    sideDimsSvg = cadDimHExt(xShL, xShR, bottomY + 16, `ความกว้างหลังคันทางรวม = ${(W + 2 * shW).toFixed(2)} ม.`, bottomY, 4.0);
+      cadCallout(cx + roadPxW * 0.24, topY + bMm * 0.45, toeRightX + 14, topY + 2.5, Math.min(svgWmm - 50, toeRightX + 18), `ผิวจราจรหินคลุกหนา ${(st.crBaseT||0.15).toFixed(2)} ม.`, `CBR ≥ 80%, บดอัด ≥ 95% Mod. Proctor`, false, 3.45) +
+      (sbMm > 0 ? cadCallout(cx + roadPxW * 0.15, topY + bMm + sbMm * 0.5, toeRightX + 14, topY + 17.5, Math.min(svgWmm - 50, toeRightX + 18), `รองพื้นทางลูกรังหนา ${st.crSubbaseT.toFixed(2)} ม.`, `CBR ≥ 25%, บดอัด ≥ 95% Mod. Proctor`, false, 3.45) : '') +
+      (fMm > 0 ? cadCallout(cx - roadPxW * 0.16, topY + bMm + sbMm + fMm * 0.5, toeLeftX - 14, topY + 9.0, Math.max(50, toeLeftX - 18), `ดินถมคันทางหนาเฉลี่ย ${st.crFillH.toFixed(2)} ม.`, `ถมเป็นชั้น ≤ 0.20 ม., ≥ 95% Std. Proctor`, true, 3.45) : '') +
+      cadCallout(cx - roadPxW * 0.2, bottomY + (sgMm>0?sgMm*0.5:1.5), toeLeftX - 14, Math.max(bottomY + sgMm + 10, topY + 28), Math.max(50, toeLeftX - 18), `คันทางเดิมเกรดปรับเกลี่ยบดอัดแน่น`, `ความแน่น ≥ 95% Standard Proctor`, true, 3.45);
+    const botWCr = round2(W + 2 * 1.5 * ((st.crBaseT||0.15) + (st.crSubbaseT||0) + (st.crFillH||0)));
+    sideDimsSvg = cadDimHExt(toeLeftX, toeRightX, bottomY + sgMm + 16.5, `ความกว้างฐานคันทาง ≈ ${botWCr.toFixed(2)} ม. (ผิวจราจร ${W.toFixed(2)} ม. · ไม่มีไหล่ทาง)`, bottomY + sgMm, 4.0);
 
   } else {
-    const lMm = (st.earthLaterT || 0) > 0 ? Math.max(5.5, Math.min(9, st.earthLaterT * mmPerM * 2.0)) : 0;
-    const fMm = Math.max(9.0, Math.min(16, (st.earthFillH || 0.50) * mmPerM * 1.1));
+    const lMm = (st.earthLaterT || 0) > 0 ? Math.max(8.5, Math.min(13.0, st.earthLaterT * mmPerM * 2.9)) : 0;
+    const fMm = Math.max(14.5, Math.min(22.0, (st.earthFillH || 0.50) * mmPerM * 1.6));
+    const sgT = getNum('subgradeCompT', 0.15);
+    const sgMm = sgT > 0 ? 5.2 : 0;
     bottomY = topY + lMm + fMm;
     const slopeVal = (st.earthSlope || 1.5);
-    const botExt = 18;
-    titleText = `รูปตัดตามขวางมาตรฐานถนนดิน / ถนนลูกรัง — มาตราส่วน 1 : ${scaleDenom}`;
+    const sTop = lMm > 0 ? 5.5 : 0;
+    const botExt = 21;
+    toeLeftX = xL - botExt;
+    toeRightX = xR + botExt;
+    titleText = `รูปตัดตามขวางมาตรฐานถนนดิน / ถนนลูกรัง (SECTION A-A · ไม่มีไหล่ทาง · มาตราส่วน 1 : ${scaleDenom})`;
+
+    let liftLines = '';
+    for (let fy = topY + lMm + 4.2; fy < bottomY - 1.5; fy += 4.2) {
+      const frac = (fy - (topY + lMm)) / fMm;
+      const dx = sTop + (botExt - sTop) * frac;
+      liftLines += `<line x1="${(xL - dx).toFixed(1)}" y1="${fy.toFixed(1)}" x2="${(xR + dx).toFixed(1)}" y2="${fy.toFixed(1)}" stroke="#475569" stroke-width="0.24" stroke-dasharray="2.4,1.4"/>`;
+    }
 
     layersSvg = `
-      ${lMm > 0 ? `<polygon points="${xShL},${topY + crownDrop + shDrop} ${cx},${topY} ${xShR},${topY + crownDrop + shDrop} ${xShR + 4},${topY + lMm} ${xShL - 4},${topY + lMm}" fill="url(#${pfx}_cad_later)" stroke="#000" stroke-width="0.65"/>` : ''}
-      <polygon points="${xShL - (lMm>0?4:0)},${topY + lMm} ${xShR + (lMm>0?4:0)},${topY + lMm} ${xShR + botExt},${bottomY} ${xShL - botExt},${bottomY}" fill="url(#${pfx}_cad_earth)" stroke="#000" stroke-width="0.68"/>
-      <rect x="${xShL - botExt - 14}" y="${bottomY}" width="${(xShR - xShL) + 2 * botExt + 28}" height="4.2" fill="url(#${pfx}_cad_gnd)"/>
-      <line x1="${xShL - botExt - 16}" y1="${bottomY}" x2="${xShR + botExt + 16}" y2="${bottomY}" stroke="#000" stroke-width="0.6"/>
-      ${cadElevTri(xShL - botExt - 9, bottomY, '', false)}
-      ${cadSlopeTri(xShR + 5, topY + lMm + 2.5, 7.5, 5.0, slopeVal.toFixed(1), '1')}
-      ${cadSlopeTri(xShL - 5, topY + lMm + 2.5, -7.5, 5.0, slopeVal.toFixed(1), '1')}
+      ${lMm > 0 ? `<polygon points="${xL},${topY + crownDrop} ${cx},${topY} ${xR},${topY + crownDrop} ${xR + sTop},${topY + lMm} ${xL - sTop},${topY + lMm}" fill="url(#${pfx}_cad_later)" stroke="#000" stroke-width="0.78"/>` : ''}
+      <polygon points="${xL - sTop},${topY + lMm + (lMm===0?crownDrop:0)} ${lMm===0?cx+','+topY+' ':''}${xR + sTop},${topY + lMm + (lMm===0?crownDrop:0)} ${toeRightX},${bottomY} ${toeLeftX},${bottomY}" fill="url(#${pfx}_cad_earth)" stroke="#000" stroke-width="0.80"/>
+      ${liftLines}
+      ${sgMm > 0 ? `<rect x="${toeLeftX - 4}" y="${bottomY}" width="${(toeRightX - toeLeftX) + 8}" height="${sgMm}" fill="url(#${pfx}_cad_earth)" opacity="0.38" stroke="#000" stroke-width="0.32" stroke-dasharray="2.6,1.4"/>` : ''}
+      <rect x="${toeLeftX - 15}" y="${bottomY + sgMm}" width="${(toeRightX - toeLeftX) + 30}" height="4.2" fill="url(#${pfx}_cad_gnd)"/>
+      <line x1="${toeLeftX - 17}" y1="${bottomY}" x2="${toeRightX + 17}" y2="${bottomY}" stroke="#000" stroke-width="0.68"/>
+      ${cadElevTri(toeLeftX - 10, bottomY, 'N.G.L.', false)}
+      ${cadElevTri(cx, topY, 'F.G.L.', false)}
+      ${cadSlopeTri(xR + sTop + 3.8, topY + lMm + 3.0, 7.6, 5.1, slopeVal.toFixed(1), '1')}
+      ${cadSlopeTri(xL - sTop - 3.8, topY + lMm + 3.0, -7.6, 5.1, slopeVal.toFixed(1), '1')}
     `;
+
+    const xThk = toeRightX + 3.5;
+    thickStackSvg =
+      (lMm > 0 ? cadDimV(xThk, topY + crownDrop, topY + lMm, `${st.earthLaterT.toFixed(2)}`, 3.1) : '') +
+      cadDimV(xThk, topY + lMm, bottomY, `${(st.earthFillH||0.5).toFixed(2)}`, 3.1);
+
     calloutsSvg =
-      (lMm > 0 ? cadCallout(cx + roadPxW * 0.22, topY + lMm * 0.5, xShR + 18, topY + 2, rxShelf + 4, `ผิวจราจรลูกรังหนา ${st.earthLaterT.toFixed(2)} ม.`, `CBR ≥ 25%, บดอัด ≥ 95% Mod. Proctor`, false, 3.8) : '') +
-      cadCallout(cx + roadPxW * 0.14, topY + lMm + fMm * 0.5, xShR + 18, topY + (lMm>0?17:5), rxShelf + 4, `ดินถมคันทางสูงเฉลี่ย ${(st.earthFillH||0.5).toFixed(2)} ม.`, `Slope 1:${slopeVal.toFixed(1)}, บดอัด ≥ 95% Std.`, false, 3.8) +
-      cadCallout(cx - roadPxW * 0.2, bottomY + 1.5, xShL - 18, bottomY + 10, lxShelf - 4, `งานถางป่าขุดตอและบดอัดคันทางเดิม`, `ความแน่น ≥ 95% Standard Proctor`, true, 3.8);
-    const botWVal = round2(W + 2 * shW + 2 * slopeVal * (st.earthFillH || 0.5));
-    sideDimsSvg = cadDimHExt(xShL - botExt, xShR + botExt, bottomY + 16, `ความกว้างฐานคันทาง ≈ ${botWVal.toFixed(2)} ม.`, bottomY, 4.0);
+      (lMm > 0 ? cadCallout(cx + roadPxW * 0.22, topY + lMm * 0.5, toeRightX + 14, topY + 2.5, Math.min(svgWmm - 50, toeRightX + 18), `ผิวจราจรลูกรังหนา ${st.earthLaterT.toFixed(2)} ม.`, `CBR ≥ 25%, บดอัด ≥ 95% Mod. Proctor`, false, 3.45) : '') +
+      cadCallout(cx + roadPxW * 0.14, topY + lMm + fMm * 0.5, toeRightX + 14, topY + (lMm>0?18.5:5), Math.min(svgWmm - 50, toeRightX + 18), `ดินถมคันทางสูงเฉลี่ย ${(st.earthFillH||0.5).toFixed(2)} ม.`, `ถมเป็นชั้น ≤ 0.20 ม., Slope 1:${slopeVal.toFixed(1)}`, false, 3.45) +
+      cadCallout(cx - roadPxW * 0.2, bottomY + (sgMm>0?sgMm*0.5:1.5), toeLeftX - 14, bottomY + sgMm + 10, Math.max(50, toeLeftX - 18), `งานถางป่าขุดตอและบดอัดคันทางเดิม`, `ความแน่น ≥ 95% Standard Proctor`, true, 3.45);
+    const botWVal = round2(W + 2 * slopeVal * (st.earthFillH || 0.5));
+    sideDimsSvg = cadDimHExt(toeLeftX, toeRightX, bottomY + sgMm + 16.5, `ความกว้างฐานคันทาง ≈ ${botWVal.toFixed(2)} ม. (ผิวจราจร ${W.toFixed(2)} ม. · ไม่มีไหล่ทาง)`, bottomY + sgMm, 4.0);
   }
 
   // Crisp Monochrome Alternating Graphic CAD Scale Bar
-  const barW = Math.max(22, Math.min(36, 2 * mmPerM * drawScaleFix));
+  const barW = Math.max(24, Math.min(38, 2 * mmPerM * drawScaleFix));
   const scaleBarSvg = `
     <g transform="translate(8, 10)">
-      <rect x="0" y="0" width="${barW/4}" height="2.2" fill="#000" stroke="#000" stroke-width="0.25"/>
-      <rect x="${barW/4}" y="0" width="${barW/4}" height="2.2" fill="#fff" stroke="#000" stroke-width="0.25"/>
-      <rect x="${barW/2}" y="0" width="${barW/2}" height="2.2" fill="#000" stroke="#000" stroke-width="0.25"/>
-      <text x="0" y="-1.2" font-size="3.5" font-weight="700" fill="#000">0</text>
-      <text x="${barW/2}" y="-1.2" text-anchor="middle" font-size="3.5" font-weight="700" fill="#000">1 ม.</text>
-      <text x="${barW}" y="-1.2" text-anchor="middle" font-size="3.5" font-weight="700" fill="#000">2 ม.</text>
-      <text x="0" y="6.2" font-size="3.7" font-weight="700" fill="#000">SCALE 1 : ${scaleDenom}</text>
+      <rect x="0" y="0" width="${barW/4}" height="2.4" fill="#000" stroke="#000" stroke-width="0.25"/>
+      <rect x="${barW/4}" y="0" width="${barW/4}" height="2.4" fill="#fff" stroke="#000" stroke-width="0.25"/>
+      <rect x="${barW/2}" y="0" width="${barW/2}" height="2.4" fill="#000" stroke="#000" stroke-width="0.25"/>
+      <text x="0" y="-1.2" font-size="3.6" font-weight="700" fill="#000">0</text>
+      <text x="${barW/2}" y="-1.2" text-anchor="middle" font-size="3.6" font-weight="700" fill="#000">1 ม.</text>
+      <text x="${barW}" y="-1.2" text-anchor="middle" font-size="3.6" font-weight="700" fill="#000">2 ม.</text>
+      <text x="0" y="6.6" font-size="3.8" font-weight="700" fill="#000">SCALE 1 : ${scaleDenom}</text>
     </g>`;
 
-  const finalH = Math.max(svgHmm, bottomY + 32);
-  const sizeAttr = useMmUnits ? `width="${svgWmm}mm" height="${finalH}mm"` : `style="width:100%;max-width:960px;height:auto;"`;
-  return `<svg ${sizeAttr} viewBox="0 0 ${svgWmm} ${finalH}" xmlns="http://www.w3.org/2000/svg" style="font-family:'TH Sarabun New','Sarabun',sans-serif;max-width:100%;height:auto;background:#fff;">
-    ${getCadHatchDefs(pfx)}
+  // R.O.W. Dashed Boundary Lines
+  const rowLeftX = Math.max(4, toeLeftX - 16);
+  const rowRightX = Math.min(svgWmm - 4, toeRightX + 16);
+  const rowLinesSvg = `
+    <line x1="${rowLeftX}" y1="${topY - 6}" x2="${rowLeftX}" y2="${bottomY + 10}" stroke="#64748b" stroke-width="0.25" stroke-dasharray="3,1.5"/>
+    <text x="${rowLeftX}" y="${topY - 7.5}" text-anchor="middle" font-size="3.0" font-weight="700" fill="#475569">เขตทาง</text>
+    <line x1="${rowRightX}" y1="${topY - 6}" x2="${rowRightX}" y2="${bottomY + 10}" stroke="#64748b" stroke-width="0.25" stroke-dasharray="3,1.5"/>
+    <text x="${rowRightX}" y="${topY - 7.5}" text-anchor="middle" font-size="3.0" font-weight="700" fill="#475569">เขตทาง</text>`;
+
+  const finalH = Math.max(svgHmm, bottomY + 37);
+  const sizeAttr = useMmUnits ? `width="${svgWmm}mm" height="${finalH}mm"` : `style="width:100%;max-width:1320px;height:auto;"`;
+  return `<svg ${sizeAttr} viewBox="0 0 ${svgWmm} ${finalH}" xmlns="http://www.w3.org/2000/svg" style="font-family:'TH Sarabun New','Sarabun',sans-serif;max-width:100%;height:auto;background:#fff;display:block;margin:0 auto;">
+    ${getCadHatchDefs(pfx, 0.45)}
     ${scaleBarSvg}
+    ${rowLinesSvg}
     <!-- Centerline ℄ -->
-    <line x1="${cx}" y1="6.5" x2="${cx}" y2="${bottomY + 8}" stroke="#000" stroke-width="0.28" stroke-dasharray="5,1.5,1,1.5"/>
-    <text x="${cx}" y="5.4" text-anchor="middle" font-size="5.2" font-weight="700" fill="#000">℄</text>
+    <line x1="${cx}" y1="6.5" x2="${cx}" y2="${bottomY + 12}" stroke="#000" stroke-width="0.30" stroke-dasharray="5,1.5,1,1.5"/>
+    <text x="${cx}" y="5.4" text-anchor="middle" font-size="5.4" font-weight="700" fill="#000">℄</text>
 
     <!-- Multi-Tier CAD Dimension Chains -->
-    ${cadDimHExt(xL, xR, 12.0, `ความกว้างผิวจราจร ${W.toFixed(2)} ม.`, topY + crownDrop, 4.5)}
-    ${cadDimHExt(xL, cx, 19.2, `${(W/2).toFixed(2)} ม.`, topY + crownDrop, 3.8)}
-    ${cadDimHExt(cx, xR, 19.2, `${(W/2).toFixed(2)} ม.`, topY + crownDrop, 3.8)}
+    ${cadDimHExt(xL, xR, 12.0, `ความกว้างผิวจราจร ${W.toFixed(2)} ม.`, topY + crownDrop, 4.7)}
+    ${cadDimHExt(xL, cx, 19.6, `${(W/2).toFixed(2)} ม.`, topY + crownDrop, 4.0)}
+    ${cadDimHExt(cx, xR, 19.6, `${(W/2).toFixed(2)} ม.`, topY + crownDrop, 4.0)}
 
     <!-- Crown Cross-Slope Arrows -->
-    <line x1="${cx - 4}" y1="${topY - 2.6}" x2="${xL + 6}" y2="${topY + crownDrop - 2.2}" stroke="#000" stroke-width="0.32"/>
-    <polygon points="${xL + 6},${topY + crownDrop - 2.2} ${xL + 8.6},${topY + crownDrop - 3.0} ${xL + 8.6},${topY + crownDrop - 1.4}" fill="#000"/>
-    <text x="${(xL + cx)/2}" y="${topY - 2.6}" text-anchor="middle" font-size="3.7" font-weight="700" fill="#000">${slopePct}%</text>
+    <line x1="${cx - 4.5}" y1="${topY - 2.8}" x2="${xL + 7}" y2="${topY + crownDrop - 2.4}" stroke="#000" stroke-width="0.34"/>
+    <polygon points="${xL + 7},${topY + crownDrop - 2.4} ${xL + 9.8},${topY + crownDrop - 3.2} ${xL + 9.8},${topY + crownDrop - 1.6}" fill="#000"/>
+    <text x="${(xL + cx)/2}" y="${topY - 2.8}" text-anchor="middle" font-size="3.9" font-weight="700" fill="#000">${slopePct}%</text>
 
-    <line x1="${cx + 4}" y1="${topY - 2.6}" x2="${xR - 6}" y2="${topY + crownDrop - 2.2}" stroke="#000" stroke-width="0.32"/>
-    <polygon points="${xR - 6},${topY + crownDrop - 2.2} ${xR - 8.6},${topY + crownDrop - 3.0} ${xR - 8.6},${topY + crownDrop - 1.4}" fill="#000"/>
-    <text x="${(cx + xR)/2}" y="${topY - 2.6}" text-anchor="middle" font-size="3.7" font-weight="700" fill="#000">${slopePct}%</text>
+    <line x1="${cx + 4.5}" y1="${topY - 2.8}" x2="${xR - 7}" y2="${topY + crownDrop - 2.4}" stroke="#000" stroke-width="0.34"/>
+    <polygon points="${xR - 7},${topY + crownDrop - 2.4} ${xR - 9.8},${topY + crownDrop - 3.2} ${xR - 9.8},${topY + crownDrop - 1.6}" fill="#000"/>
+    <text x="${(cx + xR)/2}" y="${topY - 2.8}" text-anchor="middle" font-size="3.9" font-weight="700" fill="#000">${slopePct}%</text>
 
     ${layersSvg}
+    ${thickStackSvg}
     ${sideDimsSvg}
     ${calloutsSvg}
-    <text x="${cx}" y="${finalH - 3.0}" text-anchor="middle" font-size="5.3" font-weight="700" text-decoration="underline" fill="#000">${titleText}</text>
+    <text x="${cx}" y="${finalH - 3.2}" text-anchor="middle" font-size="5.4" font-weight="700" text-decoration="underline" fill="#000">${titleText}</text>
   </svg>`;
 }
 
 function renderLiveCrossSection() {
   const box = document.getElementById('liveCrossSectionBox');
+  const planBox = document.getElementById('livePlanViewBox');
   const lbl = document.getElementById('xsecSummaryLabel');
   if (!box) return;
   const scaleDenom = parseInt(getStr('a3ScaleSel', '50'), 10) || 50;
   box.innerHTML = buildCrossSectionSVG(scaleDenom, false, 'live');
+  if (planBox && lastState && lastState.W) {
+    let pSvg = '';
+    if (CURRENT_ROAD_TYPE === 'concrete') pSvg = buildConcretePlanSVG(lastState);
+    else if (CURRENT_ROAD_TYPE === 'asphalt') pSvg = buildAsphaltMarkingPlanSVG(lastState);
+    else pSvg = buildUnpavedPlanSVG(lastState);
+    planBox.innerHTML = `<div style="width:100%;max-width:860px;margin:0 auto;display:flex;justify-content:center;align-items:center;">${pSvg}</div>`;
+  }
   if (lbl && lastState) {
     lbl.textContent = `${ROAD_TYPE_META[CURRENT_ROAD_TYPE].label} | ${lastState.dimSub} | พื้นที่ผิวจราจร ${fmt(lastState.areaSurface)} ตร.ม.`;
   }
@@ -9639,20 +9796,37 @@ function getQuantitySummaryText() {
 
 // ==================== BALANCED-FONT CAD DETAIL SVGs ====================
 function buildConcretePlanSVG(st) {
-  const W = st.W || 4, shW = st.shW || 0.3, cSpace = getNum('contSpace', 10);
+  const W = st.W || 4, shW = Math.max(0, st.shW || 0), cSpace = getNum('contSpace', 10);
   const dowelDia = getStr('dowelDia', '19'), tieDia = getStr('tieDia', '12');
   const hasLong = getStr('hasLongJoint', 'มี') === 'มี';
-  const steelType = getStr('steelType', 'WIRE MESH');
+  const steelLbl = getSelectedSteelLabel(true);
 
-  // Partial cutaway window showing Wire Mesh / Rebar Grid (authentic DOH/DRR CAD blueprint convention!)
+  // Wire Mesh / Rebar Grid Cutaway Window
   let meshLines = '';
-  for (let x = 44; x <= 74; x += 4.2) meshLines += `<line x1="${x}" y1="36" x2="${x}" y2="54" stroke="#1e293b" stroke-width="0.22"/>`;
-  for (let y = 38; y <= 52; y += 3.5) meshLines += `<line x1="42" y1="${y}" x2="76" y2="${y}" stroke="#1e293b" stroke-width="0.22"/>`;
+  for (let x = 44; x <= 74; x += 3.8) meshLines += `<line x1="${x}" y1="36.5" x2="${x}" y2="54.5" stroke="#1e293b" stroke-width="0.22"/>`;
+  for (let y = 38.5; y <= 53; y += 3.5) meshLines += `<line x1="42" y1="${y}" x2="76" y2="${y}" stroke="#1e293b" stroke-width="0.22"/>`;
 
-  // Dowel bars across transverse joints (left = Expansion Joint, center = Contraction Joint, right = Contraction Joint)
+  // Broom finish transverse micro-texture indicator in right panel
+  let broomTicks = '';
+  for (let x = 104; x <= 118; x += 1.6) {
+    broomTicks += `<line x1="${x}" y1="31" x2="${x}" y2="43.5" stroke="#94a3b8" stroke-width="0.18" stroke-dasharray="1.8,1.2"/>`;
+  }
+
+  // Slope hachures along outer shoulder toes (if shoulder > 0)
+  let slopeHach = '';
+  if (shW > 0) {
+    for (let hx = 28; hx <= 156; hx += 4.5) {
+      const l = (Math.round(hx) % 2 === 0) ? 3.2 : 1.8;
+      slopeHach += `<line x1="${hx}" y1="22" x2="${hx}" y2="${22 - l}" stroke="#334155" stroke-width="0.24"/>`;
+      slopeHach += `<line x1="${hx}" y1="70" x2="${hx}" y2="${70 + l}" stroke="#334155" stroke-width="0.24"/>`;
+    }
+  }
+
+  // Dowel bars across transverse joints (EJ at x=30, CJ at x=92, CJ at x=150) + Cap on EJ
   let dowels = '';
   for (let y = 32; y <= 60; y += 5.5) {
     dowels += `<line x1="25" y1="${y}" x2="35" y2="${y}" stroke="#000" stroke-width="0.65"/>`;
+    dowels += `<rect x="33.2" y="${y - 0.85}" width="2.2" height="1.7" fill="#fff" stroke="#000" stroke-width="0.28"/>`;
     dowels += `<line x1="87" y1="${y}" x2="97" y2="${y}" stroke="#000" stroke-width="0.65"/>`;
     dowels += `<line x1="145" y1="${y}" x2="155" y2="${y}" stroke="#000" stroke-width="0.65"/>`;
   }
@@ -9660,51 +9834,65 @@ function buildConcretePlanSVG(st) {
   let ties = '';
   if (hasLong) {
     for (let x = 39; x <= 143; x += 10.4) {
-      ties += `<line x1="${x}" y1="43" x2="${x}" y2="49" stroke="#000" stroke-width="0.6"/>`;
+      ties += `<line x1="${x}" y1="43" x2="${x}" y2="49" stroke="#000" stroke-width="0.62"/>`;
     }
   }
 
-  return `<svg viewBox="0 0 180 108" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%;height:auto;font-family:'TH Sarabun New','Sarabun',sans-serif;background:#fff;">
+  return `<svg viewBox="0 0 184 112" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%;height:auto;font-family:'TH Sarabun New','Sarabun',sans-serif;background:#fff;">
     ${getCadHatchDefs('cp')}
-    <!-- Top & Bottom Crushed Rock Shoulders (Monochrome CAD Base Hatch) -->
-    <rect x="24" y="22" width="136" height="6.5" fill="url(#cp_cad_base)" stroke="#000" stroke-width="0.4"/>
-    <rect x="24" y="63.5" width="136" height="6.5" fill="url(#cp_cad_base)" stroke="#000" stroke-width="0.4"/>
+    ${cadMiniNorthArrow(171, 16, 0.92)}
 
-    <!-- Main Concrete Slab (2 Panels) -->
-    <rect x="24" y="28.5" width="136" height="35" fill="#ffffff" stroke="#000" stroke-width="0.7"/>
-    <!-- Cutaway Window for Wire Mesh / Steel Grid -->
-    <rect x="42" y="36" width="34" height="18" fill="none" stroke="#000" stroke-width="0.28" stroke-dasharray="2.5,1.2"/>
+    <!-- Top & Bottom Shoulders + Embankment Toe Slope Hachures -->
+    ${shW > 0 ? `
+      <rect x="24" y="22" width="136" height="6.5" fill="url(#cp_cad_base)" stroke="#000" stroke-width="0.4"/>
+      <rect x="24" y="63.5" width="136" height="6.5" fill="url(#cp_cad_base)" stroke="#000" stroke-width="0.4"/>
+      ${slopeHach}
+    ` : ''}
+
+    <!-- Main Concrete Slab (2 Standard Panels) -->
+    <rect x="24" y="28.5" width="136" height="35" fill="#ffffff" stroke="#000" stroke-width="0.72"/>
+    <!-- Cutaway Window for Wire Mesh / Rebar Grid -->
+    <rect x="42" y="36.5" width="34" height="18" fill="none" stroke="#000" stroke-width="0.28" stroke-dasharray="2.5,1.2"/>
     ${meshLines}
+    ${broomTicks}
 
     <!-- Transverse Joint Lines (EJ at x=30, CJ at x=92, CJ at x=150) -->
-    <rect x="29.3" y="28.5" width="1.4" height="35" fill="url(#cp_cad_fiber)" stroke="#000" stroke-width="0.35"/>
-    <line x1="92" y1="28.5" x2="92" y2="63.5" stroke="#000" stroke-width="0.55"/>
-    <line x1="150" y1="28.5" x2="150" y2="63.5" stroke="#000" stroke-width="0.55"/>
+    <rect x="29.3" y="28.5" width="1.4" height="35" fill="url(#cp_cad_fiber)" stroke="#000" stroke-width="0.36"/>
+    <line x1="92" y1="28.5" x2="92" y2="63.5" stroke="#000" stroke-width="0.58"/>
+    <line x1="150" y1="28.5" x2="150" y2="63.5" stroke="#000" stroke-width="0.58"/>
 
     <!-- Centerline / Longitudinal Joint -->
     <line x1="18" y1="46" x2="168" y2="46" stroke="#000" stroke-width="${hasLong ? '0.52' : '0.26'}" stroke-dasharray="${hasLong ? '4.5,1.5' : '6,2,1,2'}"/>
     <text x="16.5" y="47.2" text-anchor="end" font-size="4.2" font-weight="700">℄</text>
 
-    <!-- CAD Jagged Break Lines at Left & Right Ends -->
-    ${cadBreakV(24, 22, 70)}
-    ${cadBreakV(160, 22, 70)}
+    <!-- Standard Section Cut Line A-A -->
+    ${cadSectionCutLine(126, 20.5, 71.5, 'A')}
+
+    <!-- CAD Jagged Break Lines -->
+    ${cadBreakV(24, shW>0?22:28.5, shW>0?70:63.5)}
+    ${cadBreakV(160, shW>0?22:28.5, shW>0?70:63.5)}
 
     ${dowels}${ties}
 
+    <!-- Stationing Chainage Ticks -->
+    <text x="30" y="76.5" text-anchor="middle" font-size="3.2" font-weight="700" fill="#1e293b">STA 0+000</text>
+    <text x="92" y="76.5" text-anchor="middle" font-size="3.2" font-weight="700" fill="#1e293b">STA 0+${String(Math.round(cSpace)).padStart(3,'0')}</text>
+    <text x="150" y="76.5" text-anchor="middle" font-size="3.2" font-weight="700" fill="#1e293b">STA 0+${String(Math.round(cSpace*2)).padStart(3,'0')}</text>
+
     <!-- Multi-Tier CAD Dimensions -->
-    ${cadDimVRot(11, 28.5, 63.5, `กว้าง ${W.toFixed(2)} ม.`, 24, 3.8)}
-    ${cadDimVRot(19, 22, 28.5, shW.toFixed(2), 24, 3.0)}
-    ${cadDimVRot(19, 63.5, 70, shW.toFixed(2), 24, 3.0)}
-    ${cadDimHExt(30, 92, 79, `CONTRACTION JOINT = ${cSpace.toFixed(2)} ม.`, 70, 3.7)}
-    ${cadDimHExt(92, 150, 79, `CONTRACTION JOINT = ${cSpace.toFixed(2)} ม.`, 70, 3.7)}
+    ${cadDimVRot(9.5, 28.5, 63.5, `W = ${W.toFixed(2)} ม.`, 24, 3.8)}
+    ${hasLong ? cadDimVRot(16.2, 28.5, 46, `${(W/2).toFixed(2)}`, 24, 3.0) + cadDimVRot(16.2, 46, 63.5, `${(W/2).toFixed(2)}`, 24, 3.0) : ''}
+    ${shW > 0 ? cadDimVRot(20.5, 22, 28.5, shW.toFixed(2), 24, 2.8) + cadDimVRot(20.5, 63.5, 70, shW.toFixed(2), 24, 2.8) : ''}
+    ${cadDimHExt(30, 92, 83.5, `CONTRACTION JOINT = ${cSpace.toFixed(2)} ม.`, 77.5, 3.6)}
+    ${cadDimHExt(92, 150, 83.5, `CONTRACTION JOINT = ${cSpace.toFixed(2)} ม.`, 77.5, 3.6)}
 
     <!-- Crisp CAD Callouts -->
-    ${cadCallout(30, 29, 36, 13, 42, `EXPANSION JOINT ทุกระยะ ${getNum('expSpace',100)} ม.`, `DOWEL RB${dowelDia} @0.50 ม.`, false, 3.5)}
-    ${cadCallout(92, 31, 102, 13, 108, `CONTRACTION JOINT`, `DOWEL RB${dowelDia} ยาว 0.50 ม. @0.50 ม.`, false, 3.5)}
-    ${cadCallout(60, 50, 56, 89, 20, `${steelType}`, hasLong ? `TIE BAR DB${tieDia} @0.50 ม.` : `เต็มความกว้างแผง`, true, 3.4)}
-    ${cadCallout(126, 66.5, 132, 89, 138, `ไหล่ทางหินคลุก`, `ข้างละ ${shW.toFixed(2)} ม.`, false, 3.5)}
+    ${cadCallout(30, 29, 36, 11, 42, `EXPANSION JOINT @${getNum('expSpace',100)} ม.`, `DOWEL RB${dowelDia} + CAP @0.50 ม.`, false, 3.45)}
+    ${cadCallout(92, 31, 100, 11, 105, `CONTRACTION JOINT`, `DOWEL RB${dowelDia} ยาว 0.50 ม. @0.50`, false, 3.45)}
+    ${cadCallout(58, 50, 52, 93, 16, `${steelLbl}`, hasLong ? `TIE BAR DB${tieDia} @0.50 ม.` : `เต็มความกว้างแผง`, true, 3.4)}
+    ${cadCallout(111, 37, 134, 93, 140, shW>0?`ไหล่ทางหินคลุก ${shW.toFixed(2)} ม.`:`ผิวหยาบไม้กวาดขวางถนน`, `ร่องกันลื่นลึก ≤ 2 มม.`, false, 3.4)}
 
-    <text x="90" y="102" text-anchor="middle" font-size="4.6" font-weight="700" text-decoration="underline" fill="#000">รูปแปลนผิวจราจรคอนกรีตเสริมเหล็ก (PLAN VIEW · ไม่กำหนดมาตราส่วน)</text>
+    <text x="92" y="106.5" text-anchor="middle" font-size="4.6" font-weight="700" text-decoration="underline" fill="#000">รูปแปลนผิวจราจรคอนกรีตเสริมเหล็ก (PLAN VIEW · ไม่กำหนดมาตราส่วน)</text>
   </svg>`;
 }
 
@@ -9927,28 +10115,35 @@ function buildConcreteJointsSheetSVG(st) {
 function buildAsphaltMarkingPlanSVG(st) {
   const mk = window.LAST_MARKING_DETAIL || { mkLineW: 0.10, mkEdgeSides: 2, mkCenterLabel: 'เส้นประมาตรฐาน' };
   const cType = getStr('mkCenterType', 'dash_3_9');
-  const dashTxt = cType === 'dash_1_3' ? 'กรณีในเขตชุมชน: ทึบ 1.00 ม. / เว้น 3.00 ม.' : (cType === 'dash_3_6' ? 'ทึบ 3.00 ม. / เว้น 6.00 ม.' : (cType === 'dash_3_9' ? 'ทึบ 3.00 ม. / เว้น 9.00 ม.' : (cType === 'solid_2' ? 'เส้นทึบคู่ (ห้ามแซง)' : (cType === 'solid_1' ? 'เส้นทึบเดี่ยว (ห้ามแซง)' : 'ไม่มีเส้นแบ่งกลาง'))));
+  const shW = Math.max(0, st.shW || 0);
+  const dashTxt = cType === 'dash_1_3' ? 'ในเขตชุมชน: ทึบ 1.00 ม. / เว้น 3.00 ม.' : (cType === 'dash_3_6' ? 'ทึบ 3.00 ม. / เว้น 6.00 ม.' : (cType === 'dash_3_9' ? 'ทึบ 3.00 ม. / เว้น 9.00 ม.' : (cType === 'solid_2' ? 'เส้นทึบคู่ (ห้ามแซง)' : (cType === 'solid_1' ? 'เส้นทึบเดี่ยว (ห้ามแซง)' : 'ไม่มีเส้นแบ่งกลาง'))));
 
-  // Authentic AutoCAD Monochrome Traffic Marking Drawing (Hatched/Outlined Stripes with Exact Dimensions)
+  let slopeHach = '';
+  if (shW > 0) {
+    for (let hx = 28; hx <= 156; hx += 4.5) {
+      const l = (Math.round(hx) % 2 === 0) ? 3.0 : 1.7;
+      slopeHach += `<line x1="${hx}" y1="23" x2="${hx}" y2="${23 - l}" stroke="#334155" stroke-width="0.24"/>`;
+      slopeHach += `<line x1="${hx}" y1="69.5" x2="${hx}" y2="${69.5 + l}" stroke="#334155" stroke-width="0.24"/>`;
+    }
+  }
+
   let centerStripeSvg = '';
   if (cType === 'dash_1_3') {
     centerStripeSvg = `
-      <text x="34" y="34.5" font-size="3.4" font-weight="700">กรณีในเขตชุมชน (CL)</text>
       <rect x="34" y="45" width="12" height="2.4" fill="url(#mk_cad_mark)" stroke="#000" stroke-width="0.45"/>
       <rect x="74" y="45" width="12" height="2.4" fill="url(#mk_cad_mark)" stroke="#000" stroke-width="0.45"/>
       <rect x="114" y="45" width="12" height="2.4" fill="url(#mk_cad_mark)" stroke="#000" stroke-width="0.45"/>
       <rect x="148" y="45" width="10" height="2.4" fill="url(#mk_cad_mark)" stroke="#000" stroke-width="0.45"/>
-      ${cadDimHExt(34, 46, 39, '1.00 ม.', 45, 3.3)}
-      ${cadDimHExt(46, 74, 39, 'เว้น 3.00 ม.', 45, 3.3)}
-      ${cadDimHExt(74, 86, 39, '1.00 ม.', 45, 3.3)}
-      ${cadDimHExt(86, 114, 39, 'เว้น 3.00 ม.', 45, 3.3)}`;
+      ${cadDimHExt(34, 46, 39, '1.00', 45, 3.2)}
+      ${cadDimHExt(46, 74, 39, 'เว้น 3.00 ม.', 45, 3.2)}
+      ${cadDimHExt(74, 86, 39, '1.00', 45, 3.2)}`;
   } else if (cType === 'dash_3_9' || cType === 'dash_3_6') {
     centerStripeSvg = `
       <rect x="34" y="45" width="20" height="2.4" fill="url(#mk_cad_mark)" stroke="#000" stroke-width="0.45"/>
       <rect x="86" y="45" width="20" height="2.4" fill="url(#mk_cad_mark)" stroke="#000" stroke-width="0.45"/>
       <rect x="138" y="45" width="18" height="2.4" fill="url(#mk_cad_mark)" stroke="#000" stroke-width="0.45"/>
-      ${cadDimHExt(34, 54, 38.5, '3.00 ม.', 45, 3.4)}
-      ${cadDimHExt(54, 86, 38.5, cType === 'dash_3_6' ? 'เว้น 6.00 ม.' : 'เว้น 9.00 ม.', 45, 3.4)}`;
+      ${cadDimHExt(34, 54, 38.5, '3.00 ม.', 45, 3.3)}
+      ${cadDimHExt(54, 86, 38.5, cType === 'dash_3_6' ? 'เว้น 6.00 ม.' : 'เว้น 9.00 ม.', 45, 3.3)}`;
   } else if (cType === 'solid_1') {
     centerStripeSvg = `<rect x="26" y="45" width="132" height="2.4" fill="url(#mk_cad_mark)" stroke="#000" stroke-width="0.45"/>`;
   } else if (cType === 'solid_2') {
@@ -9957,18 +10152,23 @@ function buildAsphaltMarkingPlanSVG(st) {
       <rect x="26" y="46.9" width="132" height="2.0" fill="url(#mk_cad_mark)" stroke="#000" stroke-width="0.42"/>`;
   }
 
-  return `<svg viewBox="0 0 180 108" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%;height:auto;font-family:'TH Sarabun New','Sarabun',sans-serif;background:#fff;">
+  return `<svg viewBox="0 0 184 112" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%;height:auto;font-family:'TH Sarabun New','Sarabun',sans-serif;background:#fff;">
     ${getCadHatchDefs('mk')}
-    <!-- Shoulders -->
-    <rect x="26" y="23" width="132" height="5.5" fill="url(#mk_cad_base)" stroke="#000" stroke-width="0.38"/>
-    <rect x="26" y="64" width="132" height="5.5" fill="url(#mk_cad_base)" stroke="#000" stroke-width="0.38"/>
-    <!-- Asphalt Roadway Surface (Clean Blueprint White with Subtle Boundary) -->
-    <rect x="26" y="28.5" width="132" height="35.5" fill="#ffffff" stroke="#000" stroke-width="0.7"/>
-    <!-- CAD Break Lines -->
-    ${cadBreakV(26, 23, 69.5)}
-    ${cadBreakV(158, 23, 69.5)}
+    ${cadMiniNorthArrow(171, 16, 0.92)}
 
-    <!-- White Solid Edge Lines (Thermoplastic) -->
+    <!-- Shoulders + Toe Slope Hachures -->
+    ${shW > 0 ? `
+      <rect x="26" y="23" width="132" height="5.5" fill="url(#mk_cad_base)" stroke="#000" stroke-width="0.4"/>
+      <rect x="26" y="64" width="132" height="5.5" fill="url(#mk_cad_base)" stroke="#000" stroke-width="0.4"/>
+      ${slopeHach}
+    ` : ''}
+
+    <!-- Asphalt Roadway Surface -->
+    <rect x="26" y="28.5" width="132" height="35.5" fill="#ffffff" stroke="#000" stroke-width="0.72"/>
+    ${cadBreakV(26, shW>0?23:28.5, shW>0?69.5:64)}
+    ${cadBreakV(158, shW>0?23:28.5, shW>0?69.5:64)}
+
+    <!-- White Solid Edge Lines -->
     ${mk.mkEdgeSides >= 1 ? `<rect x="26" y="30.5" width="132" height="2.2" fill="#0f172a"/>` : ''}
     ${mk.mkEdgeSides >= 2 ? `<rect x="26" y="59.8" width="132" height="2.2" fill="#0f172a"/>` : ''}
 
@@ -9977,21 +10177,95 @@ function buildAsphaltMarkingPlanSVG(st) {
     <text x="16.5" y="47.4" text-anchor="end" font-size="4.2" font-weight="700">℄</text>
     ${centerStripeSvg}
 
+    <!-- Standard Section Cut Line A-A -->
+    ${cadSectionCutLine(126, 21.5, 71.0, 'A')}
+
     <!-- Traffic Flow Direction Arrows -->
-    <line x1="126" y1="36.5" x2="112" y2="36.5" stroke="#000" stroke-width="0.4"/><polygon points="112,36.5 115,35.3 115,37.7" fill="#000"/>
-    <line x1="56" y1="55.5" x2="70" y2="55.5" stroke="#000" stroke-width="0.4"/><polygon points="70,55.5 67,54.3 67,56.7" fill="#000"/>
+    <line x1="116" y1="36.5" x2="100" y2="36.5" stroke="#000" stroke-width="0.42"/><polygon points="100,36.5 103.2,35.2 103.2,37.8" fill="#000"/>
+    <line x1="54" y1="55.5" x2="70" y2="55.5" stroke="#000" stroke-width="0.42"/><polygon points="70,55.5 66.8,54.2 66.8,56.8" fill="#000"/>
+
+    <!-- Stationing Chainage -->
+    <text x="34" y="76.5" text-anchor="middle" font-size="3.2" font-weight="700" fill="#1e293b">STA 0+000</text>
+    <text x="92" y="76.5" text-anchor="middle" font-size="3.2" font-weight="700" fill="#1e293b">STA 0+${String(Math.round((st.L||200)/2)).padStart(3,'0')}</text>
+    <text x="150" y="76.5" text-anchor="middle" font-size="3.2" font-weight="700" fill="#1e293b">STA 0+${String(Math.round(st.L||200)).padStart(3,'0')}</text>
 
     <!-- Dimensions -->
-    ${cadDimVRot(11, 28.5, 64, `W = ${st.W.toFixed(2)} ม.`, 26, 3.8)}
-    ${cadDimVRot(19, 28.5, 46.2, `${(st.W/2).toFixed(2)}`, 26, 3.2)}
-    ${cadDimVRot(19, 46.2, 64, `${(st.W/2).toFixed(2)}`, 26, 3.2)}
+    ${cadDimVRot(10.5, 28.5, 64, `W = ${st.W.toFixed(2)} ม.`, 26, 3.8)}
+    ${cadDimVRot(18.5, 28.5, 46.2, `${(st.W/2).toFixed(2)}`, 26, 3.2)}
+    ${cadDimVRot(18.5, 46.2, 64, `${(st.W/2).toFixed(2)}`, 26, 3.2)}
 
     <!-- Crisp CAD Callouts -->
-    ${cadCallout(64, 31.6, 72, 13, 78, `เส้นขอบทางสีขาวทึบ (${mk.mkEdgeSides} ข้าง)`, `กว้าง ${mk.mkLineW.toFixed(2)} ม. สีเทอร์โมพลาสติก มอก.542`, false, 3.5)}
-    ${cadCallout(96, 47.4, 102, 81, 108, `เส้นแบ่งทิศทางสีเหลือง (${dashTxt})`, `กว้าง ${mk.mkLineW.toFixed(2)} ม. หนา ≥ 3 มม. ผสมลูกแก้ว`, false, 3.5)}
-    ${cadCallout(50, 66.5, 44, 81, 18, `ไหล่ทางข้างละ ${st.shW.toFixed(2)} ม.`, `เส้นทึบก่อนทางแยก ≥ 24.00 ม.`, true, 3.5)}
+    ${cadCallout(64, 31.6, 72, 11.5, 78, `เส้นขอบทางสีขาวทึบ (${mk.mkEdgeSides} ข้าง)`, `กว้าง ${mk.mkLineW.toFixed(2)} ม. สีเทอร์โมพลาสติก มอก.542`, false, 3.45)}
+    ${cadCallout(96, 47.4, 102, 86, 108, `เส้นแบ่งทิศทางสีเหลือง (${dashTxt})`, `กว้าง ${mk.mkLineW.toFixed(2)} ม. หนา ≥ 3 มม. ผสมลูกแก้ว`, false, 3.45)}
+    ${cadCallout(50, shW>0?66.5:61, 44, 86, 16, shW>0?`ไหล่ทางข้างละ ${shW.toFixed(2)} ม.`:`ขอบผิวทางลาดยาง`, `เส้นทึบก่อนทางแยก ≥ 24.00 ม.`, true, 3.45)}
 
-    <text x="90" y="102" text-anchor="middle" font-size="4.5" font-weight="700" text-decoration="underline" fill="#000">แบบขยายเครื่องหมายจราจรบนผิวทาง (TRAFFIC MARKING DETAIL · ไม่กำหนดมาตราส่วน)</text>
+    <text x="92" y="106.5" text-anchor="middle" font-size="4.5" font-weight="700" text-decoration="underline" fill="#000">รูปแปลนและเครื่องหมายจราจรบนผิวทางลาดยาง (PLAN VIEW · ไม่กำหนดมาตราส่วน)</text>
+  </svg>`;
+}
+
+function buildUnpavedPlanSVG(st) {
+  const isCrushed = CURRENT_ROAD_TYPE === 'crushed';
+  const slopeVal = isCrushed ? 1.5 : (st.earthSlope || 1.5);
+  const L = st.L || 200;
+  const W = st.W || 4;
+  const slopeHachures = Array.from({length: 26}, (_, k) => {
+    const hx = 27 + k * 5.0;
+    const len = (k % 2 === 0) ? 6.2 : 3.2;
+    return `<line x1="${hx}" y1="25" x2="${hx}" y2="${25 - len}" stroke="#1e293b" stroke-width="0.28"/>
+            <line x1="${hx}" y1="63" x2="${hx}" y2="${63 + len}" stroke="#1e293b" stroke-width="0.28"/>`;
+  }).join('');
+
+  return `<svg viewBox="0 0 184 112" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%;height:auto;font-family:'TH Sarabun New','Sarabun',sans-serif;background:#fff;">
+    ${getCadHatchDefs('ce')}
+    ${cadMiniNorthArrow(171, 16, 0.92)}
+
+    <!-- Embankment Toe Lines & Side Slope Hachures (No Shoulder) -->
+    <line x1="25" y1="18.8" x2="157" y2="18.8" stroke="#000" stroke-width="0.32" stroke-dasharray="3.2,1.4"/>
+    <line x1="25" y1="69.2" x2="157" y2="69.2" stroke="#000" stroke-width="0.32" stroke-dasharray="3.2,1.4"/>
+    ${slopeHachures}
+
+    <!-- Roadway Surface (Monochrome CAD Base / Laterite Hatch) -->
+    <rect x="25" y="25" width="132" height="38" fill="${isCrushed ? 'url(#ce_cad_base)' : 'url(#ce_cad_later)'}" stroke="#000" stroke-width="0.74"/>
+
+    <!-- Centerline & Crown Cross-Slope Flow Arrows (4%) -->
+    <line x1="18" y1="44" x2="165" y2="44" stroke="#000" stroke-width="0.34" stroke-dasharray="5,1.5,1,1.5"/>
+    <text x="16.5" y="45.2" text-anchor="end" font-size="4.2" font-weight="700">℄</text>
+    <!-- Water shedding arrows from crown to edges -->
+    <line x1="72" y1="42" x2="72" y2="30" stroke="#000" stroke-width="0.38"/><polygon points="72,29 70.8,31.8 73.2,31.8" fill="#000"/>
+    <line x1="72" y1="46" x2="72" y2="58" stroke="#000" stroke-width="0.38"/><polygon points="72,59 70.8,56.2 73.2,56.2" fill="#000"/>
+    <text x="74.2" y="36" font-size="3.1" font-weight="700">4%</text>
+    <text x="74.2" y="54.5" font-size="3.1" font-weight="700">4%</text>
+
+    <!-- Standard Section Cut Line A-A -->
+    ${cadSectionCutLine(116, 17.5, 70.5, 'A')}
+
+    <!-- CAD Break Lines -->
+    ${cadBreakV(25, 19, 69)}
+    ${cadBreakV(157, 19, 69)}
+
+    <!-- Station Ticks -->
+    <line x1="38" y1="41.5" x2="38" y2="46.5" stroke="#000" stroke-width="0.55"/>
+    <rect x="28" y="34" width="20" height="5.2" fill="#fff" fill-opacity="0.88"/>
+    <text x="38" y="38" text-anchor="middle" font-size="3.4" font-weight="700">STA 0+000</text>
+
+    <line x1="92" y1="41.5" x2="92" y2="46.5" stroke="#000" stroke-width="0.55"/>
+    <rect x="82" y="34" width="20" height="5.2" fill="#fff" fill-opacity="0.88"/>
+    <text x="92" y="38" text-anchor="middle" font-size="3.4" font-weight="700">STA 0+${String(Math.round(L/2)).padStart(3,'0')}</text>
+
+    <line x1="144" y1="41.5" x2="144" y2="46.5" stroke="#000" stroke-width="0.55"/>
+    <rect x="134" y="34" width="20" height="5.2" fill="#fff" fill-opacity="0.88"/>
+    <text x="144" y="38" text-anchor="middle" font-size="3.4" font-weight="700">STA 0+${String(Math.round(L)).padStart(3,'0')}</text>
+
+    <!-- Dimensions -->
+    ${cadDimVRot(10, 25, 63, `W = ${W.toFixed(2)} ม.`, 25, 3.8)}
+    ${cadDimVRot(17.5, 25, 44, `${(W/2).toFixed(2)}`, 25, 3.1)}
+    ${cadDimVRot(17.5, 44, 63, `${(W/2).toFixed(2)}`, 25, 3.1)}
+    ${cadDimHExt(25, 157, 81, `ความยาวสายทางตลอดโครงการ L = ${L.toFixed(2)} ม.`, 69.5, 3.8)}
+
+    <!-- Callouts -->
+    ${cadCallout(56, 21.5, 64, 11, 70, `แนวลาดข้างคันทาง (SIDE SLOPE 1:${slopeVal.toFixed(1)})`, `ไม่มีไหล่ทาง · แต่งลาดเรียบสม่ำเสมอ`, false, 3.45)}
+    <text x="91" y="92" text-anchor="middle" font-size="3.7" font-weight="700" fill="#1e293b">พื้นที่ผิวจราจรไม่น้อยกว่า ${fmt(st.areaSurface)} ตร.ม. · ลาดเอียงหลังเต่า 4% (ไม่มีไหล่ทาง)</text>
+    <text x="92" y="106.5" text-anchor="middle" font-size="4.6" font-weight="700" text-decoration="underline" fill="#000">รูปแปลนผิวจราจร${ROAD_TYPE_META[CURRENT_ROAD_TYPE].label} (PLAN VIEW · ไม่กำหนดมาตราส่วน)</text>
   </svg>`;
 }
 
@@ -10618,35 +10892,7 @@ function renderA3Drawings() {
         <li>มิติต่างๆ ที่แสดงในแบบมีหน่วยเป็นเมตร ยกเว้นจะระบุไว้เป็นอย่างอื่น</li>
       </ol>`;
   } else {
-    const slopeHachures = Array.from({length: 22}, (_, k) => {
-      const hx = 28 + k * 6.0;
-      const len = (k % 2 === 0) ? 5.2 : 2.8;
-      return `<line x1="${hx}" y1="24" x2="${hx}" y2="${24 - len}" stroke="#000" stroke-width="0.3"/>
-              <line x1="${hx}" y1="62" x2="${hx}" y2="${62 + len}" stroke="#000" stroke-width="0.3"/>`;
-    }).join('');
-    planSvg3 = `<svg viewBox="0 0 180 108" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%;height:auto;font-family:'TH Sarabun New','Sarabun',sans-serif;background:#fff;">
-      ${getCadHatchDefs('ce')}
-      <!-- Slope Hachures (Embankment Toe Indicator) -->
-      <line x1="25" y1="18.8" x2="157" y2="18.8" stroke="#000" stroke-width="0.3" stroke-dasharray="3,1.5"/>
-      <line x1="25" y1="67.2" x2="157" y2="67.2" stroke="#000" stroke-width="0.3" stroke-dasharray="3,1.5"/>
-      ${slopeHachures}
-      <!-- Roadway Surface (Monochrome CAD Base / Laterite Hatch) -->
-      <rect x="25" y="24" width="132" height="38" fill="${CURRENT_ROAD_TYPE==='crushed'?'url(#ce_cad_base)':'url(#ce_cad_later)'}" stroke="#000" stroke-width="0.7"/>
-      <!-- Centerline & Station Ticks -->
-      <line x1="18" y1="43" x2="165" y2="43" stroke="#000" stroke-width="0.32" stroke-dasharray="5,1.5,1,1.5"/>
-      <text x="16.5" y="44.2" text-anchor="end" font-size="4.2" font-weight="700">℄</text>
-      ${cadBreakV(25, 19, 67)}
-      ${cadBreakV(157, 19, 67)}
-      <!-- Station Ticks -->
-      <line x1="42" y1="40.5" x2="42" y2="45.5" stroke="#000" stroke-width="0.5"/><text x="42" y="38.5" text-anchor="middle" font-size="3.4" font-weight="700">STA 0+000</text>
-      <line x1="91" y1="40.5" x2="91" y2="45.5" stroke="#000" stroke-width="0.5"/><text x="91" y="38.5" text-anchor="middle" font-size="3.4" font-weight="700">STA 0+${String(Math.round(st.L/2)).padStart(3,'0')}</text>
-      <line x1="140" y1="40.5" x2="140" y2="45.5" stroke="#000" stroke-width="0.5"/><text x="140" y="38.5" text-anchor="middle" font-size="3.4" font-weight="700">STA 0+${String(Math.round(st.L)).padStart(3,'0')}</text>
-      <!-- Dimensions -->
-      ${cadDimVRot(11, 24, 62, `กว้าง ${st.W.toFixed(2)} ม.`, 25, 3.8)}
-      ${cadDimHExt(25, 157, 79, `ความยาวสายทางตลอดโครงการ L = ${st.L.toFixed(2)} ม.`, 67, 3.9)}
-      <text x="91" y="88.5" text-anchor="middle" font-size="3.8" font-weight="700">พื้นที่ผิวจราจรไม่น้อยกว่า ${fmt(st.areaSurface)} ตร.ม. · ลาดข้างคันทาง (SIDE SLOPE) 1:1.5</text>
-      <text x="90" y="102" text-anchor="middle" font-size="4.5" font-weight="700" text-decoration="underline" fill="#000">รูปแปลนผิวจราจร${ROAD_TYPE_META[CURRENT_ROAD_TYPE].label} (PLAN VIEW)</text>
-    </svg>`;
+    planSvg3 = buildUnpavedPlanSVG(st);
     fullSpecHtml3 = `
       <div class="a3-sheet-box-title">รายการประกอบแบบก่อสร้าง${ROAD_TYPE_META[CURRENT_ROAD_TYPE].label} (${stdRef})</div>
       <ol class="a3-spec-list">
@@ -10666,7 +10912,7 @@ function renderA3Drawings() {
   <div class="a3-sheet-wrap"><div class="a3-sheet" data-sheet="3">
     <div class="a3-outer-frame">
       <div class="a3-content" style="justify-content:space-between;">
-        <div class="a3-cad-panel" style="text-align:center;padding:2mm 3mm;flex-shrink:0;">
+        <div class="a3-cad-panel" style="display:flex;align-items:center;justify-content:center;text-align:center;padding:2mm 3mm;flex-shrink:0;">
           ${buildCrossSectionSVG(scaleDenom, true, 'a3s3')}
         </div>
         <div style="display:grid;grid-template-columns:0.96fr 1.08fr;gap:3.5mm;flex:1;min-height:0;">
