@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RoadEst 2569 Pro — ประมาณราคาถนน + แบบก่อสร้าง CAD A3 (จัดวางรูปตัดและรูปแปลนกึ่งกลางเป๊ะ) v55</title>
+<title>RoadEst 2569 Pro — ประมาณราคาถนน + แบบก่อสร้าง CAD A3 (ชื่อไฟล์ Excel: ชื่อโครงการ ม. ก ย ไม่ใส่วันที่/เวลา) v67</title>
 <style>
   :root {
     --base-font: 19px;
@@ -2596,6 +2596,7 @@
         <button type="button" class="btn btn-outline" id="moreMenuBtn" onclick="toggleMoreMenu(event)">⚙️ เพิ่มเติม ▾</button>
         <div id="moreMenuDropdown" class="more-menu-dropdown">
           <button type="button" class="more-menu-item" id="topCloudBtn" onclick="closeMoreMenu();openCloudModal()">☁️ ซิงก์ Google Drive Cloud</button>
+          <button type="button" class="more-menu-item" style="color:#15803d;font-weight:700;" onclick="closeMoreMenu();openMultiExcelModal()">📚 ส่งออก Excel หลายโครงการ (ครบทุกชีต)</button>
           <button type="button" class="more-menu-item" onclick="closeMoreMenu();exportJSON()">📤 ส่งออกไฟล์โครงการ (JSON)</button>
           <button type="button" class="more-menu-item" onclick="closeMoreMenu();document.getElementById('importFile').click()">📥 นำเข้าไฟล์โครงการ (JSON)</button>
           <button type="button" class="more-menu-item" onclick="closeMoreMenu();exportCSV()">📊 ส่งออกตาราง CSV</button>
@@ -2723,6 +2724,7 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="btn btn-primary" style="background:#0284c7;" onclick="document.getElementById('csvProjectFile').click()">📥 นำเข้าโครงการจาก CSV / Excel กองช่าง</button>
         <input type="file" id="csvProjectFile" accept=".csv,.xlsx,.xls" style="display:none" onchange="handleImportProjectsCSV(event)">
+        <button type="button" class="btn btn-primary" style="background:#15803d;" onclick="openMultiExcelModal()">📗 ส่งออก Excel หลายโครงการ (ครบทุกชีต)</button>
         <button type="button" class="btn btn-primary" onclick="saveCurrentProject()">💾 บันทึกทับโครงการปัจจุบัน</button>
         <button type="button" class="btn btn-blue" onclick="saveAsNewProject()">📄 บันทึกเป็นโครงการใหม่</button>
         <button type="button" class="btn btn-light" onclick="createBlankProject()">✨ สร้างโครงการใหม่</button>
@@ -2844,7 +2846,7 @@
     <div class="section-title" style="margin-top:24px;">🌐 คู่มือการนำโปรแกรมนี้ขึ้นเว็บฟรี (GitHub Pages / Google Sites)</div>
     <div class="note-box" style="background:#f8fafc;border-color:#cbd5e1;">
       <strong>วิธีขึ้นเว็บผ่าน GitHub Pages (ใช้งานได้ทั้งคอมพิวเตอร์และ iPhone ฟรี 100%):</strong><br>
-      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v55.html</code> เป็น <strong><code>index.html</code></strong><br>
+      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v67.html</code> เป็น <strong><code>index.html</code></strong><br>
       2. เข้าเว็บ GitHub สร้าง Repository ใหม่ (เช่น <code>road-estimator-2569</code>) แล้วอัปโหลดไฟล์ <code>index.html</code> เข้าไป<br>
       3. ไปที่เมนู <strong>Settings → Pages → Branch: main → กด Save</strong> รอ 1 นาที จะได้ลิงก์เว็บใช้งานทันที (และสามารถนำลิงก์ไปฝังใน <strong>Google Sites</strong> ด้วยเมนู <em>Embed → By URL</em> ได้เช่นกัน)
     </div>
@@ -2888,7 +2890,7 @@
     <div class="grid-4" id="singleSecGrid">
       <div class="field"><label>ความกว้างผิวจราจร (ม.)</label><input type="number" step="0.1" id="roadW" value="5.0" oninput="recalcAll()"></div>
       <div class="field"><label>ความยาวถนน (ม.)</label><input type="number" step="1" id="roadL" value="200" oninput="recalcAll()"></div>
-      <div class="field"><label>ไหล่ทางกว้างข้างละ (ม.)</label><input type="number" step="0.05" id="shoulderW" value="0.30" oninput="recalcAll()"></div>
+      <div class="field"><label>ไหล่ทางกว้างข้างละ (ม.)</label><input type="number" step="0.05" id="shoulderW" value="0" oninput="syncLayerFromNum('shoulder', this.value)"></div>
       <div class="field"><label>ปีงบประมาณ (พ.ศ. · ใช้บนปกแบบ A3)</label><input type="text" id="budgetYear" value="2570" oninput="recalcAll()"></div>
     </div>
 
@@ -2940,7 +2942,7 @@
       <div class="section-title" style="margin-top:0;">🛣️ รายละเอียดโครงสร้าง: ถนนคอนกรีตเสริมเหล็ก (คสล.)</div>
       <div class="grid-4">
         <div class="field"><label>ความหนาคอนกรีต (ม.)</label><input type="number" step="0.01" id="roadT" value="0.15" oninput="recalcAll()"></div>
-        <div class="field"><label>ความหนาทรายรองพื้น (ม.)</label><input type="number" step="0.01" id="sandT" value="0.05" oninput="recalcAll()"></div>
+        <div class="field"><label>ความหนาทรายรองพื้น (ม.)</label><input type="number" step="0.01" id="sandT" value="0" oninput="syncLayerFromNum('sand', this.value)"></div>
         <div class="field field-wide">
           <label>ชนิดคอนกรีต (มถ.101-2550 / ทล.)</label>
           <select id="concGrade" onchange="recalcAll()">
@@ -3047,8 +3049,8 @@
             <option value="none">ไม่คิดค่าติดตั้งเครื่องผสม (ใช้โรงผสมประจำ)</option>
           </select>
         </div>
-        <div class="field"><label>ความหนาพื้นทางหินคลุก (ม., 0=ไม่ทำ)</label><input type="number" step="0.05" id="acBaseT" value="0.15" oninput="recalcAll()"></div>
-        <div class="field"><label>ความหนารองพื้นทางลูกรัง (ม., 0=ไม่ทำ)</label><input type="number" step="0.05" id="acSubbaseT" value="0.15" oninput="recalcAll()"></div>
+        <div class="field"><label>ความหนาพื้นทางหินคลุก (ม., 0=ไม่ทำ)</label><input type="number" step="0.05" id="acBaseT" value="0" oninput="syncLayerFromNum('base', this.value)"></div>
+        <div class="field"><label>ความหนารองพื้นทางลูกรัง (ม., 0=ไม่ทำ)</label><input type="number" step="0.05" id="acSubbaseT" value="0" oninput="syncLayerFromNum('subbase', this.value)"></div>
         <div class="field"><label>พื้นทางลูกรังผสมซีเมนต์ 5% (หนา ม., 0=ไม่ทำ)</label><input type="number" step="0.05" id="acSoilCemT" value="0" oninput="recalcAll()"></div>
         <div class="field"><label>Pavement In-Place Recycling (ตร.ม., 0=ไม่ทำ)</label><input type="number" step="10" id="acRecycleArea" value="0" oninput="recalcAll()"></div>
         <div class="field"><label>ความลึกขุดกัด Recycling (ม.) / ปูนซีเมนต์ (%)</label>
@@ -3083,12 +3085,13 @@
         <div class="field">
           <label>งานถางป่าขุดตอ / เปิดหน้าดิน</label>
           <select id="earthClearType" onchange="recalcAll()">
-            <option value="light" selected>ขนาดเบา (1.71 บ./ตร.ม.)</option>
+            <option value="none" selected>ไม่มีงานถางป่าขุดตอ (0.00 บ.)</option>
+            <option value="light">ขนาดเบา (1.71 บ./ตร.ม.)</option>
             <option value="medium">ขนาดกลาง (3.67 บ./ตร.ม.)</option>
             <option value="heavy">ขนาดหนัก (5.55 บ./ตร.ม.)</option>
           </select>
         </div>
-        <div class="field"><label>ความสูงดินถมคันทางเฉลี่ย (ม.)</label><input type="number" step="0.05" id="earthFillH" value="0.50" oninput="recalcAll()"></div>
+        <div class="field"><label>ความสูงดินถมคันทางเฉลี่ย (ม.)</label><input type="number" step="0.05" id="earthFillH" value="0" oninput="syncLayerFromNum('soil', this.value)"></div>
         <div class="field"><label>ความลาดเอียงข้างคันทาง (Slope 1:X)</label><input type="number" step="0.5" id="earthSlope" value="1.5" oninput="recalcAll()"></div>
         <div class="field">
           <label>ค่าส่วนยุบตัวดินถม (Shrinkage)</label>
@@ -3099,7 +3102,7 @@
             <option value="1.90">ดินเหนียว แนวใหม่ (1.90)</option>
           </select>
         </div>
-        <div class="field"><label>ความหนาผิวจราจรลูกรังบดอัดแน่น (ม., 0=ถนนดินล้วน)</label><input type="number" step="0.05" id="earthLaterT" value="0.15" oninput="recalcAll()"></div>
+        <div class="field"><label>ความหนาผิวจราจรลูกรังบดอัดแน่น (ม., 0=ถนนดินล้วน)</label><input type="number" step="0.05" id="earthLaterT" value="0" oninput="syncLayerFromNum('subbase', this.value)"></div>
         <div class="field"><label>งานตัดแต่งขั้นบันได (ลบ.ม., 0=ไม่มี)</label><input type="number" step="10" id="earthBenchVol" value="0" oninput="recalcAll()"></div>
       </div>
     </div>
@@ -3108,13 +3111,14 @@
     <div id="struct-crushed" class="struct-box">
       <div class="section-title" style="margin-top:0;">🪨 รายละเอียดโครงสร้าง: ถนนหินคลุก</div>
       <div class="grid-4">
-        <div class="field"><label>ความหนาผิวหินคลุกบดอัดแน่น (ม.)</label><input type="number" step="0.05" id="crBaseT" value="0.15" oninput="recalcAll()"></div>
-        <div class="field"><label>ความหนารองพื้นทางลูกรัง (ม., 0=ไม่ทำ)</label><input type="number" step="0.05" id="crSubbaseT" value="0.10" oninput="recalcAll()"></div>
-        <div class="field"><label>ความสูงดินถมเสริมคันทาง (ม., 0=ไม่ถม)</label><input type="number" step="0.05" id="crFillH" value="0.00" oninput="recalcAll()"></div>
+        <div class="field"><label>ความหนาผิวหินคลุกบดอัดแน่น (ม.)</label><input type="number" step="0.05" id="crBaseT" value="0" oninput="syncLayerFromNum('base', this.value)"></div>
+        <div class="field"><label>ความหนารองพื้นทางลูกรัง (ม., 0=ไม่ทำ)</label><input type="number" step="0.05" id="crSubbaseT" value="0" oninput="syncLayerFromNum('subbase', this.value)"></div>
+        <div class="field"><label>ความสูงดินถมเสริมคันทาง (ม., 0=ไม่ถม)</label><input type="number" step="0.05" id="crFillH" value="0" oninput="syncLayerFromNum('soil', this.value)"></div>
         <div class="field">
           <label>ลักษณะการเกลี่ย/รื้อคันทางเดิม</label>
           <select id="crPrepType" onchange="onCrPrepTypeChange()">
-            <option value="grade" selected>ปรับเกลี่ยแต่งคันทางเดิม (1.71 บ./ตร.ม.)</option>
+            <option value="none" selected>ไม่มีงานปรับเกลี่ย / เตรียมคันทางเดิม (0.00 บ.)</option>
+            <option value="grade">ปรับเกลี่ยแต่งคันทางเดิม (1.71 บ./ตร.ม.)</option>
             <option value="scarify_later">ขุดรื้อลูกรังเดิม 10 ซม. บดทับ (10.64 บ./ตร.ม.)</option>
             <option value="scarify_base">ขุดรื้อหินคลุกเดิม 10 ซม. บดทับ (13.61 บ./ตร.ม.)</option>
           </select>
@@ -3174,11 +3178,16 @@
         <span class="sum-hint">คลิกเพื่อตั้งค่าเพิ่มเติม ▾</span>
       </summary>
       <div class="collapse-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <span style="font-size:calc(var(--base-font) - 2px);color:var(--muted);">ค่าเริ่มต้นทั้งหมดตั้งเป็น <strong>"ไม่มี"</strong> — เมื่อเลือกชั้นทางใด ระบบจะแสดงทั้งใน <strong>แบบก่อสร้าง A3</strong> และ <strong>ตาราง ปร.1</strong> อัตโนมัติ</span>
+        <button type="button" class="btn btn-light btn-sm" onclick="resetAllLayersToNone(true)">🔄 รีเซ็ตชั้นทางทั้งหมดเป็น "ไม่มี"</button>
+      </div>
       <div class="grid-2">
         <div class="field">
           <label>1. ลักษณะงานปรับเกลี่ย / เตรียมคันทางเดิม</label>
           <select id="gradeMode" onchange="onGradeModeChange()">
-            <option value="light" selected>ปรับเกลี่ยแต่งคันทางเดิม / ถางป่าขนาดเบา (1.71 บ./ตร.ม.)</option>
+            <option value="none" selected>ไม่มีงานปรับเกลี่ย / เตรียมคันทางเดิม (0.00 บ.)</option>
+            <option value="light">ปรับเกลี่ยแต่งคันทางเดิม / ถางป่าขนาดเบา (1.71 บ./ตร.ม.)</option>
             <option value="medium">ถางป่าและขุดตอ ขนาดกลาง (3.67 บ./ตร.ม.)</option>
             <option value="heavy">ถางป่าและขุดตอ ขนาดหนัก (5.55 บ./ตร.ม.)</option>
             <option value="scar_later">ขุดรื้อคันทางเดิมแล้วบดทับ ลูกรัง 10 ซม. (10.64 บ./ตร.ม.)</option>
@@ -3188,24 +3197,27 @@
         </div>
         <div class="field">
           <label>2. ลักษณะงานบดทับ — รองพื้นทาง / ผิวทางลูกรัง</label>
-          <select id="subbaseMode" onchange="recalcAll()">
-            <option value="comp_16" selected>ขุด-ขน + บดทับแน่น (ยุบตัว 1.60 + บดทับ 53.29 บ.)</option>
+          <select id="subbaseMode" onchange="onLayerModeChange('subbase')">
+            <option value="none" selected>ไม่มีงานชั้นรองพื้นทาง / ผิวทางลูกรัง (0.00 บ.)</option>
+            <option value="comp_16">ขุด-ขน + บดทับแน่น (ยุบตัว 1.60 + บดทับ 53.29 บ.)</option>
             <option value="blend_comp_16">ขุด-ขน + ผสมวัสดุ + บดทับแน่น (ยุบตัว 1.60 + ผสม + บดทับ)</option>
             <option value="no_comp">เกลี่ยแต่งไม่บดทับ (ยุบตัว 1.00, ไม่คิดค่าบดทับ)</option>
           </select>
         </div>
         <div class="field">
           <label>3. ลักษณะงานบดทับ — พื้นทาง / ผิวทางหินคลุก</label>
-          <select id="baseMode" onchange="recalcAll()">
-            <option value="blend_comp_15" selected>ผสม (Blend) + บดทับแน่น (ยุบตัว 1.50 + ผสม 23.85 + บดทับ 83.05)</option>
+          <select id="baseMode" onchange="onLayerModeChange('base')">
+            <option value="none" selected>ไม่มีงานชั้นพื้นทาง / ผิวทางหินคลุก (0.00 บ.)</option>
+            <option value="blend_comp_15">ผสม (Blend) + บดทับแน่น (ยุบตัว 1.50 + ผสม 23.85 + บดทับ 83.05)</option>
             <option value="comp_15">บดทับแน่นอย่างเดียว ไม่ผสม (ยุบตัว 1.50 + บดทับ 83.05)</option>
             <option value="no_comp">เกลี่ยแต่งไม่บดทับ (ยุบตัว 1.00, ไม่คิดค่าผสม/บดทับ)</option>
           </select>
         </div>
         <div class="field">
           <label>4. ลักษณะงานบดทับ — ดินถมคันทาง</label>
-          <select id="soilMode" onchange="onSoilModeChange()">
-            <option value="comp_16" selected>บดทับแน่น ดินทั่วไปแนวเก่า (ยุบตัว 1.60 + บดทับ 44.41)</option>
+          <select id="soilMode" onchange="onLayerModeChange('soil')">
+            <option value="none" selected>ไม่มีงานดินถมคันทาง (0.00 บ.)</option>
+            <option value="comp_16">บดทับแน่น ดินทั่วไปแนวเก่า (ยุบตัว 1.60 + บดทับ 44.41)</option>
             <option value="comp_17">บดทับแน่น ดินทั่วไปแนวใหม่ (ยุบตัว 1.70 + บดทับ 44.41)</option>
             <option value="comp_185">บดทับแน่น ดินเหนียวแนวเก่า (ยุบตัว 1.85 + บดทับ 44.41)</option>
             <option value="comp_19">บดทับแน่น ดินเหนียวแนวใหม่ (ยุบตัว 1.90 + บดทับ 44.41)</option>
@@ -3214,25 +3226,28 @@
         </div>
         <div class="field">
           <label>5. ลักษณะงานบดทับ — งานไหล่ทาง</label>
-          <select id="shoulderMode" onchange="recalcAll()">
-            <option value="base_comp_15" selected>ไหล่ทางหินคลุก บดทับแน่น (ยุบตัว 1.50 + บดทับ 67.43)</option>
+          <select id="shoulderMode" onchange="onLayerModeChange('shoulder')">
+            <option value="none" selected>ไม่มีงานไหล่ทาง (0.00 บ.)</option>
+            <option value="base_comp_15">ไหล่ทางหินคลุก บดทับแน่น (ยุบตัว 1.50 + บดทับ 67.43)</option>
             <option value="later_comp_16">ไหล่ทางลูกรัง ขุดขน+บดทับแน่น (ยุบตัว 1.60 + บดทับ 67.43)</option>
             <option value="base_nocomp">ไหล่ทางหินคลุก ไม่บดทับ (ยุบตัว 1.00)</option>
+            <option value="later_nocomp">ไหล่ทางลูกรัง ไม่บดทับ (ยุบตัว 1.00)</option>
           </select>
         </div>
         <div class="field">
           <label>6. ลักษณะงานบดทับ — ทรายรองพื้นใต้ผิวคอนกรีต</label>
-          <select id="sandMode" onchange="recalcAll()">
-            <option value="comp_13" selected>บดทับ 75% (ยุบตัว 1.30 + บดทับ 33.30 บ.)</option>
+          <select id="sandMode" onchange="onLayerModeChange('sand')">
+            <option value="none" selected>ไม่มีงานทรายรองพื้น (0.00 บ.)</option>
+            <option value="comp_13">บดทับ 75% (ยุบตัว 1.30 + บดทับ 33.30 บ.)</option>
             <option value="no_comp">เกลี่ยปรับระดับไม่บดทับ (ยุบตัว 1.00)</option>
           </select>
         </div>
       </div>
       <div class="grid-4" style="margin-top:10px;padding-top:10px;border-top:1px dashed #f59e0b;">
-        <div class="field"><label>ความหนาชั้นบดอัดคันทางเดิม (ม., 0=ไม่คิดแยก)</label><input type="number" step="0.05" id="subgradeCompT" value="0.15" oninput="recalcAll()"></div>
-        <div class="field"><label>ดินถมเสริมคันทาง (ลบ.ม., สำหรับ คสล.)</label><input type="number" step="10" id="concSoilVol" value="0" oninput="recalcAll()"></div>
-        <div class="field"><label>รองพื้นทางลูกรัง (หนา ม., สำหรับ คสล.)</label><input type="number" step="0.05" id="concSubbaseT" value="0" oninput="recalcAll()"></div>
-        <div class="field"><label>พื้นทางหินคลุก (หนา ม., สำหรับ คสล.)</label><input type="number" step="0.05" id="concBaseT" value="0" oninput="recalcAll()"></div>
+        <div class="field"><label>ความหนาชั้นบดอัดคันทางเดิม (ม., 0=ไม่คิดแยก)</label><input type="number" step="0.05" id="subgradeCompT" value="0" oninput="recalcAll()"></div>
+        <div class="field"><label>ดินถมเสริมคันทาง (ลบ.ม., สำหรับ คสล.)</label><input type="number" step="10" id="concSoilVol" value="0" oninput="syncLayerFromNum('soil', this.value)"></div>
+        <div class="field"><label>รองพื้นทางลูกรัง (หนา ม., สำหรับ คสล.)</label><input type="number" step="0.05" id="concSubbaseT" value="0" oninput="syncLayerFromNum('subbase', this.value)"></div>
+        <div class="field"><label>พื้นทางหินคลุก (หนา ม., สำหรับ คสล.)</label><input type="number" step="0.05" id="concBaseT" value="0" oninput="syncLayerFromNum('base', this.value)"></div>
       </div>
       </div>
     </details>
@@ -3450,9 +3465,13 @@
           <span style="font-size:calc(var(--base-font) - 2px);color:var(--muted);">
             เลือกรายการทดสอบวัสดุที่จำเป็นตามประเภทถนน (เชื่อมยอดรวมเข้า <strong>ค่างานทดสอบวัสดุ</strong> ในแบบ ปร.1 และ ปร.5 อัตโนมัติ)
           </span>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="autoFillMaterialTests()">✨ คำนวณจำนวนตัวอย่างอัตโนมัติตามประเภทถนน</button>
-            <button type="button" class="btn btn-light btn-sm" onclick="resetMaterialTests()">🔄 คืนค่ารายการทดสอบมาตรฐาน</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;color:#0f766e;font-size:calc(var(--base-font) - 2px);">
+              <input type="checkbox" id="autoSyncMatTests" checked style="width:18px;height:18px;accent-color:#0f766e;" onchange="if(this.checked){autoFillMaterialTests(false);}">
+              🔄 ซิงก์งานทดสอบอัตโนมัติตามชนิดถนนและปริมาณงาน
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('autoSyncMatTests').checked=true;autoFillMaterialTests(false)">✨ คำนวณใหม่ตามชนิดงาน</button>
+            <button type="button" class="btn btn-light btn-sm" onclick="resetMaterialTests()">🔄 คืนค่ามาตรฐาน</button>
           </div>
         </div>
         <div class="table-wrap" style="margin-top:0;">
@@ -3787,7 +3806,7 @@
       </div>
       <div class="field">
         <label>ค่างานทดสอบวัสดุรวม (บาท)</label>
-        <input type="number" id="testCost" value="1320" oninput="recalcAll()">
+        <input type="number" id="testCost" value="1320" oninput="onManualMatTestEdit();recalcAll()">
       </div>
       <div class="field">
         <label>ตัวคูณปรับค่าดำเนินการตามน้ำมัน (ฐาน 33.5 บ.)</label>
@@ -3946,6 +3965,7 @@
         <label style="font-weight:700;">ปรับยอดราคากลาง (บาท, 0 = ใช้ยอดจริง):</label>
         <input type="number" id="adjustTotal" value="0" style="width:140px;padding:6px;border:1px solid #cbd5e1;border-radius:6px;text-align:right;" oninput="recalcAll()">
         <button type="button" class="btn btn-primary" style="background:#15803d;" onclick="exportExcelWorkbook()">📗 ส่งออก Excel (ครบทุกชีต)</button>
+        <button type="button" class="btn btn-light" onclick="openMultiExcelModal()">📚 หลายโครงการ</button>
         <button type="button" class="btn btn-primary" onclick="printSection('tab-pr1')">🖨️ พิมพ์แบบ ปร.1</button>
       </div>
     </div>
@@ -3991,6 +4011,7 @@
   <div id="tab-pr5" class="panel">
     <div class="no-print" style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px;">
       <button type="button" class="btn btn-primary" style="background:#15803d;" onclick="exportExcelWorkbook()">📗 ส่งออก Excel (ครบทุกชีต)</button>
+        <button type="button" class="btn btn-light" onclick="openMultiExcelModal()">📚 หลายโครงการ</button>
       <button type="button" class="btn btn-primary" onclick="printSection('tab-pr5')">🖨️ พิมพ์แบบ ปร.5(1) และ ปร.5(2)</button>
     </div>
 
@@ -4069,9 +4090,9 @@
             <label>ย่อ/ขยายการดูบนหน้าจอ (ไม่กระทบสเกลพิมพ์ A3)</label>
             <select id="a3ZoomSel" onchange="applyA3PreviewZoom()">
               <option value="0.50">50% (พอดีจอเล็ก)</option>
-              <option value="0.65" selected>65% (พอดีจอโน้ตบุ๊ก)</option>
+              <option value="0.65">65% (พอดีจอโน้ตบุ๊ก)</option>
               <option value="0.80">80% (ขยายใหญ่)</option>
-              <option value="1.00">100% (ขนาดจริง A3)</option>
+              <option value="1.00" selected>100% (ขนาดจริง A3)</option>
             </select>
           </div>
           <div class="field">
@@ -4292,6 +4313,66 @@ function doPost(e) {
         <div style="display:flex;gap:8px;">
           <button type="button" class="btn btn-light" onclick="closePassModal()">ยกเลิก</button>
           <button type="button" class="btn btn-primary" onclick="saveNewPassword()">💾 บันทึกรหัสผ่านใหม่</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MULTI-PROJECT EXCEL EXPORT MODAL -->
+<div id="multiExcelModal" class="modal-backdrop" onclick="if(event.target===this) closeMultiExcelModal()">
+  <div class="modal-card" style="max-width:860px;">
+    <div class="modal-head">
+      <h3>📗 ส่งออก Excel ครบทุก 7 ชีต — เลือกหลายโครงการ (ชื่อไฟล์ย่อสั้น บันทึก Drive ได้)</h3>
+      <button type="button" class="modal-close" onclick="closeMultiExcelModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--surface-subtle);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <button type="button" class="btn btn-light btn-sm" onclick="selectMultiExcelItems('all')">☑️ เลือกทั้งหมด</button>
+          <button type="button" class="btn btn-light btn-sm" onclick="selectMultiExcelItems('none')">⬜ ล้างที่เลือก</button>
+          <button type="button" class="btn btn-light btn-sm" onclick="selectMultiExcelItems('pending')">⏳ เฉพาะยังไม่เสร็จ</button>
+          <button type="button" class="btn btn-light btn-sm" onclick="selectMultiExcelItems('done')">✅ เฉพาะเสร็จแล้ว</button>
+        </div>
+        <input type="text" id="multiExcelSearch" placeholder="🔍 ค้นหาโครงการ..." style="width:220px;padding:6px 10px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:15px;" oninput="renderMultiExcelList()">
+      </div>
+
+      <div class="grid-2" style="gap:10px;">
+        <div class="field">
+          <label>รูปแบบการดาวน์โหลด</label>
+          <select id="multiExcelMode">
+            <option value="zip" selected>📦 รวมเป็นไฟล์ .zip เดียว (แนะนำ — โหลดครั้งเดียวได้ครบทุกไฟล์ .xls ครบ 7 ชีต)</option>
+            <option value="separate">📄 ดาวน์โหลดแยกไฟล์ .xls ทีละโครงการ (ครบ 7 ชีต/ไฟล์)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>คำนำหน้าชื่อไฟล์ย่อ (กำหนดเองได้ สั้นกระชับ)</label>
+          <input type="text" id="multiExcelPrefix" value="" maxlength="12" oninput="renderMultiExcelList()" placeholder="(ไม่บังคับ) เช่น ปร1 หรือ BOQ">
+        </div>
+      </div>
+
+      <div class="table-wrap" style="max-height:340px;overflow-y:auto;margin-top:0;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:48px;">เลือก</th>
+              <th style="width:44px;">ที่</th>
+              <th>ชื่อโครงการ / สายทาง</th>
+              <th style="width:95px;">เลขที่แบบ</th>
+              <th style="min-width:250px;">ตัวอย่างชื่อไฟล์ย่อ (สั้น บันทึก Drive ได้)</th>
+            </tr>
+          </thead>
+          <tbody id="multiExcelTbody"></tbody>
+        </table>
+      </div>
+
+      <div id="multiExcelStatus" style="font-weight:700;color:#0f766e;font-size:15.5px;"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <span style="font-size:14.5px;color:var(--muted);">ทุกไฟล์ประกอบด้วยครบทั้ง 7 ชีต: ปร.1, ปร.5(1), ปร.5(2), Unit Cost, QTO, วัสดุและค่าขนส่ง, Factor F</span>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-light" onclick="closeMultiExcelModal()">ปิด</button>
+          <button type="button" class="btn btn-primary" style="background:#15803d;" id="btnRunMultiExcel" onclick="runMultiProjectExcelExport()">📗 ส่งออกที่เลือก (<span id="multiExcelSelCnt">0</span> โครงการ)</button>
         </div>
       </div>
     </div>
@@ -4800,86 +4881,132 @@ function getMaterialTestsA3Clause() {
   return active.map(t => `${t.name} จำนวน ${t.qty} ${t.unit}`).join(', ') + ' (ส่งมอบรายงานผลทดสอบจากห้องปฏิบัติการที่เชื่อถือได้ประกอบการตรวจรับงาน)';
 }
 
+function isMatTestRelevant(t, roadType) {
+  if (t.cat === 'ดิน/ชั้นทาง' || t.cat === 'ท่อ คสล.') return true;
+  if (roadType === 'concrete' && t.cat === 'ถนน คสล.') return true;
+  if (roadType === 'asphalt' && t.cat === 'ถนนลาดยาง') return true;
+  return false;
+}
+
 function renderMaterialTestsTable() {
   const tb = document.getElementById('matTestTbody');
   if (!tb) return;
   let grand = 0, activeCnt = 0;
   let htmlRows = MATERIAL_TESTS.map((t, i) => {
+    const rel = isMatTestRelevant(t, CURRENT_ROAD_TYPE);
     const q = parseFloat(t.qty) || 0;
     const r = parseFloat(t.rate) || 0;
     const sub = t.enabled ? round2(q * r) : 0;
     if (t.enabled) { grand = round2(grand + sub); activeCnt++; }
-    return `<tr style="${t.enabled ? '' : 'opacity:0.55;background:#f8fafc;'}">
-      <td class="center"><input type="checkbox" style="width:19px;height:19px;cursor:pointer;" ${t.enabled ? 'checked' : ''} onchange="MATERIAL_TESTS[${i}].enabled=this.checked;syncTestCostFromTable()"></td>
+    const rowSty = t.enabled ? '' : (rel ? 'opacity:0.65;background:#f8fafc;' : 'opacity:0.38;background:#f1f5f9;');
+    const relTag = !rel ? ' <span style="font-size:12px;color:#94a3b8;font-weight:600;">(ไม่ใช้กับชนิดถนนนี้)</span>' : '';
+    return `<tr style="${rowSty}">
+      <td class="center"><input type="checkbox" style="width:19px;height:19px;cursor:pointer;" ${t.enabled ? 'checked' : ''} onchange="onManualMatTestEdit();MATERIAL_TESTS[${i}].enabled=this.checked;syncTestCostFromTable()"></td>
       <td class="center"><span class="badge ${t.cat==='ถนน คสล.'?'badge-blue':(t.cat==='ถนนลาดยาง'?'badge-amber':'badge-green')}">${t.cat}</span></td>
-      <td><strong>${t.name}</strong><div style="font-size:13.5px;color:#64748b;">${t.note}</div></td>
-      <td><input type="number" step="1" min="0" value="${q}" onchange="MATERIAL_TESTS[${i}].qty=parseFloat(this.value)||0;syncTestCostFromTable()"></td>
+      <td><strong>${t.name}</strong>${relTag}<div style="font-size:13.5px;color:#64748b;">${t.note}</div></td>
+      <td><input type="number" step="1" min="0" value="${q}" onchange="onManualMatTestEdit();MATERIAL_TESTS[${i}].qty=parseFloat(this.value)||0;syncTestCostFromTable()"></td>
       <td class="center">${t.unit}</td>
-      <td><input type="number" step="10" min="0" value="${r}" onchange="MATERIAL_TESTS[${i}].rate=parseFloat(this.value)||0;syncTestCostFromTable()"></td>
+      <td><input type="number" step="10" min="0" value="${r}" onchange="onManualMatTestEdit();MATERIAL_TESTS[${i}].rate=parseFloat(this.value)||0;syncTestCostFromTable()"></td>
       <td class="num" style="font-weight:700;color:var(--primary);">${fmt(sub)}</td>
     </tr>`;
   }).join('');
   htmlRows += `<tr class="total-row">
-    <td colspan="6" class="num">รวมค่างานทดสอบวัสดุทั้งหมด (${activeCnt} รายการที่เลือก)</td>
+    <td colspan="6" class="num">รวมค่างานทดสอบวัสดุทั้งหมด (${activeCnt} รายการที่เลือก · ${ROAD_TYPE_META[CURRENT_ROAD_TYPE].label})</td>
     <td class="num">${fmt(grand)}</td>
   </tr>`;
   tb.innerHTML = htmlRows;
   const hint = document.getElementById('matTestSumHint');
-  if (hint) hint.textContent = `เลือก ${activeCnt} รายการ · รวม ${fmt(grand)} บ. ▾`;
+  if (hint) hint.textContent = `เลือก ${activeCnt} รายการ (${ROAD_TYPE_META[CURRENT_ROAD_TYPE].label}) · รวม ${fmt(grand)} บ. ▾`;
 }
 
-function syncTestCostFromTable() {
+function onManualMatTestEdit() {
+  const chk = document.getElementById('autoSyncMatTests');
+  if (chk) chk.checked = false;
+}
+
+function syncTestCostFromTable(skipRecalc) {
   const tot = getMaterialTestsTotal();
   const el = document.getElementById('testCost');
   if (el) el.value = tot.toFixed(2);
   renderMaterialTestsTable();
-  recalcAll();
+  if (!skipRecalc) recalcAll();
 }
 
-function autoFillMaterialTests() {
-  const L = (lastState && lastState.L) ? lastState.L : getNum('roadL', 200);
-  const W = (lastState && lastState.W) ? lastState.W : getNum('roadW', 5);
+function autoFillMaterialTests(skipRecalc) {
+  const multiMode = getStr('multiSecMode', 'single');
+  let L = getNum('roadL', 200), W = getNum('roadW', 5), areaS = round2(W * L);
+  if (multiMode === 'multi' && Array.isArray(ROAD_SECTIONS) && ROAD_SECTIONS.length > 0) {
+    L = round2(ROAD_SECTIONS.reduce((a, s) => a + (parseFloat(s.L) || 0), 0));
+    areaS = round2(ROAD_SECTIONS.reduce((a, s) => a + (parseFloat(s.W) || 0) * (parseFloat(s.L) || 0), 0));
+    W = L > 0 ? round2(areaS / L) : W;
+  }
   const T = getNum('roadT', 0.15);
   const pts100 = Math.max(2, Math.ceil(L / 100));
-  const concVol = round2(W * L * T);
+  const concVol = round2(areaS * T);
   const cubeQty = Math.max(6, Math.ceil(concVol / 50) * 3); // 3 ก้อน/ชุด ทุก 50 ลบ.ม.
   const pipeTotLen = getNum('pipe30Len', 0) + getNum('pipe40Len', 0) + getNum('pipe60Len', 0) + getNum('pipe80Len', 0) + getNum('pipe100Len', 0);
+
+  const subbaseNone = getStr('subbaseMode', 'comp_16') === 'none';
+  const baseNone = getStr('baseMode', 'blend_comp_15') === 'none';
+  const soilNone = getStr('soilMode', 'comp_16') === 'none';
+  const sandNone = getStr('sandMode', 'comp_13') === 'none';
+  const sgCompT = getNum('subgradeCompT', 0.15);
 
   MATERIAL_TESTS.forEach(t => {
     t.enabled = false;
     if (CURRENT_ROAD_TYPE === 'concrete') {
-      if (t.id === 't_comp')      { t.enabled = true; t.qty = pts100; }
+      const hasEarthOrSub = (sgCompT > 0) || (!sandNone && getNum('sandT', 0.05) > 0) || (!subbaseNone && getNum('concSubbaseT', 0) > 0) || (!baseNone && getNum('concBaseT', 0) > 0) || (!soilNone && getNum('concSoilVol', 0) > 0);
+      const hasGranular = (!subbaseNone && getNum('concSubbaseT', 0) > 0) || (!baseNone && getNum('concBaseT', 0) > 0);
+      if (t.id === 't_comp' && hasEarthOrSub) { t.enabled = true; t.qty = pts100; }
+      if (t.id === 't_proctor' && hasGranular) { t.enabled = true; t.qty = 1; }
+      if (t.id === 't_cbr' && hasGranular) { t.enabled = true; t.qty = 1; }
+      if (t.id === 't_sieve' && hasGranular) { t.enabled = true; t.qty = 1; }
+      if (t.id === 't_la' && (!baseNone && getNum('concBaseT', 0) > 0)) { t.enabled = true; t.qty = 1; }
       if (t.id === 't_conc_cube') { t.enabled = true; t.qty = cubeQty; }
       if (t.id === 't_conc_core') { t.enabled = true; t.qty = pts100; }
       if (t.id === 't_steel')     { t.enabled = true; t.qty = 1; }
     } else if (CURRENT_ROAD_TYPE === 'asphalt') {
-      if (t.id === 't_comp')        { t.enabled = true; t.qty = pts100; }
-      if (t.id === 't_proctor')     { t.enabled = (getNum('acBaseT', 0) > 0 || getNum('acSubbaseT', 0) > 0); t.qty = 1; }
+      const hasAcBase = !baseNone && getNum('acBaseT', 0) > 0;
+      const hasAcSub  = !subbaseNone && getNum('acSubbaseT', 0) > 0;
+      const hasAcSC   = getNum('acSoilCemT', 0) > 0;
+      const isAC      = getStr('acSurfaceType', 'AC') === 'AC';
+      if (t.id === 't_comp' && (sgCompT > 0 || hasAcBase || hasAcSub || hasAcSC)) { t.enabled = true; t.qty = pts100; }
+      if (t.id === 't_proctor' && (hasAcBase || hasAcSub || hasAcSC)) { t.enabled = true; t.qty = 1; }
+      if (t.id === 't_cbr' && (hasAcBase || hasAcSub)) { t.enabled = true; t.qty = 1; }
+      if (t.id === 't_sieve' && (hasAcBase || hasAcSub)) { t.enabled = true; t.qty = 1; }
+      if (t.id === 't_la' && hasAcBase) { t.enabled = true; t.qty = 1; }
       if (t.id === 't_ac_ext')      { t.enabled = true; t.qty = Math.max(1, Math.ceil(L / 500)); }
-      if (t.id === 't_ac_marshall') { t.enabled = (getStr('acSurfaceType', 'AC') === 'AC'); t.qty = 1; }
-      if (t.id === 't_ac_core')     { t.enabled = (getStr('acSurfaceType', 'AC') === 'AC'); t.qty = pts100; }
+      if (t.id === 't_ac_marshall' && isAC) { t.enabled = true; t.qty = 1; }
+      if (t.id === 't_ac_core' && isAC)     { t.enabled = true; t.qty = pts100; }
       if (t.id === 't_asphalt_lab') { t.enabled = true; t.qty = 1; }
     } else if (CURRENT_ROAD_TYPE === 'crushed') {
-      if (t.id === 't_comp')    { t.enabled = true; t.qty = pts100; }
-      if (t.id === 't_proctor') { t.enabled = true; t.qty = 1; }
-      if (t.id === 't_cbr')     { t.enabled = true; t.qty = 1; }
-      if (t.id === 't_sieve')   { t.enabled = true; t.qty = 1; }
-      if (t.id === 't_la')      { t.enabled = true; t.qty = 1; }
+      const hasCrBase = !baseNone && getNum('crBaseT', 0.15) > 0;
+      const hasCrSub  = !subbaseNone && getNum('crSubbaseT', 0) > 0;
+      const hasCrFill = !soilNone && getNum('crFillH', 0) > 0;
+      if (t.id === 't_comp' && (hasCrBase || hasCrSub || hasCrFill || sgCompT > 0)) { t.enabled = true; t.qty = pts100; }
+      if (t.id === 't_proctor' && (hasCrBase || hasCrSub || hasCrFill)) { t.enabled = true; t.qty = 1; }
+      if (t.id === 't_cbr' && (hasCrBase || hasCrSub)) { t.enabled = true; t.qty = 1; }
+      if (t.id === 't_sieve' && (hasCrBase || hasCrSub)) { t.enabled = true; t.qty = 1; }
+      if (t.id === 't_la' && hasCrBase) { t.enabled = true; t.qty = 1; }
     } else {
       // earth / laterite
-      if (t.id === 't_comp')    { t.enabled = true; t.qty = pts100; }
-      if (t.id === 't_proctor') { t.enabled = true; t.qty = 1; }
-      if (t.id === 't_cbr')     { t.enabled = (getNum('earthLaterT', 0) > 0); t.qty = 1; }
-      if (t.id === 't_sieve')   { t.enabled = (getNum('earthLaterT', 0) > 0); t.qty = 1; }
+      const hasLater = !subbaseNone && getNum('earthLaterT', 0) > 0;
+      const hasFill  = !soilNone && getNum('earthFillH', 0) > 0;
+      if (t.id === 't_comp' && (hasLater || hasFill || sgCompT > 0)) { t.enabled = true; t.qty = pts100; }
+      if (t.id === 't_proctor' && (hasLater || hasFill)) { t.enabled = true; t.qty = 1; }
+      if (t.id === 't_cbr' && hasLater) { t.enabled = true; t.qty = 1; }
+      if (t.id === 't_sieve' && hasLater) { t.enabled = true; t.qty = 1; }
     }
-    if (t.id === 't_pipe' && pipeTotLen >= 30) { t.enabled = true; t.qty = 1; }
+    if (t.id === 't_pipe' && pipeTotLen >= 10) { t.enabled = true; t.qty = 1; }
   });
-  syncTestCostFromTable();
+  syncTestCostFromTable(skipRecalc);
 }
 
 function resetMaterialTests() {
   MATERIAL_TESTS = JSON.parse(JSON.stringify(DEFAULT_MATERIAL_TESTS));
-  syncTestCostFromTable();
+  const chk = document.getElementById('autoSyncMatTests');
+  if (chk) chk.checked = true;
+  autoFillMaterialTests(false);
 }
 
 const ROAD_FACTOR = {
@@ -5092,13 +5219,16 @@ function setRoadType(type) {
     } else {
       shEl.disabled = (getStr('multiSecMode', 'single') === 'multi');
       shEl.title = '';
-      if (parseFloat(shEl.value) === 0) shEl.value = '0.30';
+      if (getStr('shoulderMode', 'none') === 'none') shEl.value = '0';
+      else if (parseFloat(shEl.value) === 0) shEl.value = '0.30';
     }
   }
   const meta = ROAD_TYPE_META[type];
   document.getElementById('roadModeBadge').textContent = 'ประเภทงานปัจจุบัน: ' + meta.label;
   document.getElementById('projectName').value = meta.defaultProject;
   document.getElementById('qtoTypeTitle').textContent = meta.label;
+  const _autoMt = document.getElementById('autoSyncMatTests');
+  if (_autoMt) _autoMt.checked = true;
   BOQ_ITEMS = getDefaultBoq(type);
   recalcAll();
 }
@@ -5670,7 +5800,8 @@ function onCrPrepTypeChange() {
   const v = getStr('crPrepType', 'grade');
   const gm = document.getElementById('gradeMode');
   if (gm) {
-    if (v === 'scarify_later') gm.value = 'scar_later';
+    if (v === 'none') gm.value = 'none';
+    else if (v === 'scarify_later') gm.value = 'scar_later';
     else if (v === 'scarify_base') gm.value = 'scar_base';
     else gm.value = 'light';
   }
@@ -5678,12 +5809,103 @@ function onCrPrepTypeChange() {
 }
 
 function onGradeModeChange() {
-  const v = getStr('gradeMode', 'light');
+  const v = getStr('gradeMode', 'none');
   const cp = document.getElementById('crPrepType');
   if (cp) {
-    if (v === 'scar_later') cp.value = 'scarify_later';
+    if (v === 'none') cp.value = 'none';
+    else if (v === 'scar_later') cp.value = 'scarify_later';
     else if (v === 'scar_base') cp.value = 'scarify_base';
     else if (v === 'light') cp.value = 'grade';
+  }
+  recalcAll();
+}
+
+function resetAllLayersToNone(doRecalc) {
+  const selNone = ['gradeMode', 'subbaseMode', 'baseMode', 'soilMode', 'shoulderMode', 'sandMode', 'earthClearType', 'crPrepType'];
+  selNone.forEach(id => { const el = document.getElementById(id); if (el) el.value = 'none'; });
+  const numZero = ['subgradeCompT', 'concSoilVol', 'concSubbaseT', 'concBaseT', 'shoulderW', 'sandT', 'acBaseT', 'acSubbaseT', 'acSoilCemT', 'crBaseT', 'crSubbaseT', 'crFillH', 'earthFillH', 'earthLaterT'];
+  numZero.forEach(id => { const el = document.getElementById(id); if (el) el.value = '0'; });
+  if (doRecalc) recalcAll();
+}
+
+function syncLayerFromNum(layer, rawVal) {
+  const num = parseFloat(rawVal) || 0;
+  const map = {
+    subbase:  { sel: 'subbaseMode',  def: 'comp_16' },
+    base:     { sel: 'baseMode',     def: 'blend_comp_15' },
+    soil:     { sel: 'soilMode',     def: 'comp_16' },
+    shoulder: { sel: 'shoulderMode', def: 'base_comp_15' },
+    sand:     { sel: 'sandMode',     def: 'comp_13' }
+  };
+  const cfg = map[layer];
+  if (cfg) {
+    const el = document.getElementById(cfg.sel);
+    if (el) {
+      if (num > 0 && el.value === 'none') el.value = cfg.def;
+      else if (num <= 0) el.value = 'none';
+    }
+  }
+  recalcAll();
+}
+
+function onLayerModeChange(layer) {
+  const setIfZero = (id, defVal) => {
+    const el = document.getElementById(id);
+    if (el && (parseFloat(el.value) || 0) <= 0) el.value = String(defVal);
+  };
+  const setZero = id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '0';
+  };
+  if (layer === 'subbase') {
+    const v = getStr('subbaseMode', 'none');
+    if (v === 'none') {
+      ['concSubbaseT', 'acSubbaseT', 'crSubbaseT', 'earthLaterT'].forEach(setZero);
+    } else {
+      if (CURRENT_ROAD_TYPE === 'concrete') setIfZero('concSubbaseT', '0.15');
+      else if (CURRENT_ROAD_TYPE === 'asphalt') setIfZero('acSubbaseT', '0.15');
+      else if (CURRENT_ROAD_TYPE === 'crushed') setIfZero('crSubbaseT', '0.15');
+      else setIfZero('earthLaterT', '0.15');
+    }
+  } else if (layer === 'base') {
+    const v = getStr('baseMode', 'none');
+    if (v === 'none') {
+      ['concBaseT', 'acBaseT', 'crBaseT'].forEach(setZero);
+    } else {
+      if (CURRENT_ROAD_TYPE === 'concrete') setIfZero('concBaseT', '0.15');
+      else if (CURRENT_ROAD_TYPE === 'asphalt') setIfZero('acBaseT', '0.15');
+      else if (CURRENT_ROAD_TYPE === 'crushed') setIfZero('crBaseT', '0.15');
+    }
+  } else if (layer === 'soil') {
+    const v = getStr('soilMode', 'none');
+    if (v === 'none') {
+      ['concSoilVol', 'crFillH', 'earthFillH'].forEach(setZero);
+    } else {
+      if (CURRENT_ROAD_TYPE === 'concrete') {
+        const area = Math.max(100, getNum('roadW', 5) * getNum('roadL', 200));
+        setIfZero('concSoilVol', round2(area * 0.20));
+      } else if (CURRENT_ROAD_TYPE === 'crushed') {
+        setIfZero('crFillH', '0.30');
+      } else if (CURRENT_ROAD_TYPE === 'earth') {
+        setIfZero('earthFillH', '0.50');
+      }
+    }
+    onSoilModeChange();
+    return;
+  } else if (layer === 'shoulder') {
+    const v = getStr('shoulderMode', 'none');
+    if (v === 'none') {
+      setZero('shoulderW');
+    } else if (CURRENT_ROAD_TYPE !== 'crushed' && CURRENT_ROAD_TYPE !== 'earth') {
+      setIfZero('shoulderW', '0.30');
+    }
+  } else if (layer === 'sand') {
+    const v = getStr('sandMode', 'none');
+    if (v === 'none') {
+      setZero('sandT');
+    } else {
+      setIfZero('sandT', '0.05');
+    }
   }
   recalcAll();
 }
@@ -5825,6 +6047,7 @@ function recalcAll() {
     const uc = {};
     const gradeMode = getStr('gradeMode', 'light');
     const gradeMap = {
+      none:       { val: 0,             label: 'ไม่มีงานปรับเกลี่ยแต่งคันทางเดิม', desc: 'ไม่มีงานปรับเกลี่ย / เตรียมคันทางเดิม (0.00 บ.)' },
       light:      { val: op.clearLight, label: 'งานปรับเกลี่ยแต่งคันทางเดิม (ถางป่าขนาดเบา)', desc: `ค่าดำเนินการ+ค่าเสื่อม (ขนาดเบา) = ${fmt(op.clearLight)} บ./ตร.ม.` },
       medium:     { val: op.clearMed,   label: 'งานถางป่าและขุดตอ ขนาดกลาง', desc: `ค่าดำเนินการ+ค่าเสื่อม (ขนาดกลาง) = ${fmt(op.clearMed)} บ./ตร.ม.` },
       heavy:      { val: op.clearHeavy, label: 'งานถางป่าและขุดตอ ขนาดหนัก', desc: `ค่าดำเนินการ+ค่าเสื่อม (ขนาดหนัก) = ${fmt(op.clearHeavy)} บ./ตร.ม.` },
@@ -5889,28 +6112,34 @@ function recalcAll() {
     uc.grade = { val: gSel.val, desc: gSel.desc, boqLabel: gSel.label };
 
     const earthClearType = getStr('earthClearType', 'light');
-    const clearLbl = earthClearType === 'heavy' ? 'ขนาดหนัก' : (earthClearType === 'medium' ? 'ขนาดกลาง' : 'ขนาดเบา');
-    const clearCost = earthClearType === 'heavy' ? op.clearHeavy : (earthClearType === 'medium' ? op.clearMed : op.clearLight);
-    uc.clearing  = { val: clearCost, desc: `งานถางป่าขุดตอ (${clearLbl}) = ${fmt(clearCost)} บ./ตร.ม.`, boqLabel: `งานถางป่าและขุดตอ (${clearLbl})` };
+    const clearLbl = earthClearType === 'none' ? 'ไม่มี' : (earthClearType === 'heavy' ? 'ขนาดหนัก' : (earthClearType === 'medium' ? 'ขนาดกลาง' : 'ขนาดเบา'));
+    const clearCost = earthClearType === 'none' ? 0 : (earthClearType === 'heavy' ? op.clearHeavy : (earthClearType === 'medium' ? op.clearMed : op.clearLight));
+    uc.clearing  = { val: clearCost, desc: earthClearType === 'none' ? 'ไม่มีงานถางป่าขุดตอ (0.00 บ.)' : `งานถางป่าขุดตอ (${clearLbl}) = ${fmt(clearCost)} บ./ตร.ม.`, boqLabel: earthClearType === 'none' ? 'งานถางป่าและขุดตอ (ไม่มี)' : `งานถางป่าและขุดตอ (${clearLbl})` };
     uc.benching  = { val: op.benching, desc: 'ค่าดำเนินการ+ค่าเสื่อม งานตัดแต่งขั้นบันได' };
 
-    // ดินถมคันทาง (เลือกบดทับ/ไม่บดทับ + ส่วนยุบตัว)
+    // ดินถมคันทาง (เลือกบดทับ/ไม่บดทับ/ไม่มี + ส่วนยุบตัว)
     const soilMode = getStr('soilMode', 'comp_16');
     const soilShrinkMap = { comp_16: 1.60, comp_17: 1.70, comp_185: 1.85, comp_19: 1.90, no_comp: 1.00 };
     const sShrink = soilShrinkMap[soilMode] || 1.60;
     const sComp = soilMode === 'no_comp' ? 0 : op.soilComp;
-    uc.soil = {
-      val: round2((matMap.soil.total + op.soilDig) * sShrink + sComp),
-      desc: soilMode === 'no_comp'
-        ? `ถมเกลี่ยไม่บดทับ: ดิน ${fmt(matMap.soil.price)} + ขนส่ง ${fmt(matMap.soil.trans)} + ขุดขน ${fmt(op.soilDig)} (ยุบตัว 1.00)`
-        : `บดทับแน่น: [(ดิน ${fmt(matMap.soil.price)} + ขนส่ง ${fmt(matMap.soil.trans)} + ขุดขน ${fmt(op.soilDig)}) × ${sShrink}] + บดทับ ${fmt(sComp)}`,
-      boqLabel: soilMode === 'no_comp' ? 'งานดินถมคันทาง (เกลี่ยแต่งไม่บดทับ)' : `งานดินถมคันทางบดอัดแน่น (ยุบตัว ${sShrink})`
-    };
+    if (soilMode === 'none') {
+      uc.soil = { val: 0, desc: 'ไม่มีงานดินถมคันทาง (0.00 บ.)', boqLabel: 'งานดินถมคันทาง (ไม่มี)' };
+    } else {
+      uc.soil = {
+        val: round2((matMap.soil.total + op.soilDig) * sShrink + sComp),
+        desc: soilMode === 'no_comp'
+          ? `ถมเกลี่ยไม่บดทับ: ดิน ${fmt(matMap.soil.price)} + ขนส่ง ${fmt(matMap.soil.trans)} + ขุดขน ${fmt(op.soilDig)} (ยุบตัว 1.00)`
+          : `บดทับแน่น: [(ดิน ${fmt(matMap.soil.price)} + ขนส่ง ${fmt(matMap.soil.trans)} + ขุดขน ${fmt(op.soilDig)}) × ${sShrink}] + บดทับ ${fmt(sComp)}`,
+        boqLabel: soilMode === 'no_comp' ? 'งานดินถมคันทาง (เกลี่ยแต่งไม่บดทับ)' : `งานดินถมคันทางบดอัดแน่น (ยุบตัว ${sShrink})`
+      };
+    }
 
-    // รองพื้นทางลูกรัง (เลือกบดทับ / ผสม+บดทับ / ไม่บดทับ)
+    // รองพื้นทางลูกรัง (เลือกบดทับ / ผสม+บดทับ / ไม่บดทับ / ไม่มี)
     const subbaseMode = getStr('subbaseMode', 'comp_16');
     const laterBlend = op.laterBlend;
-    if (subbaseMode === 'no_comp') {
+    if (subbaseMode === 'none') {
+      uc.subbase = { val: 0, desc: 'ไม่มีงานชั้นรองพื้นทาง / ผิวทางลูกรัง (0.00 บ.)', boqLabel: 'งานรองพื้นทางลูกรัง (ไม่มี)' };
+    } else if (subbaseMode === 'no_comp') {
       uc.subbase = {
         val: round2(matMap.later.total + op.laterDig),
         desc: `เกลี่ยแต่งไม่บดทับ: ลูกรัง ${fmt(matMap.later.price)} + ขนส่ง ${fmt(matMap.later.trans)} + ขุดขน ${fmt(op.laterDig)}`,
@@ -5930,9 +6159,11 @@ function recalcAll() {
       };
     }
 
-    // พื้นทางหินคลุก (เลือกผสม+บดทับ / บดทับอย่างเดียว / ไม่บดทับ)
+    // พื้นทางหินคลุก (เลือกผสม+บดทับ / บดทับอย่างเดียว / ไม่บดทับ / ไม่มี)
     const baseMode = getStr('baseMode', 'blend_comp_15');
-    if (baseMode === 'no_comp') {
+    if (baseMode === 'none') {
+      uc.base = { val: 0, desc: 'ไม่มีงานชั้นพื้นทาง / ผิวทางหินคลุก (0.00 บ.)', boqLabel: 'งานพื้นทางหินคลุก (ไม่มี)' };
+    } else if (baseMode === 'no_comp') {
       uc.base = {
         val: round2(matMap.base.total),
         desc: `เกลี่ยแต่งไม่บดทับ: หินคลุก ${fmt(matMap.base.price)} + ขนส่ง ${fmt(matMap.base.trans)} (ยุบตัว 1.00)`,
@@ -5952,13 +6183,21 @@ function recalcAll() {
       };
     }
 
-    // งานไหล่ทาง
+    // งานไหล่ทาง (ไม่มี / หินคลุก / ลูกรัง)
     const shoulderMode = getStr('shoulderMode', 'base_comp_15');
-    if (shoulderMode === 'later_comp_16') {
+    if (shoulderMode === 'none') {
+      uc.shoulder = { val: 0, desc: 'ไม่มีงานไหล่ทาง (0.00 บ.)', boqLabel: 'งานไหล่ทาง (ไม่มี)' };
+    } else if (shoulderMode === 'later_comp_16') {
       uc.shoulder = {
         val: round2((matMap.later.total + op.laterDig) * 1.60 + op.shComp),
         desc: `ไหล่ทางลูกรังบดทับ: [(ลูกรัง ${fmt(matMap.later.price)} + ขนส่ง ${fmt(matMap.later.trans)} + ขุดขน ${fmt(op.laterDig)}) × 1.60] + บดทับไหล่ทาง ${fmt(op.shComp)}`,
         boqLabel: 'งานไหล่ทางลูกรัง (บดทับแน่น)'
+      };
+    } else if (shoulderMode === 'later_nocomp') {
+      uc.shoulder = {
+        val: round2(matMap.later.total + op.laterDig),
+        desc: `ไหล่ทางลูกรังไม่บดทับ: ลูกรัง ${fmt(matMap.later.price)} + ขนส่ง ${fmt(matMap.later.trans)} + ขุดขน ${fmt(op.laterDig)}`,
+        boqLabel: 'งานไหล่ทางลูกรัง (ไม่บดทับ)'
       };
     } else if (shoulderMode === 'base_nocomp') {
       uc.shoulder = {
@@ -5976,7 +6215,9 @@ function recalcAll() {
 
     // งานทรายรองพื้น
     const sandMode = getStr('sandMode', 'comp_13');
-    if (sandMode === 'no_comp') {
+    if (sandMode === 'none') {
+      uc.sand = { val: 0, desc: 'ไม่มีงานทรายรองพื้น (0.00 บ.)', boqLabel: 'งานทรายรองใต้ผิวทางคอนกรีต (ไม่มี)' };
+    } else if (sandMode === 'no_comp') {
       uc.sand = {
         val: round2(matMap.sand.total),
         desc: `ทรายรองพื้นไม่บดทับ: ทราย ${fmt(matMap.sand.price)} + ขนส่ง ${fmt(matMap.sand.trans)} (ยุบตัว 1.00)`,
@@ -6520,6 +6761,12 @@ function recalcAll() {
         desc: `แบบ ทล. DS-402 (ภายใน ${sp.W.toFixed(2)}×${sp.L_in.toFixed(2)}×ลึก ${H.toFixed(2)} ม.): 1) ขุดดิน ${digVol} ลบ.ม.(${fmt(digCost)}) | 2) ทรายรองพื้น ${sandVol} ลบ.ม.(${fmt(sandCost)}) | 3) คอนกรีตหยาบ ${leanVol} ลบ.ม.(${fmt(leanCost)}) | 4) คอนกรีต 210 Ksc ${concVol} ลบ.ม.(${fmt(concCost)}) | 5) ไม้แบบ ${formArea} ตร.ม.(${fmt(formCost)}) | 6) เหล็ก RB9 ${steelKg} กก.+ลวด(${fmt(steelCost+wireCost)}) | 7) ฝาบ่อพัก(${fmt(coverCost)})`
       };
     });
+    const _autoMtChk = document.getElementById('autoSyncMatTests');
+    if (_autoMtChk && _autoMtChk.checked) {
+      autoFillMaterialTests(true);
+    } else {
+      renderMaterialTestsTable();
+    }
     uc.test = { val: getNum('testCost', getMaterialTestsTotal()), desc: getMaterialTestsDesc() };
 
     renderUnitCost(uc);
@@ -6615,24 +6862,39 @@ function recalcAll() {
     const crShoulderVol = round2(crBaseT * shW * L * 2);
 
     const autoQty = {
-      demoConc: demoConcArea, grade: areaGrade, sand: volSand, concrete: areaSurface,
+      demoConc: demoConcArea,
+      grade: gradeMode === 'none' ? 0 : areaGrade,
+      sand: sandMode === 'none' ? 0 : volSand,
+      concrete: areaSurface,
       expJ: expLenTotal, contJ: contLenTotal, longJ: longLenTotal,
-      shoulder: volShoulderConc,
+      shoulder: shoulderMode === 'none' ? 0 : volShoulderConc,
       pipe30: pipe30Len, pipe40: getNum('pipe40Len', 0), pipe60: getNum('pipe60Len', 0),
       pipe80: getNum('pipe80Len', 0), pipe100: getNum('pipe100Len', 0), pipeSlab: getNum('pipeSlabArea', 0),
       subgradeComp: round2(areaGrade * getNum('subgradeCompT', 0.15)),
-      concSoil: getNum('concSoilVol', 0),
-      concSubbase: round2(areaGrade * getNum('concSubbaseT', 0)),
-      concBase: round2(areaGrade * getNum('concBaseT', 0)),
+      concSoil: soilMode === 'none' ? 0 : getNum('concSoilVol', 0),
+      concSubbase: subbaseMode === 'none' ? 0 : round2(areaGrade * getNum('concSubbaseT', 0)),
+      concBase: baseMode === 'none' ? 0 : round2(areaGrade * getNum('concBaseT', 0)),
       uditch: getNum('uditchLen', 0), vditch: getNum('vditchLen', 0),
       mh3040: getNum('mh3040Qty', 0), mh60: getNum('mh60Qty', 0), mh80: getNum('mh80Qty', 0), mh100: getNum('mh100Qty', 0), mh120: getNum('mh120Qty', 0),
-      test: 1,
-      scarifyAC: acScarifyArea, acRecycle: acRecycleArea, acSubbase: acVolSubbase, acSoilCem: acVolSoilCem, acBase: acVolBase,
-      acArea: areaSurface, acShoulderSqm: acShoulderSqm, acShoulder: acVolShoulder, acMarking: acMarkingArea,
+      test: (getNum('testCost', 0) > 0 ? 1 : 0),
+      scarifyAC: acScarifyArea, acRecycle: acRecycleArea,
+      acSubbase: subbaseMode === 'none' ? 0 : acVolSubbase,
+      acSoilCem: acVolSoilCem,
+      acBase: baseMode === 'none' ? 0 : acVolBase,
+      acArea: areaSurface, acShoulderSqm: acShoulderSqm,
+      acShoulder: shoulderMode === 'none' ? 0 : acVolShoulder,
+      acMarking: acMarkingArea,
       tfGuidePost: getNum('tfGuidePost', 0), tfRoadStud: getNum('tfRoadStud', 0), tfGuardRail: getNum('tfGuardRail', 0),
       tfSignStd: getNum('tfSignStd', 0), tfRumble: getNum('tfRumble', 0), tfCrosswalk: getNum('tfCrosswalk', 0), tfFlashLight: getNum('tfFlashLight', 0),
-      earthClear: earthClearArea, earthBench: earthBenchVol, earthFill: earthFillVol, earthLater: earthLaterVol,
-      crPrep: areaGrade, crFill: crFillVol, crSubbase: crSubbaseVol, crBase: crBaseVol, crShoulder: crShoulderVol
+      earthClear: earthClearType === 'none' ? 0 : earthClearArea,
+      earthBench: earthBenchVol,
+      earthFill: soilMode === 'none' ? 0 : earthFillVol,
+      earthLater: subbaseMode === 'none' ? 0 : earthLaterVol,
+      crPrep: gradeMode === 'none' ? 0 : areaGrade,
+      crFill: soilMode === 'none' ? 0 : crFillVol,
+      crSubbase: subbaseMode === 'none' ? 0 : crSubbaseVol,
+      crBase: baseMode === 'none' ? 0 : crBaseVol,
+      crShoulder: 0
     };
 
     renderQTO(CURRENT_ROAD_TYPE, {
@@ -7125,13 +7387,14 @@ function renderPR1(rows, directTotal, ff, grandTotal, finalTotal, dimSub, areaSu
   let visNo = 0;
   let html = rows.map((r, i) => {
     const chk = r.enabled !== false;
-    if (chk) visNo++;
+    const hasWork = chk && r.qty > 0 && r.unitPrice > 0;
+    if (hasWork) visNo++;
     const hasForm = !!(r.qtyFormula && String(r.qtyFormula).trim());
     const fTitle = hasForm ? `สูตรคำนวณ: ${escAttr(r.qtyFormula)} (คลิกเพื่อแก้ไขสูตร)` : 'พิมพ์ตัวเลขหรือสูตรคำนวณ เช่น =5*200 (ลบว่างเพื่อคืนค่าอัตโนมัติ)';
     return `
-    <tr class="${chk ? '' : 'no-print'}" style="${chk ? '' : 'opacity:0.45;background:#f8fafc;'}">
+    <tr class="${hasWork ? '' : 'no-print'}" style="${hasWork ? '' : 'opacity:0.45;background:#f8fafc;'}">
       <td class="center no-print"><input type="checkbox" style="width:20px;height:20px;cursor:pointer;" ${chk ? 'checked' : ''} onchange="BOQ_ITEMS[${i}].enabled=this.checked;recalcAll()"></td>
-      <td class="center">${chk ? visNo : '-'}</td>
+      <td class="center">${hasWork ? visNo : '-'}</td>
       <td class="col-item">${r.customPrice !== null ? `<input class="txt-left" value="${escAttr(r.displayName)}" onchange="BOQ_ITEMS[${i}].name=this.value;recalcAll()">` : r.displayName}</td>
       <td class="center">${r.customPrice !== null ? `<input style="text-align:center;" value="${escAttr(r.unit)}" onchange="BOQ_ITEMS[${i}].unit=this.value;recalcAll()">` : r.unit}</td>
       <td class="num">
@@ -7315,6 +7578,11 @@ function switchTab(id, btn) {
       fBar.style.display = 'none';
     }
   }
+  if (id === 'tab-drawing') {
+    const zSel = document.getElementById('a3ZoomSel');
+    if (zSel) zSel.value = '1.00';
+    if (typeof applyA3PreviewZoom === 'function') applyA3PreviewZoom();
+  }
   closeMobileSidebar();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -7426,10 +7694,13 @@ function applyData(data, keepTabId) {
   }
   if (data.inputs) {
     Object.entries(data.inputs).forEach(([k, v]) => {
+      if (k === 'a3ZoomSel') return;
       const el = document.getElementById(k);
       if (el) el.value = (k === 'mlr' ? '6' : v);
     });
   }
+  const _zEl = document.getElementById('a3ZoomSel');
+  if (_zEl) _zEl.value = '1.00';
   if (data.materials) {
     MATERIALS = mergeMissingMaterials(data.materials);
     document.getElementById('matTbody').innerHTML = '';
@@ -7554,11 +7825,45 @@ function calcRowHeight(text, charsPerLine, baseH, lineH) {
   return Math.max(baseH, lines * lineH + 6);
 }
 
-function exportExcelWorkbook() {
-  if (!lastState || !lastState.computedRows) {
-    alert('ยังไม่มีข้อมูลสำหรับส่งออก กรุณารอการคำนวณสักครู่');
-    return;
+function buildShortExcelFilename(projName, locationStr, roadName, widthM, lengthM, customPrefix) {
+  const cleanText = s => String(s || '').trim()
+    .replace(/[\\/:*?"<>|\r\n\t]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const fmtDim = v => {
+    const n = parseFloat(v);
+    if (!n || isNaN(n)) return '';
+    return Number(n.toFixed(2)).toString();
+  };
+
+  const pfx = cleanText(customPrefix || '');
+  let baseName = cleanText(projName || 'โครงการถนน').slice(0, 55).trim();
+
+  // ดึงเลขหมู่ (ม.) จากชื่อโครงการ / สถานที่ก่อสร้าง / ชื่อสายทาง
+  const srcMoo = `${projName || ''} ${locationStr || ''} ${roadName || ''}`;
+  const mMatch = srcMoo.match(/(?:หมู่ที่|หมู่|ม\.)\s*([0-9๐-๙]+)/);
+  let mooPart = '';
+  if (mMatch && mMatch[1]) {
+    const hasMooInBase = /(?:หมู่ที่|หมู่|ม\.)\s*[0-9๐-๙]+/.test(baseName);
+    if (!hasMooInBase) mooPart = `ม.${mMatch[1]}`;
   }
+
+  // กว้าง (ก) และ ยาว (ย)
+  const wStr = fmtDim(widthM);
+  const lStr = fmtDim(lengthM);
+  const dimPart = (wStr && lStr) ? `ก${wStr} ย${lStr}` : (wStr ? `ก${wStr}` : (lStr ? `ย${lStr}` : ''));
+
+  const parts = [];
+  if (pfx) parts.push(pfx);
+  if (baseName) parts.push(baseName);
+  if (mooPart) parts.push(mooPart);
+  if (dimPart) parts.push(dimPart);
+
+  return parts.join(' ').slice(0, 80).trim() + '.xls';
+}
+
+function buildExcelWorkbookPayload(customPrefix) {
+  if (!lastState || !lastState.computedRows) return null;
   const { computedRows, directTotal, ff, ffRes, grandTotal, finalTotal, dimSub, areaSurface, L, fuel, zone, provName, advPay, retention, mlr, vat } = lastState;
   const activeRows = computedRows.filter(r => r.enabled !== false);
   const roadLabel = ROAD_TYPE_META[CURRENT_ROAD_TYPE].label;
@@ -8014,19 +8319,292 @@ function exportExcelWorkbook() {
  ${makeSheet('ตาราง Factor F', ffCols, ffRowsXml, false, 1)}
 </Workbook>`;
 
-  const cleanFilePart = (s, maxLen) => String(s || '').trim().replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, ' ').slice(0, maxLen);
-  const safeProjName = cleanFilePart(projName, 60) || 'ประมาณราคางานถนน';
-  const safeRoadName = cleanFilePart(roadName, 60);
-  const fileName = safeRoadName
-    ? `${safeProjName}_${safeRoadName}_${exportStampFile}.xls`
-    : `${safeProjName}_${exportStampFile}.xls`;
-  const blob = new Blob(['\uFEFF' + workbookXml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+  const fileName = buildShortExcelFilename(projName, location, roadName, lastState.W || getNum('roadW', 0), L || getNum('roadL', 0), customPrefix);
+  return { fileName, workbookXml, exportStampText };
+}
+
+function exportExcelWorkbook() {
+  const payload = buildExcelWorkbookPayload();
+  if (!payload) {
+    alert('ยังไม่มีข้อมูลสำหรับส่งออก กรุณารอการคำนวณสักครู่');
+    return;
+  }
+  const blob = new Blob(['\uFEFF' + payload.workbookXml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = fileName;
+  a.download = payload.fileName;
   a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   const stEl = document.getElementById('statusText');
-  if (stEl) stEl.textContent = `📗 ส่งออก Excel สำเร็จ: ${fileName} (${exportStampText})`;
+  if (stEl) stEl.textContent = `📗 ส่งออก Excel สำเร็จ: ${payload.fileName} (${payload.exportStampText})`;
+}
+
+// ==================== MULTI-PROJECT EXCEL EXPORT (ALL 7 SHEETS + SHORT FILENAME + PURE-JS UTF-8 ZIP) ====================
+let MULTI_EXCEL_SELECTED = new Set();
+
+function openMultiExcelModal() {
+  const modal = document.getElementById('multiExcelModal');
+  if (!modal) return;
+  if (MULTI_EXCEL_SELECTED.size === 0) {
+    if (PROJECTS.length > 0) PROJECTS.forEach(p => MULTI_EXCEL_SELECTED.add(p.id));
+    else MULTI_EXCEL_SELECTED.add('__CURRENT__');
+  }
+  const st = document.getElementById('multiExcelStatus');
+  if (st) st.textContent = '';
+  renderMultiExcelList();
+  modal.classList.add('open');
+}
+
+function closeMultiExcelModal() {
+  const modal = document.getElementById('multiExcelModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function getMultiExcelCandidateList() {
+  const items = [];
+  if (!CURRENT_PROJECT_ID || !PROJECTS.some(p => p.id === CURRENT_PROJECT_ID)) {
+    items.push({
+      id: '__CURRENT__',
+      name: getStr('projectName', 'โครงการปัจจุบัน') + ' (กำลังเปิดอยู่)',
+      roadName: getStr('roadName', ''),
+      drawingNo: getStr('drawingNo', ''),
+      roadType: CURRENT_ROAD_TYPE,
+      completed: false,
+      isCurrentUnsaved: true
+    });
+  }
+  PROJECTS.forEach(p => items.push(p));
+  return items;
+}
+
+function selectMultiExcelItems(mode) {
+  const list = getMultiExcelCandidateList();
+  if (mode === 'all') list.forEach(p => MULTI_EXCEL_SELECTED.add(p.id));
+  else if (mode === 'none') MULTI_EXCEL_SELECTED.clear();
+  else if (mode === 'pending') {
+    MULTI_EXCEL_SELECTED.clear();
+    list.filter(p => !p.completed).forEach(p => MULTI_EXCEL_SELECTED.add(p.id));
+  } else if (mode === 'done') {
+    MULTI_EXCEL_SELECTED.clear();
+    list.filter(p => p.completed).forEach(p => MULTI_EXCEL_SELECTED.add(p.id));
+  }
+  renderMultiExcelList();
+}
+
+function toggleMultiExcelItem(id, checked) {
+  if (checked) MULTI_EXCEL_SELECTED.add(id);
+  else MULTI_EXCEL_SELECTED.delete(id);
+  updateMultiExcelCount();
+}
+
+function updateMultiExcelCount() {
+  const cntEl = document.getElementById('multiExcelSelCnt');
+  if (cntEl) cntEl.textContent = MULTI_EXCEL_SELECTED.size;
+}
+
+function renderMultiExcelList() {
+  const tb = document.getElementById('multiExcelTbody');
+  if (!tb) return;
+  const q = (getStr('multiExcelSearch', '') || '').trim().toLowerCase();
+  const pfx = getStr('multiExcelPrefix', '');
+  const allList = getMultiExcelCandidateList();
+  const filtered = allList.filter(p => {
+    if (!q) return true;
+    return `${p.name || ''} ${p.roadName || ''} ${p.drawingNo || ''}`.toLowerCase().includes(q);
+  });
+  if (filtered.length === 0) {
+    tb.innerHTML = '<tr><td colspan="5" class="center" style="padding:16px;color:var(--muted);">ไม่พบโครงการที่ค้นหา</td></tr>';
+    updateMultiExcelCount();
+    return;
+  }
+  tb.innerHTML = filtered.map((p, idx) => {
+    const chk = MULTI_EXCEL_SELECTED.has(p.id);
+    const inp = (p.data && p.data.inputs) ? p.data.inputs : null;
+    const pLoc = p.isCurrentUnsaved ? getStr('location', '') : (inp ? (inp.location || '') : '');
+    let pW = p.isCurrentUnsaved ? (lastState && lastState.W ? lastState.W : getNum('roadW', 0)) : (inp ? parseFloat(inp.roadW) || 0 : 0);
+    let pL = p.isCurrentUnsaved ? (lastState && lastState.L ? lastState.L : getNum('roadL', 0)) : (inp ? parseFloat(inp.roadL) || 0 : 0);
+    if (!p.isCurrentUnsaved && inp && inp.multiSecMode === 'multi' && p.data && Array.isArray(p.data.roadSections) && p.data.roadSections.length > 0) {
+      const totL = p.data.roadSections.reduce((a, s) => a + (parseFloat(s.L) || 0), 0);
+      const totA = p.data.roadSections.reduce((a, s) => a + (parseFloat(s.W) || 0) * (parseFloat(s.L) || 0), 0);
+      if (totL > 0) { pL = totL; pW = totA / totL; }
+    }
+    const shortName = buildShortExcelFilename(p.name.replace(/ \(กำลังเปิดอยู่\)$/, ''), pLoc, p.roadName, pW, pL, pfx);
+    const statusTag = p.completed ? ' <span class="badge badge-green">เสร็จแล้ว</span>' : '';
+    return `<tr>
+      <td class="center"><input type="checkbox" style="width:19px;height:19px;cursor:pointer;accent-color:#15803d;" ${chk ? 'checked' : ''} onchange="toggleMultiExcelItem('${p.id}', this.checked)"></td>
+      <td class="center">${idx + 1}</td>
+      <td><strong>${p.name}</strong>${statusTag}<div style="font-size:13px;color:var(--muted);">${p.roadName || ''}</div></td>
+      <td class="center">${p.drawingNo || '-'}</td>
+      <td><code style="font-size:13.5px;color:#0f766e;font-weight:700;">${shortName}</code> <span style="font-size:12px;color:var(--muted);">(${shortName.length} ตัว)</span></td>
+    </tr>`;
+  }).join('');
+  updateMultiExcelCount();
+}
+
+// Pure-JS Uncompressed ZIP builder with UTF-8 filename flag (0x0800) so Thai filenames extract cleanly everywhere
+function buildUtf8ZipBlob(files) {
+  const enc = new TextEncoder();
+  const crcTable = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let j = 0; j < 8; j++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    crcTable[i] = c >>> 0;
+  }
+  const crc32 = bytes => {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  };
+  const now = new Date();
+  const dosTime = ((now.getHours() & 0x1F) << 11) | ((now.getMinutes() & 0x3F) << 5) | ((now.getSeconds() >> 1) & 0x1F);
+  const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7F) << 9) | (((now.getMonth() + 1) & 0x0F) << 5) | (now.getDate() & 0x1F);
+
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  files.forEach(f => {
+    const nameBytes = enc.encode(f.name);
+    const dataBytes = enc.encode(f.content);
+    const crc = crc32(dataBytes);
+    const lh = new Uint8Array(30 + nameBytes.length);
+    const lhv = new DataView(lh.buffer);
+    lhv.setUint32(0, 0x04034B50, true);
+    lhv.setUint16(4, 20, true);
+    lhv.setUint16(6, 0x0800, true); // UTF-8 filename flag
+    lhv.setUint16(8, 0, true);      // Store (no compression)
+    lhv.setUint16(10, dosTime, true);
+    lhv.setUint16(12, dosDate, true);
+    lhv.setUint32(14, crc, true);
+    lhv.setUint32(18, dataBytes.length, true);
+    lhv.setUint32(22, dataBytes.length, true);
+    lhv.setUint16(26, nameBytes.length, true);
+    lhv.setUint16(28, 0, true);
+    lh.set(nameBytes, 30);
+    localParts.push(lh, dataBytes);
+
+    const ch = new Uint8Array(46 + nameBytes.length);
+    const chv = new DataView(ch.buffer);
+    chv.setUint32(0, 0x02014B50, true);
+    chv.setUint16(4, 20, true);
+    chv.setUint16(6, 20, true);
+    chv.setUint16(8, 0x0800, true);
+    chv.setUint16(10, 0, true);
+    chv.setUint16(12, dosTime, true);
+    chv.setUint16(14, dosDate, true);
+    chv.setUint32(16, crc, true);
+    chv.setUint32(20, dataBytes.length, true);
+    chv.setUint32(24, dataBytes.length, true);
+    chv.setUint16(28, nameBytes.length, true);
+    chv.setUint16(30, 0, true);
+    chv.setUint16(32, 0, true);
+    chv.setUint16(34, 0, true);
+    chv.setUint16(36, 0, true);
+    chv.setUint32(38, 0, true);
+    chv.setUint32(42, offset, true);
+    ch.set(nameBytes, 46);
+    centralParts.push(ch);
+
+    offset += lh.length + dataBytes.length;
+  });
+
+  const cdSize = centralParts.reduce((s, p) => s + p.length, 0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054B50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, files.length, true);
+  ev.setUint16(10, files.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+
+  return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+}
+
+function runMultiProjectExcelExport() {
+  const selectedIds = Array.from(MULTI_EXCEL_SELECTED);
+  if (selectedIds.length === 0) {
+    alert('กรุณาติ๊กเลือกอย่างน้อย 1 โครงการก่อนส่งออกครับ');
+    return;
+  }
+  const mode = getStr('multiExcelMode', 'zip');
+  const pfx = getStr('multiExcelPrefix', '');
+  const stModal = document.getElementById('multiExcelStatus');
+  if (stModal) stModal.textContent = `⏳ กำลังสร้างไฟล์ Excel ครบทุก 7 ชีต (${selectedIds.length} โครงการ)...`;
+
+  // Save current workspace state so batch export never alters user's active edits
+  const savedSnapshot = collectData();
+  const savedProjId = CURRENT_PROJECT_ID;
+  const curPanel = document.querySelector('.panel.active');
+  const curTabId = curPanel ? curPanel.id : 'tab-project';
+
+  const generatedFiles = [];
+  const usedNames = new Set();
+  const ensureUniqueName = rawName => {
+    if (!usedNames.has(rawName)) { usedNames.add(rawName); return rawName; }
+    const base = rawName.replace(/\.xls$/i, '');
+    let k = 2;
+    while (usedNames.has(`${base}_${k}.xls`)) k++;
+    const uniq = `${base}_${k}.xls`;
+    usedNames.add(uniq);
+    return uniq;
+  };
+
+  try {
+    selectedIds.forEach(id => {
+      if (id === '__CURRENT__') {
+        recalcAll();
+        const pl = buildExcelWorkbookPayload(pfx);
+        if (pl) generatedFiles.push({ name: ensureUniqueName(pl.fileName), content: '\uFEFF' + pl.workbookXml });
+      } else {
+        const proj = PROJECTS.find(x => x.id === id);
+        if (proj && proj.data) {
+          applyData(JSON.parse(JSON.stringify(proj.data)), curTabId);
+          const pl = buildExcelWorkbookPayload(pfx);
+          if (pl) generatedFiles.push({ name: ensureUniqueName(pl.fileName), content: '\uFEFF' + pl.workbookXml });
+        }
+      }
+    });
+  } finally {
+    // Restore original workspace state cleanly
+    CURRENT_PROJECT_ID = savedProjId;
+    applyData(savedSnapshot, curTabId);
+    updateActiveProjBanner();
+  }
+
+  if (generatedFiles.length === 0) {
+    alert('ไม่สามารถสร้างไฟล์ Excel ได้ กรุณาตรวจสอบข้อมูลโครงการ');
+    return;
+  }
+
+  if (mode === 'zip' && generatedFiles.length > 1) {
+    const zipBlob = buildUtf8ZipBlob(generatedFiles);
+    const zipName = `${pfx ? pfx + ' ' : ''}รวม_${generatedFiles.length}โครงการ.zip`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(zipBlob);
+    a.download = zipName;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+    if (stModal) stModal.textContent = `✅ ส่งออกสำเร็จ: ${zipName} (ภายในมี ${generatedFiles.length} ไฟล์ .xls ครบ 7 ชีต/ไฟล์)`;
+    const stEl = document.getElementById('statusText');
+    if (stEl) stEl.textContent = `📦 ส่งออก Excel ${generatedFiles.length} โครงการสำเร็จ: ${zipName}`;
+  } else {
+    generatedFiles.forEach((f, idx) => {
+      setTimeout(() => {
+        const blob = new Blob([f.content], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = f.name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      }, idx * 380);
+    });
+    if (stModal) stModal.textContent = `✅ กำลังดาวน์โหลดครบ ${generatedFiles.length} ไฟล์ (ชื่อไฟล์ย่อสั้น บันทึก Drive ได้)`;
+    const stEl = document.getElementById('statusText');
+    if (stEl) stEl.textContent = `📗 ส่งออก Excel แยกไฟล์สำเร็จ ${generatedFiles.length} โครงการ`;
+  }
 }
 
 let currentFontSize = 19;
@@ -8621,6 +9199,7 @@ function createBlankProject() {
   document.getElementById('projectName').value = ROAD_TYPE_META[CURRENT_ROAD_TYPE].defaultProject + ' (ใหม่)';
   document.getElementById('drawingNo').value = '';
   document.getElementById('adjustTotal').value = 0;
+  resetAllLayersToNone(false);
   BOQ_ITEMS = getDefaultBoq(CURRENT_ROAD_TYPE);
   recalcAll();
   updateActiveProjBanner();
@@ -9094,25 +9673,48 @@ function cadSectionCutLine(x, yTop, yBot, label) {
   </g>`;
 }
 
+function getGradePrepSpec() {
+  const gm = getStr('gradeMode', 'none');
+  const map = {
+    none:       { isNone: true,  isScarify: false, scarThickM: 0,    hatch: '',          drawText: '', specText: '' },
+    light:      { isNone: false, isScarify: false, scarThickM: 0,    hatch: '',          drawText: 'ดินเดิม ปรับเกลี่ยแต่งคันทางเดิม (ถางป่าขนาดเบา)', specText: 'ปรับเกลี่ยแต่งคันทางเดิม (ถางป่าขนาดเบา)' },
+    medium:     { isNone: false, isScarify: false, scarThickM: 0,    hatch: '',          drawText: 'ดินเดิม ถางป่าและขุดตอ ขนาดกลาง พร้อมปรับเกลี่ยแต่งคันทางเดิม', specText: 'ถางป่าและขุดตอ ขนาดกลาง พร้อมปรับเกลี่ยแต่งคันทางเดิม' },
+    heavy:      { isNone: false, isScarify: false, scarThickM: 0,    hatch: '',          drawText: 'ดินเดิม ถางป่าและขุดตอ ขนาดหนัก พร้อมปรับเกลี่ยแต่งคันทางเดิม', specText: 'ถางป่าและขุดตอ ขนาดหนัก พร้อมปรับเกลี่ยแต่งคันทางเดิม' },
+    scar_later: { isNone: false, isScarify: true,  scarThickM: 0.10, hatch: 'cad_later', drawText: 'ชั้นขุดรื้อคันทางเดิม (ลูกรัง) หนา 0.10 ม. แล้วบดทับแน่น (Scarify & Recompact)', specText: 'ขุดรื้อคันทางเดิม (ลูกรัง) หนา 0.10 ม. เกลี่ยแต่งและบดทับแน่นตามมาตรฐาน' },
+    scar_base:  { isNone: false, isScarify: true,  scarThickM: 0.10, hatch: 'cad_base',  drawText: 'ชั้นขุดรื้อคันทางเดิม (หินคลุก) หนา 0.10 ม. แล้วบดทับแน่น (Scarify & Recompact)', specText: 'ขุดรื้อคันทางเดิม (หินคลุก) หนา 0.10 ม. เกลี่ยแต่งและบดทับแน่นตามมาตรฐาน' },
+    scar_ac:    { isNone: false, isScarify: true,  scarThickM: 0.05, hatch: 'cad_ac',    drawText: 'ชั้นขุดรื้อผิวทางลาดยางเดิม (AC) หนา 0.05 ม. แล้วบดทับแน่น (Scarify & Recompact)', specText: 'ขุดรื้อผิวทางลาดยางเดิม (AC) หนา 0.05 ม. เกลี่ยแต่งและบดทับแน่นตามมาตรฐาน' }
+  };
+  return map[gm] || map.none;
+}
+
 function buildCrossSectionSVG(scaleDenom, useMmUnits, customIdPrefix) {
   if (!lastState || !lastState.W) return '';
   const st = lastState;
   const pfx = customIdPrefix || ('h' + Math.floor(Math.random() * 1e5));
   const W = Math.max(2, st.W || 4);
-  const shW = (CURRENT_ROAD_TYPE === 'crushed' || CURRENT_ROAD_TYPE === 'earth') ? 0 : Math.max(0, st.shW || 0);
+  const _shMode = getStr('shoulderMode', 'base_comp_15');
+  const _shMatLbl = (_shMode === 'later_comp_16' || _shMode === 'later_nocomp') ? 'ลูกรัง' : 'หินคลุก';
+  const _sandNone = getStr('sandMode', 'comp_13') === 'none';
+  const _subbaseNone = getStr('subbaseMode', 'comp_16') === 'none';
+  const _baseNone = getStr('baseMode', 'blend_comp_15') === 'none';
+  const _soilNone = getStr('soilMode', 'comp_16') === 'none';
+  const _gp = getGradePrepSpec();
+  const _gradeNone = _gp.isNone;
+  const scarMm = _gp.isScarify ? (_gp.scarThickM >= 0.10 ? 5.6 : 4.2) : 0;
+  const shW = (CURRENT_ROAD_TYPE === 'crushed' || CURRENT_ROAD_TYPE === 'earth' || _shMode === 'none') ? 0 : Math.max(0, st.shW || 0);
   const mmPerM = 1000 / (scaleDenom || 50);
 
+  // Official DOH / DRR (ทถ.-2-202) Cross-Section Canvas
   const svgWmm = 328;
-  const svgHmm = 132;
   const cx = svgWmm / 2;
-  const topY = 35.5;
+  const topY = 36.0;
 
-  // Enlarged road cross-section body (148..174mm wide) with crisp left/right CAD callouts
+  // Center road section cleanly (164..196mm wide) with R.O.W. lines & side slopes
   const rawRoadW = W * mmPerM;
   const rawShW = shW * mmPerM;
   const rawTotalW = rawRoadW + 2 * rawShW;
-  const maxBodyW = 172;
-  const minBodyW = 148;
+  const maxBodyW = 192;
+  const minBodyW = 158;
   const drawScaleFix = rawTotalW > maxBodyW
     ? (maxBodyW / rawTotalW)
     : (rawTotalW < minBodyW ? (minBodyW / Math.max(1, rawTotalW)) : 1.0);
@@ -9123,355 +9725,409 @@ function buildCrossSectionSVG(scaleDenom, useMmUnits, customIdPrefix) {
   const xR = cx + roadPxW / 2;
   const xShL = xL - shPxW;
   const xShR = xR + shPxW;
-  const slopePct = (CURRENT_ROAD_TYPE === 'concrete' || CURRENT_ROAD_TYPE === 'asphalt') ? 2 : 4;
-  const crownDrop = Math.min(3.8, (W / 2) * (slopePct / 100) * mmPerM * 2.75);
-  const shDrop = shW > 0 ? Math.min(2.8, Math.max(1.5, shPxW * 0.095)) : 0;
+  const slopePct = (CURRENT_ROAD_TYPE === 'concrete' || CURRENT_ROAD_TYPE === 'asphalt') ? 2.5 : 4.0;
+  const crownDrop = Math.min(3.6, (W / 2) * (slopePct / 100) * mmPerM * 2.2);
+  const shDrop = shW > 0 ? Math.min(2.6, Math.max(1.4, shPxW * 0.09)) : 0;
+
+  // Helper: Stepped Vertical-Drop Callout Staircase (Authentic ทถ.-2-202 style)
+  function buildStaircaseCallouts(entries, startY, stepY, rightLabelX) {
+    // entries ordered from top-most / rightmost drop to bottom-most / leftmost drop
+    let out = '';
+    entries.forEach((e, idx) => {
+      const yRow = startY + idx * stepY;
+      out += `
+        <circle cx="${e.x.toFixed(1)}" cy="${e.y.toFixed(1)}" r="0.65" fill="#000"/>
+        <polyline points="${e.x.toFixed(1)},${e.y.toFixed(1)} ${e.x.toFixed(1)},${yRow.toFixed(1)} ${rightLabelX.toFixed(1)},${yRow.toFixed(1)}" fill="none" stroke="#000" stroke-width="0.34"/>
+        <text x="${(rightLabelX + 1.8).toFixed(1)}" y="${(yRow + 1.25).toFixed(1)}" font-size="3.95" font-weight="700" fill="#000">${e.text}</text>`;
+    });
+    return out;
+  }
 
   let layersSvg = '';
-  let calloutsSvg = '';
-  let sideDimsSvg = '';
   let thickStackSvg = '';
   let titleText = '';
-  let bottomY = topY + 28;
-  let toeLeftX = xShL - 12;
-  let toeRightX = xShR + 12;
-  const lxShelf = Math.max(54, xShL - 18);
-  const rxShelf = Math.min(svgWmm - 54, xShR + 18);
+  let bottomY = topY + 24;
+  let toeLeftX = xShL - 18;
+  let toeRightX = xShR + 18;
+  const calloutEntries = [];
+  const stairTextX = cx - 28; // Horizontal elbow ends cleanly to the left of center so long Thai specs fit comfortably
 
   if (CURRENT_ROAD_TYPE === 'concrete') {
-    const tMm = Math.max(11.5, Math.min(16.5, (st.T || 0.15) * mmPerM * 3.5));
-    const sMm = Math.max(5.5, Math.min(8.2, (st.sandT || 0.05) * mmPerM * 3.5));
-    const baseT = getNum('concBaseT', 0);
-    const subT = getNum('concSubbaseT', 0);
-    const bMm = baseT > 0 ? Math.max(6.8, Math.min(9.8, baseT * mmPerM * 2.2)) : 0;
-    const sbMm = subT > 0 ? Math.max(6.8, Math.min(9.8, subT * mmPerM * 2.2)) : 0;
-    const sgT = getNum('subgradeCompT', 0.15);
-    const sgMm = sgT > 0 ? 5.6 : 0;
-    bottomY = topY + tMm + sMm + bMm + sbMm;
+    const tMm = Math.max(8.5, Math.min(13.0, (st.T || 0.15) * mmPerM * 2.8));
+    const effSandT = _sandNone ? 0 : (st.sandT || 0);
+    const sMm = effSandT > 0 ? Math.max(4.4, Math.min(6.4, effSandT * mmPerM * 2.8)) : 0;
+    const baseT = _baseNone ? 0 : getNum('concBaseT', 0);
+    const subT = _subbaseNone ? 0 : getNum('concSubbaseT', 0);
+    const soilVolC = _soilNone ? 0 : getNum('concSoilVol', 0);
+    const bMm = baseT > 0 ? Math.max(5.2, Math.min(7.5, baseT * mmPerM * 1.8)) : 0;
+    const sbMm = subT > 0 ? Math.max(5.2, Math.min(7.5, subT * mmPerM * 1.8)) : 0;
+    const soilMmC = soilVolC > 0 ? 6.4 : 0;
+    const totalH = tMm + sMm + bMm + sbMm + soilMmC;
+    bottomY = topY + totalH;
     const cSpec = CONC_SPECS[getStr('concGrade', 'c3')] || CONC_SPECS.c3;
     const hasLong = getStr('hasLongJoint', 'มี') === 'มี';
-    titleText = `รูปตัดตามขวางมาตรฐานถนนคอนกรีตเสริมเหล็ก (SECTION A-A · มาตราส่วน 1 : ${scaleDenom})`;
+    const sgT = getNum('subgradeCompT', 0.15);
+    titleText = `รูปตัดแสดงโครงสร้างถนนคอนกรีตเสริมเหล็กและคุณสมบัติวัสดุ (แบบมาตรฐาน ทถ.-2-202 · มาตราส่วน 1 : ${scaleDenom})`;
 
-    // Wire mesh longitudinal wire + transverse dots at 5 cm cover
+    const slopeRun = Math.max(16, totalH * 1.15);
+    toeLeftX = xShL - slopeRun;
+    toeRightX = xShR + slopeRun;
+
+    // Wire mesh dots inside concrete slab
     let meshDots = '';
-    const dotStep = Math.max(6.8, roadPxW / 18);
+    const dotStep = Math.max(6.5, roadPxW / 18);
     for (let x = xL + 4.0; x <= xR - 4.0; x += dotStep) {
-      if (hasLong && Math.abs(x - cx) < 3.0) continue;
-      meshDots += `<circle cx="${x.toFixed(1)}" cy="${(topY + crownDrop * Math.abs(x - cx) / (roadPxW / 2) + tMm * 0.34).toFixed(1)}" r="0.68" fill="#000"/>`;
+      if (hasLong && Math.abs(x - cx) < 2.8) continue;
+      meshDots += `<circle cx="${x.toFixed(1)}" cy="${(topY + crownDrop * Math.abs(x - cx) / (roadPxW / 2) + tMm * 0.36).toFixed(1)}" r="0.58" fill="#000"/>`;
     }
-    // Deformed Tie Bar ribs across centerline longitudinal joint
-    let tieRibs = '';
-    if (hasLong) {
-      for (let tx = cx - 7.5; tx <= cx + 7.5; tx += 2.0) {
-        tieRibs += `<line x1="${tx.toFixed(1)}" y1="${(topY + tMm * 0.56 - 1.0).toFixed(1)}" x2="${(tx + 0.7).toFixed(1)}" y2="${(topY + tMm * 0.56 + 1.0).toFixed(1)}" stroke="#000" stroke-width="0.36"/>`;
-      }
-    }
-    const toeOut = 11.5;
-    toeLeftX = xShL - toeOut;
-    toeRightX = xShR + toeOut;
 
     layersSvg = `
-      <!-- Subgrade Compaction Zone (0.15 m) + Natural Ground Line (N.G.L.) -->
-      ${sgMm > 0 ? `<rect x="${toeLeftX - 4}" y="${bottomY}" width="${(toeRightX - toeLeftX) + 8}" height="${sgMm}" fill="url(#${pfx}_cad_earth)" opacity="0.45" stroke="#000" stroke-width="0.32" stroke-dasharray="2.6,1.4"/>` : ''}
-      <rect x="${toeLeftX - 16}" y="${bottomY + sgMm}" width="${(toeRightX - toeLeftX) + 32}" height="4.2" fill="url(#${pfx}_cad_gnd)"/>
-      <line x1="${toeLeftX - 18}" y1="${bottomY}" x2="${toeRightX + 18}" y2="${bottomY}" stroke="#000" stroke-width="0.68"/>
-      ${cadElevTri(toeLeftX - 10, bottomY, 'N.G.L.', false)}
-      ${cadElevTri(cx, topY, 'F.G.L.', false)}
+      <!-- Natural Ground Line (N.G.L. ดินเดิม) + Toe Ground Hatches -->
+      <line x1="${toeLeftX - 24}" y1="${bottomY}" x2="${toeRightX + 24}" y2="${bottomY}" stroke="#000" stroke-width="0.48" stroke-dasharray="5,1.8"/>
+      <rect x="${toeLeftX - 18}" y="${bottomY}" width="20" height="3.6" fill="url(#${pfx}_cad_gnd)"/>
+      <rect x="${toeRightX - 2}" y="${bottomY}" width="20" height="3.6" fill="url(#${pfx}_cad_gnd)"/>
 
-      <!-- Optional Subbase & Base -->
-      ${sbMm > 0 ? `<polygon points="${xShL - 5.5},${topY + tMm + sMm + bMm} ${xShR + 5.5},${topY + tMm + sMm + bMm} ${toeRightX},${bottomY} ${toeLeftX},${bottomY}" fill="url(#${pfx}_cad_later)" stroke="#000" stroke-width="0.52"/>` : ''}
-      ${bMm > 0 ? `<polygon points="${xShL - 2.5},${topY + tMm + sMm} ${xShR + 2.5},${topY + tMm + sMm} ${xShR + 5.5},${topY + tMm + sMm + bMm} ${xShL - 5.5},${topY + tMm + sMm + bMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.52"/>` : ''}
+      <!-- Embankment Side Slopes (1:1.5) -->
+      <polygon points="${xShL},${topY + crownDrop + shDrop} ${xShR},${topY + crownDrop + shDrop} ${toeRightX},${bottomY} ${toeLeftX},${bottomY}" fill="url(#${pfx}_cad_earth)" opacity="0.28" stroke="#000" stroke-width="0.55"/>
+      <!-- Turf / Slope Protection Strip (0.30 m) -->
+      <line x1="${xShL - 0.8}" y1="${topY + crownDrop + shDrop + 0.8}" x2="${toeLeftX - 0.8}" y2="${bottomY}" stroke="#000" stroke-width="1.05" stroke-dasharray="1.8,1.2"/>
+      <line x1="${xShR + 0.8}" y1="${topY + crownDrop + shDrop + 0.8}" x2="${toeRightX + 0.8}" y2="${bottomY}" stroke="#000" stroke-width="1.05" stroke-dasharray="1.8,1.2"/>
+      <text x="${(xShL + toeLeftX)/2 - 3}" y="${(topY + crownDrop + shDrop + bottomY)/2 - 2.2}" text-anchor="middle" font-size="3.2" font-weight="700" transform="rotate(${-Math.round(Math.atan2(bottomY-(topY+crownDrop+shDrop), slopeRun)*180/Math.PI)},${(xShL + toeLeftX)/2 - 3},${(topY + crownDrop + shDrop + bottomY)/2 - 2.2})">SIDE SLOPE 1:1.5</text>
+      <text x="${(xShR + toeRightX)/2 + 3}" y="${(topY + crownDrop + shDrop + bottomY)/2 - 2.2}" text-anchor="middle" font-size="3.2" font-weight="700" transform="rotate(${Math.round(Math.atan2(bottomY-(topY+crownDrop+shDrop), slopeRun)*180/Math.PI)},${(xShR + toeRightX)/2 + 3},${(topY + crownDrop + shDrop + bottomY)/2 - 2.2})">SIDE SLOPE 1:1.5</text>
 
-      <!-- Sand Bedding Layer + Waterproof Plastic Sheet (0.07 mm) -->
-      <rect x="${xL}" y="${topY + tMm}" width="${roadPxW}" height="${sMm}" fill="url(#${pfx}_cad_sand)" stroke="#000" stroke-width="0.52"/>
-      <line x1="${xL}" y1="${topY + tMm + 0.45}" x2="${xR}" y2="${topY + tMm + 0.45}" stroke="#000" stroke-width="1.0" stroke-dasharray="3.2,0.8"/>
+      <!-- Optional Soil, Subbase & Base -->
+      ${soilMmC > 0 ? `<polygon points="${xShL - 8},${topY + tMm + sMm + bMm + sbMm} ${xShR + 8},${topY + tMm + sMm + bMm + sbMm} ${xShR + 14},${bottomY} ${xShL - 14},${bottomY}" fill="url(#${pfx}_cad_earth)" stroke="#000" stroke-width="0.48"/>` : ''}
+      ${sbMm > 0 ? `<polygon points="${xShL - 5},${topY + tMm + sMm + bMm} ${xShR + 5},${topY + tMm + sMm + bMm} ${xShR + 8},${topY + tMm + sMm + bMm + sbMm} ${xShL - 8},${topY + tMm + sMm + bMm + sbMm}" fill="url(#${pfx}_cad_later)" stroke="#000" stroke-width="0.48"/>` : ''}
+      ${bMm > 0 ? `<polygon points="${xShL - 2},${topY + tMm + sMm} ${xShR + 2},${topY + tMm + sMm} ${xShR + 5},${topY + tMm + sMm + bMm} ${xShL - 5},${topY + tMm + sMm + bMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.48"/>` : ''}
+
+      <!-- Sand Bedding Layer + Waterproof Plastic Sheet -->
+      ${sMm > 0 ? `<rect x="${xL}" y="${topY + tMm}" width="${roadPxW}" height="${sMm}" fill="url(#${pfx}_cad_sand)" stroke="#000" stroke-width="0.48"/>
+      <line x1="${xL}" y1="${topY + tMm + 0.4}" x2="${xR}" y2="${topY + tMm + 0.4}" stroke="#000" stroke-width="0.95" stroke-dasharray="3.0,0.8"/>` : ''}
 
       <!-- Concrete Pavement Slab -->
-      <polygon points="${xL},${topY + crownDrop} ${cx},${topY} ${xR},${topY + crownDrop} ${xR},${topY + tMm} ${xL},${topY + tMm}" fill="url(#${pfx}_cad_conc)" stroke="#000" stroke-width="0.84"/>
-      <!-- Reinforcement Wire Mesh / Rebar Line + Transverse Dots (5 cm cover) -->
-      <polyline points="${xL + 2.0},${topY + crownDrop + tMm * 0.34} ${cx - (hasLong ? 1.8 : 0)},${topY + tMm * 0.34}" fill="none" stroke="#000" stroke-width="0.56"/>
-      <polyline points="${cx + (hasLong ? 1.8 : 0)},${topY + tMm * 0.34} ${xR - 2.0},${topY + crownDrop + tMm * 0.34}" fill="none" stroke="#000" stroke-width="0.56"/>
+      <polygon points="${xL},${topY + crownDrop} ${cx},${topY} ${xR},${topY + crownDrop} ${xR},${topY + tMm} ${xL},${topY + tMm}" fill="url(#${pfx}_cad_conc)" stroke="#000" stroke-width="0.80"/>
+      <polyline points="${xL + 2},${topY + crownDrop + tMm * 0.36} ${cx - (hasLong ? 1.8 : 0)},${topY + tMm * 0.36}" fill="none" stroke="#000" stroke-width="0.5"/>
+      <polyline points="${cx + (hasLong ? 1.8 : 0)},${topY + tMm * 0.36} ${xR - 2},${topY + crownDrop + tMm * 0.36}" fill="none" stroke="#000" stroke-width="0.5"/>
       ${meshDots}
-      <!-- Longitudinal Saw-Cut Joint & Deformed Tie Bar at Centerline -->
       ${hasLong ? `
-        <rect x="${cx - 0.85}" y="${topY}" width="1.7" height="3.2" fill="#000"/>
-        <line x1="${cx}" y1="${topY + 3.2}" x2="${cx}" y2="${topY + tMm}" stroke="#000" stroke-width="0.4" stroke-dasharray="1.4,0.8"/>
-        <line x1="${cx - 8.5}" y1="${topY + tMm * 0.56}" x2="${cx + 8.5}" y2="${topY + tMm * 0.56}" stroke="#000" stroke-width="1.05"/>
-        ${tieRibs}
+        <rect x="${cx - 0.8}" y="${topY}" width="1.6" height="2.8" fill="#000"/>
+        <line x1="${cx}" y1="${topY + 2.8}" x2="${cx}" y2="${topY + tMm}" stroke="#000" stroke-width="0.38" stroke-dasharray="1.3,0.7"/>
+        <line x1="${cx - 7.5}" y1="${topY + tMm * 0.58}" x2="${cx + 7.5}" y2="${topY + tMm * 0.58}" stroke="#000" stroke-width="0.95"/>
       ` : ''}
 
-      <!-- Crushed Rock Shoulders with Tapered Side Slope 1:1.5 -->
+      <!-- Shoulders -->
       ${shW > 0 ? `
-        <polygon points="${xShL},${topY + crownDrop + shDrop} ${xL},${topY + crownDrop} ${xL},${topY + tMm + sMm} ${toeLeftX},${topY + tMm + sMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.62"/>
-        <polygon points="${xR},${topY + crownDrop} ${xShR},${topY + crownDrop + shDrop} ${toeRightX},${topY + tMm + sMm} ${xR},${topY + tMm + sMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.62"/>
-        <text x="${(xShL + xL)/2}" y="${topY + crownDrop - 1.0}" text-anchor="middle" font-size="3.2" font-weight="700">4%</text>
-        <text x="${(xR + xShR)/2}" y="${topY + crownDrop - 1.0}" text-anchor="middle" font-size="3.2" font-weight="700">4%</text>
-        ${cadSlopeTri(xShR + 1.8, topY + crownDrop + shDrop + 1.6, 5.8, 3.9, '1.5', '1')}
-        ${cadSlopeTri(xShL - 1.8, topY + crownDrop + shDrop + 1.6, -5.8, 3.9, '1.5', '1')}
-        ${cadDimHExt(xShL, xL, topY - 6.2, shW.toFixed(2), topY + crownDrop + shDrop, 3.6)}
-        ${cadDimHExt(xR, xShR, topY - 6.2, shW.toFixed(2), topY + crownDrop + shDrop, 3.6)}
+        <polygon points="${xShL},${topY + crownDrop + shDrop} ${xL},${topY + crownDrop} ${xL},${topY + tMm + sMm} ${xShL - 5},${topY + tMm + sMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.55"/>
+        <polygon points="${xR},${topY + crownDrop} ${xShR},${topY + crownDrop + shDrop} ${xShR + 5},${topY + tMm + sMm} ${xR},${topY + tMm + sMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.55"/>
       ` : ''}
     `;
 
-    // Vertical Layer Thickness Indicator Stack on Right Side of Slab
-    const xThk = toeRightX + 3.5;
+    const xThk = toeRightX + 5.0;
     thickStackSvg =
       cadDimV(xThk, topY + crownDrop, topY + tMm, `${(st.T||0.15).toFixed(2)}`, 3.1) +
-      cadDimV(xThk, topY + tMm, topY + tMm + sMm, `${(st.sandT||0.05).toFixed(2)}`, 3.0) +
+      (sMm > 0 ? cadDimV(xThk, topY + tMm, topY + tMm + sMm, `${effSandT.toFixed(2)}`, 3.0) : '') +
       (bMm > 0 ? cadDimV(xThk, topY + tMm + sMm, topY + tMm + sMm + bMm, `${baseT.toFixed(2)}`, 3.0) : '') +
-      (sbMm > 0 ? cadDimV(xThk, topY + tMm + sMm + bMm, bottomY, `${subT.toFixed(2)}`, 3.0) : '');
+      (sbMm > 0 ? cadDimV(xThk, topY + tMm + sMm + bMm, topY + tMm + sMm + bMm + sbMm, `${subT.toFixed(2)}`, 3.0) : '') +
+      (soilMmC > 0 ? cadDimV(xThk, topY + tMm + sMm + bMm + sbMm, bottomY, `ดินถม`, 2.8) : '');
 
-    // Direct CAD Callouts (cleanly spaced so zero overlap)
-    calloutsSvg =
-      cadCallout(cx + roadPxW * 0.28, topY + tMm * 0.22, xShR + 17, topY + 1.5, rxShelf + 4, `ผิวทาง คสล. ${cSpec.cubeKsc} Ksc (ทรงกระบอก ${cSpec.cylKsc})`, `หนา ${(st.T||0.15).toFixed(2)} ม. (บ่ม ≥ 7 วัน · ผิวหยาบกันลื่น)`, false, 3.45) +
-      cadCallout(cx + roadPxW * 0.16, topY + tMm * 0.42, xShR + 17, topY + 15.0, rxShelf + 4, `${getSelectedSteelLabel(true)}`, `วางต่ำกว่าผิวบน 5 ซม.${hasLong ? ' + Tie DB'+getStr('tieDia','12')+' @0.50' : ''}`, false, 3.45) +
-      cadCallout(xR - 4, topY + tMm + sMm * 0.5, xShR + 17, topY + 28.5, rxShelf + 4, `ทรายหยาบรองพื้นหนา ${(st.sandT||0.05).toFixed(2)} ม.`, `บดอัดแน่น + แผ่นพลาสติกหนา ≥ 0.07 มม.`, false, 3.45) +
-      cadCallout(shW > 0 ? (xShL + shPxW * 0.5) : xL, topY + crownDrop + shDrop + 2.4, xShL - 15, topY + 4.5, lxShelf - 4, shW > 0 ? `ไหล่ทางหินคลุกข้างละ ${shW.toFixed(2)} ม.` : `ขอบผิวจราจร คสล. เก็บงานเรียบร้อย`, shW > 0 ? `บดอัดแน่น ≥ 95% Mod. Proctor (ลาด 4%)` : ``, true, 3.45) +
-      (bMm > 0 ? cadCallout(xL + 6, topY + tMm + sMm + bMm * 0.5, xShL - 15, topY + 18.0, lxShelf - 4, `พื้นทางหินคลุกหนา ${baseT.toFixed(2)} ม.`, `CBR ≥ 80%, ≥ 95% Mod. Proctor`, true, 3.4) : '') +
-      (sbMm > 0 ? cadCallout(xL + 10, topY + tMm + sMm + bMm + sbMm * 0.5, xShL - 15, topY + (bMm>0?31.0:18.0), lxShelf - 4, `รองพื้นทางลูกรังหนา ${subT.toFixed(2)} ม.`, `CBR ≥ 25%, ≥ 95% Mod. Proctor`, true, 3.4) : '') +
-      cadCallout(cx - roadPxW * 0.22, bottomY + (sgMm>0?sgMm*0.5:1.5), xShL - 15, Math.max(bottomY + sgMm + 10, topY + (bMm>0&&sbMm>0?44.0:31.0)), lxShelf - 4, `คันทางเดิมเกรดปรับแต่งบดอัดแน่น${sgT>0?' ('+sgT.toFixed(2)+' ม.)':''}`, `ความแน่น ≥ 95% Standard Proctor`, true, 3.45);
-
-    if (shW > 0) {
-      sideDimsSvg = cadDimHExt(xShL, xShR, bottomY + sgMm + 16.5, `ความกว้างรวมผิวจราจรและไหล่ทาง = ${(W + 2 * shW).toFixed(2)} ม.`, bottomY + sgMm, 4.1);
+    // Stepped Vertical-Drop Callout Entries (Rightmost -> Leftmost, matching ทถ.-2-202)
+    let dropX = cx - 34;
+    calloutEntries.push({ x: dropX, y: topY + tMm * 0.5, text: `ผิวจราจรคอนกรีตเสริมเหล็ก ${cSpec.cubeKsc} กก./ตร.ซม. (ทรงกระบอก ${cSpec.cylKsc}) หนา ${(st.T||0.15).toFixed(2)} ม. เสริม ${getSelectedSteelLabel(true)}` });
+    if (sMm > 0) {
+      dropX -= 7.5;
+      calloutEntries.push({ x: dropX, y: topY + tMm + sMm * 0.5, text: `ทรายหยาบรองพื้นหนา ${effSandT.toFixed(2)} ม. บดอัดแน่น + แผ่นพลาสติกกันน้ำหนา ≥ 0.07 มม.` });
     }
+    if (bMm > 0) {
+      dropX -= 7.5;
+      calloutEntries.push({ x: dropX, y: topY + tMm + sMm + bMm * 0.5, text: `พื้นทางหินคลุก หนา ${baseT.toFixed(2)} ม. CBR ≥ 80% บดอัดแน่นไม่น้อยกว่า 95% MODIFIED PROCTOR DENSITY` });
+    }
+    if (sbMm > 0) {
+      dropX -= 7.5;
+      calloutEntries.push({ x: dropX, y: topY + tMm + sMm + bMm + sbMm * 0.5, text: `รองพื้นทางลูกรัง หนา ${subT.toFixed(2)} ม. CBR ≥ 25% บดอัดแน่นไม่น้อยกว่า 95% MODIFIED PROCTOR DENSITY` });
+    }
+    if (soilMmC > 0) {
+      dropX -= 7.5;
+      calloutEntries.push({ x: dropX, y: topY + tMm + sMm + bMm + sbMm + soilMmC * 0.5, text: `ดินถมเสริมคันทาง (${fmt(soilVolC)} ลบ.ม.) CBR ≥ 4% บดอัดแน่นไม่น้อยกว่า 95% STANDARD PROCTOR DENSITY` });
+    }
+    if (shW > 0) {
+      calloutEntries.push({ x: xShL + shPxW * 0.45, y: topY + tMm * 0.65, text: `ไหล่ทาง${_shMatLbl}กว้างข้างละ ${shW.toFixed(2)} ม.` });
+    }
+    if (scarMm > 0) {
+      layersSvg += `<rect x="${xShL}" y="${bottomY}" width="${(xShR - xShL).toFixed(1)}" height="${scarMm}" fill="url(#${pfx}_${_gp.hatch})" opacity="0.65" stroke="#000" stroke-width="0.52" stroke-dasharray="2.8,1.2"/>`;
+      thickStackSvg += cadDimV(xThk, bottomY, bottomY + scarMm, `${_gp.scarThickM.toFixed(2)}`, 2.9);
+      dropX -= 7.5;
+      calloutEntries.push({ x: Math.max(xShL + 3, dropX), y: bottomY + scarMm * 0.5, text: _gp.drawText });
+    } else if (!_gradeNone) {
+      calloutEntries.push({ x: xShL - 6, y: bottomY, text: _gp.drawText });
+    }
+    if (sgT > 0) {
+      calloutEntries.push({ x: xShL - 10, y: bottomY + scarMm, text: `บดอัดคันทางเดิม หนา ${sgT.toFixed(2)} ม. ไม่น้อยกว่า 95% STANDARD PROCTOR DENSITY` });
+    }
+    bottomY += scarMm;
 
   } else if (CURRENT_ROAD_TYPE === 'asphalt') {
-    const acMm = Math.max(8.2, Math.min(12.2, ((st.acThickCm || 5) / 100) * mmPerM * 4.2));
-    const bMm = (st.acBaseT || 0) > 0 ? Math.max(7.2, Math.min(10.5, st.acBaseT * mmPerM * 2.3)) : 0;
-    const scMm = (st.acSoilCemT || 0) > 0 ? Math.max(7.2, Math.min(10.5, st.acSoilCemT * mmPerM * 2.3)) : 0;
-    const sbMm = (st.acSubbaseT || 0) > 0 ? Math.max(7.2, Math.min(10.5, st.acSubbaseT * mmPerM * 2.3)) : 0;
-    const existConcMm = (bMm === 0 && scMm === 0 && sbMm === 0) ? 9.5 : 0;
-    const sgT = getNum('subgradeCompT', 0.15);
-    const sgMm = (existConcMm === 0 && sgT > 0) ? 5.5 : 0;
-    bottomY = topY + acMm + bMm + scMm + sbMm + existConcMm;
-    titleText = `รูปตัดตามขวางมาตรฐานถนนลาดยาง ${st.acSurfaceType === 'AC' ? 'แอสฟัลท์ติกคอนกรีต (AC)' : st.acSurfaceType} (SECTION A-A · มาตราส่วน 1 : ${scaleDenom})`;
+    const acMm = Math.max(6.2, Math.min(9.5, ((st.acThickCm || 5) / 100) * mmPerM * 3.4));
+    const bMm = (!_baseNone && (st.acBaseT || 0) > 0) ? Math.max(5.8, Math.min(8.4, st.acBaseT * mmPerM * 1.9)) : 0;
+    const scMm = (st.acSoilCemT || 0) > 0 ? Math.max(5.8, Math.min(8.4, st.acSoilCemT * mmPerM * 1.9)) : 0;
+    const sbMm = (!_subbaseNone && (st.acSubbaseT || 0) > 0) ? Math.max(5.8, Math.min(8.4, st.acSubbaseT * mmPerM * 1.9)) : 0;
+    const existConcMm = (bMm === 0 && scMm === 0 && sbMm === 0) ? 7.0 : 0;
+    const totalH = acMm + bMm + scMm + sbMm + existConcMm;
+    bottomY = topY + totalH;
+    titleText = `รูปตัดแสดงโครงสร้างถนนลาดยาง ${st.acSurfaceType === 'AC' ? 'แอสฟัลท์ติกคอนกรีต (AC)' : st.acSurfaceType} และคุณสมบัติวัสดุ (มาตราส่วน 1 : ${scaleDenom})`;
 
+    const slopeRun = Math.max(16, totalH * 1.15);
+    toeLeftX = xShL - slopeRun;
+    toeRightX = xShR + slopeRun;
     let curY = topY + acMm;
-    const edgeOut = (bMm>0?3.5:0) + (scMm>0?3.5:0) + (sbMm>0?5.5:0) + 5.5;
-    toeLeftX = xShL - edgeOut;
-    toeRightX = xShR + edgeOut;
 
     layersSvg = `
-      <!-- AC / Wearing Course with Edge Marking Ticks -->
-      <polygon points="${xL},${topY + crownDrop} ${cx},${topY} ${xR},${topY + crownDrop} ${xR},${topY + acMm} ${xL},${topY + acMm}" fill="url(#${pfx}_cad_ac)" stroke="#000" stroke-width="0.84"/>
-      <rect x="${cx - 1.0}" y="${topY - 0.55}" width="2.0" height="1.0" fill="#000"/>
-      <rect x="${xL + 1.8}" y="${topY + crownDrop - 0.55}" width="2.2" height="0.9" fill="#000"/>
-      <rect x="${xR - 4.0}" y="${topY + crownDrop - 0.55}" width="2.2" height="0.9" fill="#000"/>
-      <!-- Prime / Tack Coat Bold Dashed Interface -->
-      <line x1="${xL}" y1="${topY + acMm}" x2="${xR}" y2="${topY + acMm}" stroke="#000" stroke-width="1.2" stroke-dasharray="3.2,1.1"/>
-      ${cadElevTri(cx, topY, 'F.G.L.', false)}
+      <line x1="${toeLeftX - 24}" y1="${bottomY}" x2="${toeRightX + 24}" y2="${bottomY}" stroke="#000" stroke-width="0.48" stroke-dasharray="5,1.8"/>
+      <rect x="${toeLeftX - 18}" y="${bottomY}" width="20" height="3.6" fill="url(#${pfx}_cad_gnd)"/>
+      <rect x="${toeRightX - 2}" y="${bottomY}" width="20" height="3.6" fill="url(#${pfx}_cad_gnd)"/>
+      <polygon points="${xShL},${topY + crownDrop + shDrop} ${xShR},${topY + crownDrop + shDrop} ${toeRightX},${bottomY} ${toeLeftX},${bottomY}" fill="url(#${pfx}_cad_earth)" opacity="0.25" stroke="#000" stroke-width="0.55"/>
+      <text x="${(xShL + toeLeftX)/2 - 3}" y="${(topY + crownDrop + shDrop + bottomY)/2 - 2.0}" text-anchor="middle" font-size="3.2" font-weight="700" transform="rotate(${-Math.round(Math.atan2(bottomY-(topY+crownDrop+shDrop), slopeRun)*180/Math.PI)},${(xShL + toeLeftX)/2 - 3},${(topY + crownDrop + shDrop + bottomY)/2 - 2.0})">SIDE SLOPE 1:1.5</text>
+      <text x="${(xShR + toeRightX)/2 + 3}" y="${(topY + crownDrop + shDrop + bottomY)/2 - 2.0}" text-anchor="middle" font-size="3.2" font-weight="700" transform="rotate(${Math.round(Math.atan2(bottomY-(topY+crownDrop+shDrop), slopeRun)*180/Math.PI)},${(xShR + toeRightX)/2 + 3},${(topY + crownDrop + shDrop + bottomY)/2 - 2.0})">SIDE SLOPE 1:1.5</text>
+
+      <!-- AC Wearing Course -->
+      <polygon points="${xL},${topY + crownDrop} ${cx},${topY} ${xR},${topY + crownDrop} ${xR},${topY + acMm} ${xL},${topY + acMm}" fill="url(#${pfx}_cad_ac)" stroke="#000" stroke-width="0.80"/>
+      <line x1="${xL}" y1="${topY + acMm}" x2="${xR}" y2="${topY + acMm}" stroke="#000" stroke-width="1.15" stroke-dasharray="3.0,1.0"/>
       ${shW > 0 ? `
-        <polygon points="${xShL},${topY + crownDrop + shDrop} ${xL},${topY + crownDrop} ${xL},${topY + acMm} ${xShL - 4.0},${topY + acMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.6"/>
-        <polygon points="${xR},${topY + crownDrop} ${xShR},${topY + crownDrop + shDrop} ${xShR + 4.0},${topY + acMm} ${xR},${topY + acMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.6"/>
-        ${cadSlopeTri(xShR + 1.8, topY + crownDrop + shDrop + 1.4, 5.4, 3.6, '1.5', '1')}
-        ${cadDimHExt(xShL, xL, topY - 6.2, shW.toFixed(2), topY + crownDrop + shDrop, 3.6)}
-        ${cadDimHExt(xR, xShR, topY - 6.2, shW.toFixed(2), topY + crownDrop + shDrop, 3.6)}
+        <polygon points="${xShL},${topY + crownDrop + shDrop} ${xL},${topY + crownDrop} ${xL},${topY + acMm} ${xShL - 3.5},${topY + acMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.55"/>
+        <polygon points="${xR},${topY + crownDrop} ${xShR},${topY + crownDrop + shDrop} ${xShR + 3.5},${topY + acMm} ${xR},${topY + acMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.55"/>
       ` : ''}
     `;
 
-    const xThk = toeRightX + 3.5;
+    const xThk = toeRightX + 5.0;
     thickStackSvg = cadDimV(xThk, topY + crownDrop, topY + acMm, `${(st.acThickCm||5).toFixed(0)} ซม.`, 3.0);
 
-    const extraRight = [], extraLeft = [];
+    let dropX = cx - 34;
+    const coatTxt = st.acCoatType === 'tack' ? `TACK COAT ${(st.acCoatMatKey||'CRS-2').toUpperCase()}` : `PRIME COAT ${(st.acCoatMatKey||'CSS-1').toUpperCase()}`;
+    calloutEntries.push({ x: dropX, y: topY + acMm * 0.5, text: `ผิวจราจร${st.acSurfaceType === 'AC' ? 'แอสฟัลท์ติกคอนกรีต (AC) หนา ' + (st.acThickCm||5).toFixed(1) + ' ซม. (มทช.230)' : 'ลาดยางแบบ ' + st.acSurfaceType} + ${coatTxt} (${(st.acCoatRate||1).toFixed(2)} ลิตร/ตร.ม.)` });
+
     if (bMm > 0) {
-      layersSvg += `<polygon points="${xShL - 4.0},${curY} ${xShR + 4.0},${curY} ${xShR + 7.5},${curY + bMm} ${xShL - 7.5},${curY + bMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.54"/>`;
+      layersSvg += `<polygon points="${xShL - 3.5},${curY} ${xShR + 3.5},${curY} ${xShR + 6.5},${curY + bMm} ${xShL - 6.5},${curY + bMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.5"/>`;
       thickStackSvg += cadDimV(xThk, curY, curY + bMm, `${st.acBaseT.toFixed(2)}`, 3.0);
-      extraRight.push({ x: xR - 4, y: curY + bMm * 0.5, l1: `พื้นทางหินคลุกหนา ${st.acBaseT.toFixed(2)} ม.`, l2: `CBR ≥ 80%, ≥ 95% Mod. Proctor` });
+      dropX -= 7.5;
+      calloutEntries.push({ x: dropX, y: curY + bMm * 0.5, text: `พื้นทางหินคลุก หนา ${st.acBaseT.toFixed(2)} ม. CBR ≥ 80% บดอัดแน่นไม่น้อยกว่า 95% MODIFIED PROCTOR DENSITY` });
       curY += bMm;
     }
     if (scMm > 0) {
-      layersSvg += `<polygon points="${xShL - 7.5},${curY} ${xShR + 7.5},${curY} ${xShR + 11.0},${curY + scMm} ${xShL - 11.0},${curY + scMm}" fill="url(#${pfx}_cad_lean)" stroke="#000" stroke-width="0.54"/>`;
+      layersSvg += `<polygon points="${xShL - 6.5},${curY} ${xShR + 6.5},${curY} ${xShR + 9.5},${curY + scMm} ${xShL - 9.5},${curY + scMm}" fill="url(#${pfx}_cad_lean)" stroke="#000" stroke-width="0.5"/>`;
       thickStackSvg += cadDimV(xThk, curY, curY + scMm, `${st.acSoilCemT.toFixed(2)}`, 3.0);
-      extraLeft.push({ x: xL + 4, y: curY + scMm * 0.5, l1: `พื้นทางลูกรังผสมซีเมนต์ 5%`, l2: `หนา ${st.acSoilCemT.toFixed(2)} ม. (UCS ≥ 17.5 ksc)` });
+      dropX -= 7.5;
+      calloutEntries.push({ x: dropX, y: curY + scMm * 0.5, text: `พื้นทางลูกรังผสมซีเมนต์ 5% หนา ${st.acSoilCemT.toFixed(2)} ม. (UCS ≥ 17.5 กก./ตร.ซม.)` });
       curY += scMm;
     }
     if (sbMm > 0) {
-      layersSvg += `<polygon points="${xShL - 7.5},${curY} ${xShR + 7.5},${curY} ${xShR + 13.0},${curY + sbMm} ${xShL - 13.0},${curY + sbMm}" fill="url(#${pfx}_cad_later)" stroke="#000" stroke-width="0.54"/>`;
+      layersSvg += `<polygon points="${xShL - 6.5},${curY} ${xShR + 6.5},${curY} ${xShR + 11.5},${curY + sbMm} ${xShL - 11.5},${curY + sbMm}" fill="url(#${pfx}_cad_later)" stroke="#000" stroke-width="0.5"/>`;
       thickStackSvg += cadDimV(xThk, curY, curY + sbMm, `${st.acSubbaseT.toFixed(2)}`, 3.0);
-      extraLeft.push({ x: xL + 4, y: curY + sbMm * 0.5, l1: `รองพื้นทางลูกรังหนา ${st.acSubbaseT.toFixed(2)} ม.`, l2: `CBR ≥ 25%, ≥ 95% Mod. Proctor` });
+      dropX -= 7.5;
+      calloutEntries.push({ x: dropX, y: curY + sbMm * 0.5, text: `รองพื้นทางลูกรัง หนา ${st.acSubbaseT.toFixed(2)} ม. CBR ≥ 25% บดอัดแน่นไม่น้อยกว่า 95% MODIFIED PROCTOR DENSITY` });
       curY += sbMm;
     }
     if (existConcMm > 0) {
-      layersSvg += `<rect x="${xL}" y="${curY}" width="${roadPxW}" height="${existConcMm}" fill="url(#${pfx}_cad_conc)" stroke="#000" stroke-width="0.56" stroke-dasharray="3.2,1.2"/>`;
-      extraLeft.push({ x: xL + 8, y: curY + existConcMm * 0.5, l1: `ผิวทาง คสล. / ลาดยางเดิม`, l2: `(กวาดเป่าทำความสะอาดก่อนราดยาง)` });
+      layersSvg += `<rect x="${xL}" y="${curY}" width="${roadPxW}" height="${existConcMm}" fill="url(#${pfx}_cad_conc)" stroke="#000" stroke-width="0.52" stroke-dasharray="3.2,1.2"/>`;
+      dropX -= 7.5;
+      calloutEntries.push({ x: dropX, y: curY + existConcMm * 0.5, text: `ผิวทาง คสล. / ผิวทางลาดยางเดิม (กวาดเป่าทำความสะอาดก่อนราดยาง)` });
       curY += existConcMm;
     }
-    layersSvg += `
-      ${sgMm > 0 ? `<rect x="${toeLeftX - 4}" y="${curY}" width="${(toeRightX - toeLeftX) + 8}" height="${sgMm}" fill="url(#${pfx}_cad_earth)" opacity="0.45" stroke="#000" stroke-width="0.32" stroke-dasharray="2.6,1.4"/>` : ''}
-      <rect x="${toeLeftX - 15}" y="${curY + sgMm}" width="${(toeRightX - toeLeftX) + 30}" height="4.2" fill="url(#${pfx}_cad_gnd)"/>
-      <line x1="${toeLeftX - 17}" y1="${curY}" x2="${toeRightX + 17}" y2="${curY}" stroke="#000" stroke-width="0.68"/>
-      ${cadElevTri(toeLeftX - 10, curY, 'N.G.L.', false)}
-    `;
-
-    const coatL1 = st.acCoatType === 'tack' ? `TACK COAT ยาง ${(st.acCoatMatKey||'CRS-2').toUpperCase()}` : `PRIME COAT ยาง ${(st.acCoatMatKey||'CSS-1').toUpperCase()}`;
-    const coatL2 = `อัตรา ${(st.acCoatRate||1.0).toFixed(2)} ลิตร/ตร.ม.`;
-    const surfL1 = st.acSurfaceType === 'AC' ? `ผิวจราจรแอสฟัลท์ติกคอนกรีต (AC)` : `ผิวทางลาดยางแบบ ${st.acSurfaceType}`;
-    const surfL2 = st.acSurfaceType === 'AC' ? `หนา ${(st.acThickCm||5).toFixed(1)} ซม. (มทช.230-2562)` : `(ตามมาตรฐาน ทช./ทล.)`;
-
-    calloutsSvg =
-      cadCallout(cx + roadPxW * 0.25, topY + acMm * 0.38, xShR + 17, topY + 1.5, rxShelf + 5, surfL1, surfL2, false, 3.45) +
-      cadCallout(cx + roadPxW * 0.14, topY + acMm, xShR + 17, topY + 15.0, rxShelf + 5, coatL1, coatL2, false, 3.45);
-    let rY = topY + 28.5;
-    extraRight.forEach(it => { calloutsSvg += cadCallout(it.x, it.y, xShR + 17, rY, rxShelf + 5, it.l1, it.l2, false, 3.4); rY += 13.5; });
-
-    let lY = topY + 4.5;
     if (shW > 0) {
-      calloutsSvg += cadCallout(xShL + shPxW * 0.5, topY + crownDrop + shDrop + 1.8, xShL - 15, lY, lxShelf - 4, `ไหล่ทางหินคลุกข้างละ ${shW.toFixed(2)} ม.`, `บดอัดแน่น ≥ 95% Mod. Proctor`, true, 3.45);
-      lY += 13.5;
+      calloutEntries.push({ x: xShL + shPxW * 0.45, y: topY + acMm * 0.65, text: `ไหล่ทาง${_shMatLbl}กว้างข้างละ ${shW.toFixed(2)} ม.` });
     }
-    extraLeft.forEach(it => { calloutsSvg += cadCallout(it.x, it.y, xShL - 15, lY, lxShelf - 4, it.l1, it.l2, true, 3.4); lY += 13.5; });
-    calloutsSvg += cadCallout(cx - roadPxW * 0.2, curY + (sgMm>0?sgMm*0.5:1.5), xShL - 15, Math.max(curY + sgMm + 10, lY + 2), lxShelf - 4, `คันทางเดิมเกรดปรับแต่งบดอัดแน่น`, `ความแน่น ≥ 95% Standard Proctor`, true, 3.45);
-    if (shW > 0) {
-      sideDimsSvg = cadDimHExt(xShL, xShR, curY + sgMm + 16.5, `ความกว้างรวมผิวจราจรและไหล่ทาง = ${(W + 2 * shW).toFixed(2)} ม.`, curY + sgMm, 4.1);
+    if (scarMm > 0) {
+      layersSvg += `<rect x="${xShL}" y="${bottomY}" width="${(xShR - xShL).toFixed(1)}" height="${scarMm}" fill="url(#${pfx}_${_gp.hatch})" opacity="0.65" stroke="#000" stroke-width="0.52" stroke-dasharray="2.8,1.2"/>`;
+      thickStackSvg += cadDimV(xThk, bottomY, bottomY + scarMm, `${_gp.scarThickM.toFixed(2)}`, 2.9);
+      dropX -= 7.5;
+      calloutEntries.push({ x: Math.max(xShL + 3, dropX), y: bottomY + scarMm * 0.5, text: _gp.drawText });
+    } else if (!_gradeNone) {
+      calloutEntries.push({ x: xShL - 6, y: bottomY, text: _gp.drawText });
     }
+    if (getNum('subgradeCompT', 0) > 0) {
+      calloutEntries.push({ x: xShL - 10, y: bottomY + scarMm, text: `บดอัดคันทางเดิม หนา ${getNum('subgradeCompT', 0).toFixed(2)} ม. ไม่น้อยกว่า 95% STANDARD PROCTOR DENSITY` });
+    }
+    bottomY += scarMm;
 
   } else if (CURRENT_ROAD_TYPE === 'crushed') {
-    const bMm = Math.max(10.5, Math.min(15.0, (st.crBaseT || 0.15) * mmPerM * 3.2));
-    const sbMm = (st.crSubbaseT || 0) > 0 ? Math.max(8.0, Math.min(11.8, st.crSubbaseT * mmPerM * 2.5)) : 0;
-    const fMm = (st.crFillH || 0) > 0 ? Math.max(10.5, Math.min(15.5, st.crFillH * mmPerM * 2.0)) : 0;
-    const sgT = getNum('subgradeCompT', 0.15);
-    const sgMm = sgT > 0 ? 5.5 : 0;
-    bottomY = topY + bMm + sbMm + fMm;
-    titleText = `รูปตัดตามขวางมาตรฐานถนนหินคลุก (SECTION A-A · ไม่มีไหล่ทาง · มาตราส่วน 1 : ${scaleDenom})`;
+    const bMm = (!_baseNone && (st.crBaseT || 0) > 0) ? Math.max(8.5, Math.min(12.5, st.crBaseT * mmPerM * 2.8)) : 0;
+    const sbMm = (!_subbaseNone && (st.crSubbaseT || 0) > 0) ? Math.max(6.8, Math.min(10.0, st.crSubbaseT * mmPerM * 2.2)) : 0;
+    const fMm = (!_soilNone && (st.crFillH || 0) > 0) ? Math.max(8.5, Math.min(13.0, st.crFillH * mmPerM * 1.8)) : 0;
+    const totalH = Math.max(6.0, bMm + sbMm + fMm);
+    bottomY = topY + totalH;
+    titleText = `รูปตัดแสดงโครงสร้างถนนหินคลุกและคุณสมบัติวัสดุ (ไม่มีไหล่ทาง · มาตราส่วน 1 : ${scaleDenom})`;
 
-    const s1 = 6.5, s2 = sbMm > 0 ? 12.5 : 6.5, s3 = fMm > 0 ? 21 : s2;
+    const s1 = bMm > 0 ? 6.0 : 0, s2 = sbMm > 0 ? s1 + 6.5 : s1, s3 = fMm > 0 ? Math.max(20, s2 + 8) : Math.max(15, s2 + 4);
     toeLeftX = xL - s3;
     toeRightX = xR + s3;
 
-    let fillCompLines = '';
-    if (fMm > 0) {
-      const yF0 = topY + bMm + sbMm;
-      for (let fy = yF0 + 3.8; fy < bottomY - 1.5; fy += 3.8) {
-        const frac = (fy - yF0) / fMm;
-        const dx = s2 + (s3 - s2) * frac;
-        fillCompLines += `<line x1="${(xL - dx).toFixed(1)}" y1="${fy.toFixed(1)}" x2="${(xR + dx).toFixed(1)}" y2="${fy.toFixed(1)}" stroke="#475569" stroke-width="0.24" stroke-dasharray="2.4,1.4"/>`;
-      }
-    }
-
     layersSvg = `
-      <polygon points="${xL},${topY + crownDrop} ${cx},${topY} ${xR},${topY + crownDrop} ${xR + s1},${topY + bMm} ${xL - s1},${topY + bMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.84"/>
-      ${sbMm > 0 ? `<polygon points="${xL - s1},${topY + bMm} ${xR + s1},${topY + bMm} ${xR + s2},${topY + bMm + sbMm} ${xL - s2},${topY + bMm + sbMm}" fill="url(#${pfx}_cad_later)" stroke="#000" stroke-width="0.58"/>` : ''}
-      ${fMm > 0 ? `<polygon points="${xL - s2},${topY + bMm + sbMm} ${xR + s2},${topY + bMm + sbMm} ${toeRightX},${bottomY} ${toeLeftX},${bottomY}" fill="url(#${pfx}_cad_earth)" stroke="#000" stroke-width="0.58"/>${fillCompLines}` : ''}
-      ${sgMm > 0 ? `<rect x="${toeLeftX - 4}" y="${bottomY}" width="${(toeRightX - toeLeftX) + 8}" height="${sgMm}" fill="url(#${pfx}_cad_earth)" opacity="0.4" stroke="#000" stroke-width="0.32" stroke-dasharray="2.6,1.4"/>` : ''}
-      <rect x="${toeLeftX - 15}" y="${bottomY + sgMm}" width="${(toeRightX - toeLeftX) + 30}" height="4.2" fill="url(#${pfx}_cad_gnd)"/>
-      <line x1="${toeLeftX - 17}" y1="${bottomY}" x2="${toeRightX + 17}" y2="${bottomY}" stroke="#000" stroke-width="0.68"/>
-      ${cadElevTri(toeLeftX - 10, bottomY, 'N.G.L.', false)}
-      ${cadElevTri(cx, topY, 'F.G.L.', false)}
-      ${cadSlopeTri(xR + 2.8, topY + crownDrop + 1.8, 6.8, 4.5, '1.5', '1')}
-      ${cadSlopeTri(xL - 2.8, topY + crownDrop + 1.8, -6.8, 4.5, '1.5', '1')}
+      <line x1="${toeLeftX - 24}" y1="${bottomY}" x2="${toeRightX + 24}" y2="${bottomY}" stroke="#000" stroke-width="0.48" stroke-dasharray="5,1.8"/>
+      <rect x="${toeLeftX - 18}" y="${bottomY}" width="20" height="3.6" fill="url(#${pfx}_cad_gnd)"/>
+      <rect x="${toeRightX - 2}" y="${bottomY}" width="20" height="3.6" fill="url(#${pfx}_cad_gnd)"/>
+      ${bMm > 0 ? `<polygon points="${xL},${topY + crownDrop} ${cx},${topY} ${xR},${topY + crownDrop} ${xR + s1},${topY + bMm} ${xL - s1},${topY + bMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.80"/>` : ''}
+      ${sbMm > 0 ? `<polygon points="${xL - s1},${topY + bMm + (bMm===0?crownDrop:0)} ${bMm===0?cx+','+topY+' ':''}${xR + s1},${topY + bMm + (bMm===0?crownDrop:0)} ${xR + s2},${topY + bMm + sbMm} ${xL - s2},${topY + bMm + sbMm}" fill="url(#${pfx}_cad_later)" stroke="#000" stroke-width="0.55"/>` : ''}
+      ${fMm > 0 ? `<polygon points="${xL - s2},${topY + bMm + sbMm + (bMm===0&&sbMm===0?crownDrop:0)} ${(bMm===0&&sbMm===0)?cx+','+topY+' ':''}${xR + s2},${topY + bMm + sbMm + (bMm===0&&sbMm===0?crownDrop:0)} ${toeRightX},${bottomY} ${toeLeftX},${bottomY}" fill="url(#${pfx}_cad_earth)" stroke="#000" stroke-width="0.55"/>` : ''}
+      ${(bMm + sbMm + fMm) > 0 ? `<text x="${(xL + toeLeftX)/2 - 3}" y="${(topY + crownDrop + bottomY)/2 - 2.0}" text-anchor="middle" font-size="3.2" font-weight="700">SIDE SLOPE 1:1.5</text>
+      <text x="${(xR + toeRightX)/2 + 3}" y="${(topY + crownDrop + bottomY)/2 - 2.0}" text-anchor="middle" font-size="3.2" font-weight="700">SIDE SLOPE 1:1.5</text>` : `<line x1="${xL}" y1="${bottomY}" x2="${xR}" y2="${bottomY}" stroke="#000" stroke-width="0.9"/>`}
     `;
 
-    const xThk = toeRightX + 3.5;
+    const xThk = toeRightX + 5.0;
     thickStackSvg =
-      cadDimV(xThk, topY + crownDrop, topY + bMm, `${(st.crBaseT||0.15).toFixed(2)}`, 3.1) +
+      (bMm > 0 ? cadDimV(xThk, topY + crownDrop, topY + bMm, `${st.crBaseT.toFixed(2)}`, 3.1) : '') +
       (sbMm > 0 ? cadDimV(xThk, topY + bMm, topY + bMm + sbMm, `${st.crSubbaseT.toFixed(2)}`, 3.0) : '') +
       (fMm > 0 ? cadDimV(xThk, topY + bMm + sbMm, bottomY, `${st.crFillH.toFixed(2)}`, 3.0) : '');
 
-    calloutsSvg =
-      cadCallout(cx + roadPxW * 0.24, topY + bMm * 0.45, toeRightX + 14, topY + 2.5, Math.min(svgWmm - 50, toeRightX + 18), `ผิวจราจรหินคลุกหนา ${(st.crBaseT||0.15).toFixed(2)} ม.`, `CBR ≥ 80%, บดอัด ≥ 95% Mod. Proctor`, false, 3.45) +
-      (sbMm > 0 ? cadCallout(cx + roadPxW * 0.15, topY + bMm + sbMm * 0.5, toeRightX + 14, topY + 17.5, Math.min(svgWmm - 50, toeRightX + 18), `รองพื้นทางลูกรังหนา ${st.crSubbaseT.toFixed(2)} ม.`, `CBR ≥ 25%, บดอัด ≥ 95% Mod. Proctor`, false, 3.45) : '') +
-      (fMm > 0 ? cadCallout(cx - roadPxW * 0.16, topY + bMm + sbMm + fMm * 0.5, toeLeftX - 14, topY + 9.0, Math.max(50, toeLeftX - 18), `ดินถมคันทางหนาเฉลี่ย ${st.crFillH.toFixed(2)} ม.`, `ถมเป็นชั้น ≤ 0.20 ม., ≥ 95% Std. Proctor`, true, 3.45) : '') +
-      cadCallout(cx - roadPxW * 0.2, bottomY + (sgMm>0?sgMm*0.5:1.5), toeLeftX - 14, Math.max(bottomY + sgMm + 10, topY + 28), Math.max(50, toeLeftX - 18), `คันทางเดิมเกรดปรับเกลี่ยบดอัดแน่น`, `ความแน่น ≥ 95% Standard Proctor`, true, 3.45);
-    const botWCr = round2(W + 2 * 1.5 * ((st.crBaseT||0.15) + (st.crSubbaseT||0) + (st.crFillH||0)));
-    sideDimsSvg = cadDimHExt(toeLeftX, toeRightX, bottomY + sgMm + 16.5, `ความกว้างฐานคันทาง ≈ ${botWCr.toFixed(2)} ม. (ผิวจราจร ${W.toFixed(2)} ม. · ไม่มีไหล่ทาง)`, bottomY + sgMm, 4.0);
-
-  } else {
-    const lMm = (st.earthLaterT || 0) > 0 ? Math.max(8.5, Math.min(13.0, st.earthLaterT * mmPerM * 2.9)) : 0;
-    const fMm = Math.max(14.5, Math.min(22.0, (st.earthFillH || 0.50) * mmPerM * 1.6));
-    const sgT = getNum('subgradeCompT', 0.15);
-    const sgMm = sgT > 0 ? 5.2 : 0;
-    bottomY = topY + lMm + fMm;
-    const slopeVal = (st.earthSlope || 1.5);
-    const sTop = lMm > 0 ? 5.5 : 0;
-    const botExt = 21;
-    toeLeftX = xL - botExt;
-    toeRightX = xR + botExt;
-    titleText = `รูปตัดตามขวางมาตรฐานถนนดิน / ถนนลูกรัง (SECTION A-A · ไม่มีไหล่ทาง · มาตราส่วน 1 : ${scaleDenom})`;
-
-    let liftLines = '';
-    for (let fy = topY + lMm + 4.2; fy < bottomY - 1.5; fy += 4.2) {
-      const frac = (fy - (topY + lMm)) / fMm;
-      const dx = sTop + (botExt - sTop) * frac;
-      liftLines += `<line x1="${(xL - dx).toFixed(1)}" y1="${fy.toFixed(1)}" x2="${(xR + dx).toFixed(1)}" y2="${fy.toFixed(1)}" stroke="#475569" stroke-width="0.24" stroke-dasharray="2.4,1.4"/>`;
+    let dropX = cx - 34;
+    if (bMm > 0) {
+      calloutEntries.push({ x: dropX, y: topY + bMm * 0.5, text: `ผิวจราจรหินคลุก หนา ${st.crBaseT.toFixed(2)} ม. (ไม่มีไหล่ทาง) CBR ≥ 80% บดอัดแน่นไม่น้อยกว่า 95% MODIFIED PROCTOR DENSITY` });
+      dropX -= 8.0;
+    }
+    if (sbMm > 0) {
+      calloutEntries.push({ x: dropX, y: topY + bMm + sbMm * 0.5, text: `รองพื้นทางลูกรัง หนา ${st.crSubbaseT.toFixed(2)} ม. CBR ≥ 25% บดอัดแน่นไม่น้อยกว่า 95% MODIFIED PROCTOR DENSITY` });
+      dropX -= 8.0;
+    }
+    if (fMm > 0) {
+      calloutEntries.push({ x: dropX, y: topY + bMm + sbMm + fMm * 0.5, text: `ดินถมคันทาง หนาเฉลี่ย ${st.crFillH.toFixed(2)} ม. CBR ≥ 4% บดอัดแน่นไม่น้อยกว่า 95% STANDARD PROCTOR DENSITY` });
+    }
+    if (scarMm > 0) {
+      layersSvg += `<rect x="${xL}" y="${bottomY}" width="${(xR - xL).toFixed(1)}" height="${scarMm}" fill="url(#${pfx}_${_gp.hatch})" opacity="0.65" stroke="#000" stroke-width="0.52" stroke-dasharray="2.8,1.2"/>`;
+      thickStackSvg += cadDimV(xThk, bottomY, bottomY + scarMm, `${_gp.scarThickM.toFixed(2)}`, 2.9);
+      dropX -= 8.0;
+      calloutEntries.push({ x: Math.max(xL + 4, dropX), y: bottomY + scarMm * 0.5, text: _gp.drawText });
+    } else if (!_gradeNone) {
+      calloutEntries.push({ x: xL - 8, y: bottomY, text: _gp.drawText });
+    }
+    if (getNum('subgradeCompT', 0) > 0) {
+      calloutEntries.push({ x: xL - 12, y: bottomY + scarMm, text: `บดอัดคันทางเดิม หนา ${getNum('subgradeCompT', 0).toFixed(2)} ม. ไม่น้อยกว่า 95% STANDARD PROCTOR DENSITY` });
+    }
+    bottomY += scarMm;
+    if (calloutEntries.length === 0) {
+      calloutEntries.push({ x: cx - 24, y: bottomY, text: `ยังไม่ได้เลือกชั้นโครงสร้างทาง (กรุณาเลือกชั้นทางในแท็บ 1 ข้อ 3F หรือกำหนดความหนาชั้นทาง)` });
     }
 
+  } else {
+    const lMm = (!_subbaseNone && (st.earthLaterT || 0) > 0) ? Math.max(7.2, Math.min(11.0, st.earthLaterT * mmPerM * 2.5)) : 0;
+    const fMm = (!_soilNone && (st.earthFillH || 0) > 0) ? Math.max(12.0, Math.min(18.0, st.earthFillH * mmPerM * 1.4)) : 0;
+    const totalH = Math.max(6.0, lMm + fMm);
+    bottomY = topY + totalH;
+    const slopeVal = (st.earthSlope || 1.5);
+    const sTop = lMm > 0 ? 5.0 : 0;
+    const botExt = (lMm + fMm) > 0 ? 21 : 14;
+    toeLeftX = xL - botExt;
+    toeRightX = xR + botExt;
+    const eClearOn = getStr('earthClearType', 'none') !== 'none';
+    titleText = `รูปตัดแสดงโครงสร้างถนนดิน / ถนนลูกรังและคุณสมบัติวัสดุ (ไม่มีไหล่ทาง · มาตราส่วน 1 : ${scaleDenom})`;
+
     layersSvg = `
+      <line x1="${toeLeftX - 24}" y1="${bottomY}" x2="${toeRightX + 24}" y2="${bottomY}" stroke="#000" stroke-width="0.48" stroke-dasharray="5,1.8"/>
+      <rect x="${toeLeftX - 18}" y="${bottomY}" width="20" height="3.6" fill="url(#${pfx}_cad_gnd)"/>
+      <rect x="${toeRightX - 2}" y="${bottomY}" width="20" height="3.6" fill="url(#${pfx}_cad_gnd)"/>
       ${lMm > 0 ? `<polygon points="${xL},${topY + crownDrop} ${cx},${topY} ${xR},${topY + crownDrop} ${xR + sTop},${topY + lMm} ${xL - sTop},${topY + lMm}" fill="url(#${pfx}_cad_later)" stroke="#000" stroke-width="0.78"/>` : ''}
-      <polygon points="${xL - sTop},${topY + lMm + (lMm===0?crownDrop:0)} ${lMm===0?cx+','+topY+' ':''}${xR + sTop},${topY + lMm + (lMm===0?crownDrop:0)} ${toeRightX},${bottomY} ${toeLeftX},${bottomY}" fill="url(#${pfx}_cad_earth)" stroke="#000" stroke-width="0.80"/>
-      ${liftLines}
-      ${sgMm > 0 ? `<rect x="${toeLeftX - 4}" y="${bottomY}" width="${(toeRightX - toeLeftX) + 8}" height="${sgMm}" fill="url(#${pfx}_cad_earth)" opacity="0.38" stroke="#000" stroke-width="0.32" stroke-dasharray="2.6,1.4"/>` : ''}
-      <rect x="${toeLeftX - 15}" y="${bottomY + sgMm}" width="${(toeRightX - toeLeftX) + 30}" height="4.2" fill="url(#${pfx}_cad_gnd)"/>
-      <line x1="${toeLeftX - 17}" y1="${bottomY}" x2="${toeRightX + 17}" y2="${bottomY}" stroke="#000" stroke-width="0.68"/>
-      ${cadElevTri(toeLeftX - 10, bottomY, 'N.G.L.', false)}
-      ${cadElevTri(cx, topY, 'F.G.L.', false)}
-      ${cadSlopeTri(xR + sTop + 3.8, topY + lMm + 3.0, 7.6, 5.1, slopeVal.toFixed(1), '1')}
-      ${cadSlopeTri(xL - sTop - 3.8, topY + lMm + 3.0, -7.6, 5.1, slopeVal.toFixed(1), '1')}
+      ${fMm > 0 ? `<polygon points="${xL - sTop},${topY + lMm + (lMm===0?crownDrop:0)} ${lMm===0?cx+','+topY+' ':''}${xR + sTop},${topY + lMm + (lMm===0?crownDrop:0)} ${toeRightX},${bottomY} ${toeLeftX},${bottomY}" fill="url(#${pfx}_cad_earth)" stroke="#000" stroke-width="0.78"/>` : ''}
+      ${(lMm + fMm) > 0 ? `<text x="${(xL + toeLeftX)/2 - 3}" y="${(topY + lMm + bottomY)/2 - 2.0}" text-anchor="middle" font-size="3.2" font-weight="700">SIDE SLOPE 1:${slopeVal.toFixed(1)}</text>
+      <text x="${(xR + toeRightX)/2 + 3}" y="${(topY + lMm + bottomY)/2 - 2.0}" text-anchor="middle" font-size="3.2" font-weight="700">SIDE SLOPE 1:${slopeVal.toFixed(1)}</text>` : `<line x1="${xL}" y1="${bottomY}" x2="${xR}" y2="${bottomY}" stroke="#000" stroke-width="0.9"/>`}
     `;
 
-    const xThk = toeRightX + 3.5;
+    const xThk = toeRightX + 5.0;
     thickStackSvg =
       (lMm > 0 ? cadDimV(xThk, topY + crownDrop, topY + lMm, `${st.earthLaterT.toFixed(2)}`, 3.1) : '') +
-      cadDimV(xThk, topY + lMm, bottomY, `${(st.earthFillH||0.5).toFixed(2)}`, 3.1);
+      (fMm > 0 ? cadDimV(xThk, topY + lMm, bottomY, `${st.earthFillH.toFixed(2)}`, 3.1) : '');
 
-    calloutsSvg =
-      (lMm > 0 ? cadCallout(cx + roadPxW * 0.22, topY + lMm * 0.5, toeRightX + 14, topY + 2.5, Math.min(svgWmm - 50, toeRightX + 18), `ผิวจราจรลูกรังหนา ${st.earthLaterT.toFixed(2)} ม.`, `CBR ≥ 25%, บดอัด ≥ 95% Mod. Proctor`, false, 3.45) : '') +
-      cadCallout(cx + roadPxW * 0.14, topY + lMm + fMm * 0.5, toeRightX + 14, topY + (lMm>0?18.5:5), Math.min(svgWmm - 50, toeRightX + 18), `ดินถมคันทางสูงเฉลี่ย ${(st.earthFillH||0.5).toFixed(2)} ม.`, `ถมเป็นชั้น ≤ 0.20 ม., Slope 1:${slopeVal.toFixed(1)}`, false, 3.45) +
-      cadCallout(cx - roadPxW * 0.2, bottomY + (sgMm>0?sgMm*0.5:1.5), toeLeftX - 14, bottomY + sgMm + 10, Math.max(50, toeLeftX - 18), `งานถางป่าขุดตอและบดอัดคันทางเดิม`, `ความแน่น ≥ 95% Standard Proctor`, true, 3.45);
-    const botWVal = round2(W + 2 * slopeVal * (st.earthFillH || 0.5));
-    sideDimsSvg = cadDimHExt(toeLeftX, toeRightX, bottomY + sgMm + 16.5, `ความกว้างฐานคันทาง ≈ ${botWVal.toFixed(2)} ม. (ผิวจราจร ${W.toFixed(2)} ม. · ไม่มีไหล่ทาง)`, bottomY + sgMm, 4.0);
+    let dropX = cx - 34;
+    if (lMm > 0) {
+      calloutEntries.push({ x: dropX, y: topY + lMm * 0.5, text: `ผิวจราจรลูกรัง หนา ${st.earthLaterT.toFixed(2)} ม. (ไม่มีไหล่ทาง) CBR ≥ 25% บดอัดแน่นไม่น้อยกว่า 95% MODIFIED PROCTOR DENSITY` });
+      dropX -= 8.0;
+    }
+    if (fMm > 0) {
+      calloutEntries.push({ x: dropX, y: topY + lMm + fMm * 0.5, text: `ดินถมคันทาง สูงเฉลี่ย ${st.earthFillH.toFixed(2)} ม. (Slope 1:${slopeVal.toFixed(1)}) CBR ≥ 4% บดอัดแน่นไม่น้อยกว่า 95% STANDARD PROCTOR DENSITY` });
+    }
+    if (scarMm > 0) {
+      layersSvg += `<rect x="${xL}" y="${bottomY}" width="${(xR - xL).toFixed(1)}" height="${scarMm}" fill="url(#${pfx}_${_gp.hatch})" opacity="0.65" stroke="#000" stroke-width="0.52" stroke-dasharray="2.8,1.2"/>`;
+      thickStackSvg += cadDimV(xThk, bottomY, bottomY + scarMm, `${_gp.scarThickM.toFixed(2)}`, 2.9);
+      dropX -= 8.0;
+      calloutEntries.push({ x: Math.max(xL + 4, dropX), y: bottomY + scarMm * 0.5, text: _gp.drawText });
+    } else if (eClearOn || !_gradeNone) {
+      const eParts = [];
+      if (eClearOn) eParts.push('ถางป่าขุดตอ');
+      if (!_gradeNone) eParts.push(_gp.specText);
+      calloutEntries.push({ x: xL - 8, y: bottomY, text: `ดินเดิม ${eParts.join(' · ')}` });
+    }
+    if (getNum('subgradeCompT', 0) > 0) {
+      calloutEntries.push({ x: xL - 12, y: bottomY + scarMm, text: `บดอัดคันทางเดิม หนา ${getNum('subgradeCompT', 0).toFixed(2)} ม. ไม่น้อยกว่า 95% STANDARD PROCTOR DENSITY` });
+    }
+    bottomY += scarMm;
+    if (calloutEntries.length === 0) {
+      calloutEntries.push({ x: cx - 24, y: bottomY, text: `ยังไม่ได้เลือกชั้นโครงสร้างทาง (กรุณาเลือกชั้นทางในแท็บ 1 ข้อ 3F หรือกำหนดความหนาชั้นทาง)` });
+    }
   }
 
-  // Crisp Monochrome Alternating Graphic CAD Scale Bar
-  const barW = Math.max(24, Math.min(38, 2 * mmPerM * drawScaleFix));
-  const scaleBarSvg = `
-    <g transform="translate(8, 10)">
-      <rect x="0" y="0" width="${barW/4}" height="2.4" fill="#000" stroke="#000" stroke-width="0.25"/>
-      <rect x="${barW/4}" y="0" width="${barW/4}" height="2.4" fill="#fff" stroke="#000" stroke-width="0.25"/>
-      <rect x="${barW/2}" y="0" width="${barW/2}" height="2.4" fill="#000" stroke="#000" stroke-width="0.25"/>
-      <text x="0" y="-1.2" font-size="3.6" font-weight="700" fill="#000">0</text>
-      <text x="${barW/2}" y="-1.2" text-anchor="middle" font-size="3.6" font-weight="700" fill="#000">1 ม.</text>
-      <text x="${barW}" y="-1.2" text-anchor="middle" font-size="3.6" font-weight="700" fill="#000">2 ม.</text>
-      <text x="0" y="6.6" font-size="3.8" font-weight="700" fill="#000">SCALE 1 : ${scaleDenom}</text>
-    </g>`;
+  // Build Stepped Vertical-Drop Callout Staircase below the road section
+  const stairStartY = bottomY + 8.5;
+  const stairStepY = 6.2;
+  const staircaseSvg = buildStaircaseCallouts(calloutEntries, stairStartY, stairStepY, stairTextX);
+  const stairEndY = stairStartY + Math.max(1, calloutEntries.length) * stairStepY;
 
-  // R.O.W. Dashed Boundary Lines
-  const rowLeftX = Math.max(4, toeLeftX - 16);
-  const rowRightX = Math.min(svgWmm - 4, toeRightX + 16);
-  const rowLinesSvg = `
-    <line x1="${rowLeftX}" y1="${topY - 6}" x2="${rowLeftX}" y2="${bottomY + 10}" stroke="#64748b" stroke-width="0.25" stroke-dasharray="3,1.5"/>
-    <text x="${rowLeftX}" y="${topY - 7.5}" text-anchor="middle" font-size="3.0" font-weight="700" fill="#475569">เขตทาง</text>
-    <line x1="${rowRightX}" y1="${topY - 6}" x2="${rowRightX}" y2="${bottomY + 10}" stroke="#64748b" stroke-width="0.25" stroke-dasharray="3,1.5"/>
-    <text x="${rowRightX}" y="${topY - 7.5}" text-anchor="middle" font-size="3.0" font-weight="700" fill="#475569">เขตทาง</text>`;
+  // R.O.W. Dashed Boundary Lines + Broken-Line Top Dimension "ขึ้นอยู่กับสภาพพื้นที่"
+  const rowLeftX = Math.max(12, toeLeftX - 18);
+  const rowRightX = Math.min(svgWmm - 12, toeRightX + 18);
+  const rowDimSvg = `
+    <line x1="${rowLeftX}" y1="7.5" x2="${rowLeftX}" y2="${bottomY + 3}" stroke="#000" stroke-width="0.34" stroke-dasharray="5,2,1.2,2"/>
+    <text x="${rowLeftX}" y="6.0" text-anchor="middle" font-size="3.9" font-weight="700" fill="#000">เขตทาง</text>
+    <line x1="${rowRightX}" y1="7.5" x2="${rowRightX}" y2="${bottomY + 3}" stroke="#000" stroke-width="0.34" stroke-dasharray="5,2,1.2,2"/>
+    <text x="${rowRightX}" y="6.0" text-anchor="middle" font-size="3.9" font-weight="700" fill="#000">เขตทาง</text>
+    <line x1="${rowLeftX}" y1="10.5" x2="${rowRightX}" y2="10.5" stroke="#000" stroke-width="0.35"/>
+    <polygon points="${rowLeftX},10.5 ${rowLeftX + 2.6},9.6 ${rowLeftX + 2.6},11.4" fill="#000"/>
+    <polygon points="${rowRightX},10.5 ${rowRightX - 2.6},9.6 ${rowRightX - 2.6},11.4" fill="#000"/>
+    <rect x="${cx - 22}" y="7.5" width="44" height="4.8" fill="#fff"/>
+    <text x="${cx}" y="11.2" text-anchor="middle" font-size="3.9" font-weight="700" fill="#000">ขึ้นอยู่กับสภาพพื้นที่</text>
+  `;
 
-  const finalH = Math.max(svgHmm, bottomY + 37);
+  // Top Dimension Chain: ไหล่ทาง | ครึ่งผิวจราจร | ครึ่งผิวจราจร | ไหล่ทาง
+  const yDim2 = 18.5;
+  let topLaneDimsSvg =
+    cadDimHExt(xL, cx, yDim2, `ครึ่งผิวจราจร (${(W/2).toFixed(2)} ม.)`, topY + crownDrop, 3.8) +
+    cadDimHExt(cx, xR, yDim2, `ครึ่งผิวจราจร (${(W/2).toFixed(2)} ม.)`, topY + crownDrop, 3.8);
+  if (shW > 0) {
+    topLaneDimsSvg +=
+      cadDimHExt(xShL, xL, yDim2, `ไหล่ทาง ${shW.toFixed(2)}`, topY + crownDrop + shDrop, 3.4) +
+      cadDimHExt(xR, xShR, yDim2, `ไหล่ทาง ${shW.toFixed(2)}`, topY + crownDrop + shDrop, 3.4);
+  }
+
+  // Centerline ℄ + Pointer "ระดับก่อสร้าง"
+  const clGradeSvg = `
+    <line x1="${cx}" y1="22.5" x2="${cx}" y2="${bottomY + 6}" stroke="#000" stroke-width="0.32" stroke-dasharray="5.5,1.6,1.1,1.6"/>
+    <text x="${cx}" y="26.5" text-anchor="middle" font-size="4.6" font-weight="700" fill="#000">℄</text>
+    <polyline points="${cx},${topY} ${cx + 5.5},${topY - 7.0} ${cx + 12.5},${topY - 7.0}" fill="none" stroke="#000" stroke-width="0.35"/>
+    <text x="${cx + 13.5}" y="${topY - 5.8}" font-size="3.9" font-weight="700" fill="#000">ระดับก่อสร้าง</text>
+  `;
+
+  // Cross-slope arrows (2.5% or 4.0%) above each lane & shoulder
+  let slopeArrowsSvg = `
+    <line x1="${cx - 6}" y1="${topY - 2.6}" x2="${xL + 8}" y2="${topY + crownDrop - 2.2}" stroke="#000" stroke-width="0.34"/>
+    <polygon points="${xL + 8},${topY + crownDrop - 2.2} ${xL + 10.8},${topY + crownDrop - 3.0} ${xL + 10.8},${topY + crownDrop - 1.4}" fill="#000"/>
+    <text x="${(xL + cx)/2}" y="${topY - 3.0}" text-anchor="middle" font-size="3.7" font-weight="700" fill="#000">${slopePct.toFixed(1)}%</text>
+    <line x1="${cx + 6}" y1="${topY - 2.6}" x2="${xR - 8}" y2="${topY + crownDrop - 2.2}" stroke="#000" stroke-width="0.34"/>
+    <polygon points="${xR - 8},${topY + crownDrop - 2.2} ${xR - 10.8},${topY + crownDrop - 3.0} ${xR - 10.8},${topY + crownDrop - 1.4}" fill="#000"/>
+    <text x="${(cx + xR)/2}" y="${topY - 3.0}" text-anchor="middle" font-size="3.7" font-weight="700" fill="#000">${slopePct.toFixed(1)}%</text>
+  `;
+  if (shW > 0) {
+    slopeArrowsSvg += `
+      <text x="${(xShL + xL)/2}" y="${topY + crownDrop - 1.4}" text-anchor="middle" font-size="3.4" font-weight="700" fill="#000">${slopePct.toFixed(1)}%</text>
+      <text x="${(xR + xShR)/2}" y="${topY + crownDrop - 1.4}" text-anchor="middle" font-size="3.4" font-weight="700" fill="#000">${slopePct.toFixed(1)}%</text>
+    `;
+  }
+
+  const finalH = Math.max(122, stairEndY + 10);
   const sizeAttr = useMmUnits ? `width="${svgWmm}mm" height="${finalH}mm"` : `style="width:100%;max-width:1320px;height:auto;"`;
   return `<svg ${sizeAttr} viewBox="0 0 ${svgWmm} ${finalH}" xmlns="http://www.w3.org/2000/svg" style="font-family:'TH Sarabun New','Sarabun',sans-serif;max-width:100%;height:auto;background:#fff;display:block;margin:0 auto;">
     ${getCadHatchDefs(pfx, 0.45)}
-    ${scaleBarSvg}
-    ${rowLinesSvg}
-    <!-- Centerline ℄ -->
-    <line x1="${cx}" y1="6.5" x2="${cx}" y2="${bottomY + 12}" stroke="#000" stroke-width="0.30" stroke-dasharray="5,1.5,1,1.5"/>
-    <text x="${cx}" y="5.4" text-anchor="middle" font-size="5.4" font-weight="700" fill="#000">℄</text>
-
-    <!-- Multi-Tier CAD Dimension Chains -->
-    ${cadDimHExt(xL, xR, 12.0, `ความกว้างผิวจราจร ${W.toFixed(2)} ม.`, topY + crownDrop, 4.7)}
-    ${cadDimHExt(xL, cx, 19.6, `${(W/2).toFixed(2)} ม.`, topY + crownDrop, 4.0)}
-    ${cadDimHExt(cx, xR, 19.6, `${(W/2).toFixed(2)} ม.`, topY + crownDrop, 4.0)}
-
-    <!-- Crown Cross-Slope Arrows -->
-    <line x1="${cx - 4.5}" y1="${topY - 2.8}" x2="${xL + 7}" y2="${topY + crownDrop - 2.4}" stroke="#000" stroke-width="0.34"/>
-    <polygon points="${xL + 7},${topY + crownDrop - 2.4} ${xL + 9.8},${topY + crownDrop - 3.2} ${xL + 9.8},${topY + crownDrop - 1.6}" fill="#000"/>
-    <text x="${(xL + cx)/2}" y="${topY - 2.8}" text-anchor="middle" font-size="3.9" font-weight="700" fill="#000">${slopePct}%</text>
-
-    <line x1="${cx + 4.5}" y1="${topY - 2.8}" x2="${xR - 7}" y2="${topY + crownDrop - 2.4}" stroke="#000" stroke-width="0.34"/>
-    <polygon points="${xR - 7},${topY + crownDrop - 2.4} ${xR - 9.8},${topY + crownDrop - 3.2} ${xR - 9.8},${topY + crownDrop - 1.6}" fill="#000"/>
-    <text x="${(cx + xR)/2}" y="${topY - 2.8}" text-anchor="middle" font-size="3.9" font-weight="700" fill="#000">${slopePct}%</text>
-
+    ${rowDimSvg}
+    ${topLaneDimsSvg}
+    ${clGradeSvg}
+    ${slopeArrowsSvg}
     ${layersSvg}
     ${thickStackSvg}
-    ${sideDimsSvg}
-    ${calloutsSvg}
-    <text x="${cx}" y="${finalH - 3.2}" text-anchor="middle" font-size="5.4" font-weight="700" text-decoration="underline" fill="#000">${titleText}</text>
+    ${staircaseSvg}
+    <text x="${cx}" y="${finalH - 3.2}" text-anchor="middle" font-size="5.2" font-weight="700" text-decoration="underline" fill="#000">${titleText}</text>
   </svg>`;
 }
 
@@ -9791,12 +10447,18 @@ function getQuantitySummaryText() {
   else if (CURRENT_ROAD_TYPE === 'crushed') desc += `หนาเฉลี่ย ${(st.crBaseT||0.15).toFixed(2)} เมตร `;
   else desc += `ดินถมสูงเฉลี่ย ${(st.earthFillH||0.5).toFixed(2)} เมตร `;
   desc += `หรือมีพื้นที่ผิวจราจรไม่น้อยกว่า ${fmt(st.areaSurface)} ตารางเมตร`;
+  const _shM = getStr('shoulderMode', 'base_comp_15');
+  const _effSh = (CURRENT_ROAD_TYPE === 'crushed' || CURRENT_ROAD_TYPE === 'earth' || _shM === 'none') ? 0 : Math.max(0, st.shW || 0);
+  if (_effSh > 0) {
+    const _shMat = (_shM === 'later_comp_16' || _shM === 'later_nocomp') ? 'ลูกรัง' : 'หินคลุก';
+    desc += ` (ไหล่ทาง${_shMat}กว้างข้างละ ${_effSh.toFixed(2)} ม.)`;
+  }
   return desc;
 }
 
 // ==================== BALANCED-FONT CAD DETAIL SVGs ====================
 function buildConcretePlanSVG(st) {
-  const W = st.W || 4, shW = Math.max(0, st.shW || 0), cSpace = getNum('contSpace', 10);
+  const W = st.W || 4, _cpShM = getStr('shoulderMode', 'base_comp_15'), shW = (_cpShM === 'none') ? 0 : Math.max(0, st.shW || 0), _cpShLbl = (_cpShM === 'later_comp_16' || _cpShM === 'later_nocomp') ? 'ลูกรัง' : 'หินคลุก', cSpace = getNum('contSpace', 10);
   const dowelDia = getStr('dowelDia', '19'), tieDia = getStr('tieDia', '12');
   const hasLong = getStr('hasLongJoint', 'มี') === 'มี';
   const steelLbl = getSelectedSteelLabel(true);
@@ -9890,7 +10552,7 @@ function buildConcretePlanSVG(st) {
     ${cadCallout(30, 29, 36, 11, 42, `EXPANSION JOINT @${getNum('expSpace',100)} ม.`, `DOWEL RB${dowelDia} + CAP @0.50 ม.`, false, 3.45)}
     ${cadCallout(92, 31, 100, 11, 105, `CONTRACTION JOINT`, `DOWEL RB${dowelDia} ยาว 0.50 ม. @0.50`, false, 3.45)}
     ${cadCallout(58, 50, 52, 93, 16, `${steelLbl}`, hasLong ? `TIE BAR DB${tieDia} @0.50 ม.` : `เต็มความกว้างแผง`, true, 3.4)}
-    ${cadCallout(111, 37, 134, 93, 140, shW>0?`ไหล่ทางหินคลุก ${shW.toFixed(2)} ม.`:`ผิวหยาบไม้กวาดขวางถนน`, `ร่องกันลื่นลึก ≤ 2 มม.`, false, 3.4)}
+    ${cadCallout(111, 37, 134, 93, 140, shW>0?`ไหล่ทาง${_cpShLbl} ${shW.toFixed(2)} ม.`:`ผิวหยาบไม้กวาดขวางถนน`, `ร่องกันลื่นลึก ≤ 2 มม.`, false, 3.4)}
 
     <text x="92" y="106.5" text-anchor="middle" font-size="4.6" font-weight="700" text-decoration="underline" fill="#000">รูปแปลนผิวจราจรคอนกรีตเสริมเหล็ก (PLAN VIEW · ไม่กำหนดมาตราส่วน)</text>
   </svg>`;
@@ -10115,7 +10777,7 @@ function buildConcreteJointsSheetSVG(st) {
 function buildAsphaltMarkingPlanSVG(st) {
   const mk = window.LAST_MARKING_DETAIL || { mkLineW: 0.10, mkEdgeSides: 2, mkCenterLabel: 'เส้นประมาตรฐาน' };
   const cType = getStr('mkCenterType', 'dash_3_9');
-  const shW = Math.max(0, st.shW || 0);
+  const _apShM = getStr('shoulderMode', 'base_comp_15'), shW = (_apShM === 'none') ? 0 : Math.max(0, st.shW || 0), _apShLbl = (_apShM === 'later_comp_16' || _apShM === 'later_nocomp') ? 'ลูกรัง' : 'หินคลุก';
   const dashTxt = cType === 'dash_1_3' ? 'ในเขตชุมชน: ทึบ 1.00 ม. / เว้น 3.00 ม.' : (cType === 'dash_3_6' ? 'ทึบ 3.00 ม. / เว้น 6.00 ม.' : (cType === 'dash_3_9' ? 'ทึบ 3.00 ม. / เว้น 9.00 ม.' : (cType === 'solid_2' ? 'เส้นทึบคู่ (ห้ามแซง)' : (cType === 'solid_1' ? 'เส้นทึบเดี่ยว (ห้ามแซง)' : 'ไม่มีเส้นแบ่งกลาง'))));
 
   let slopeHach = '';
@@ -10197,7 +10859,7 @@ function buildAsphaltMarkingPlanSVG(st) {
     <!-- Crisp CAD Callouts -->
     ${cadCallout(64, 31.6, 72, 11.5, 78, `เส้นขอบทางสีขาวทึบ (${mk.mkEdgeSides} ข้าง)`, `กว้าง ${mk.mkLineW.toFixed(2)} ม. สีเทอร์โมพลาสติก มอก.542`, false, 3.45)}
     ${cadCallout(96, 47.4, 102, 86, 108, `เส้นแบ่งทิศทางสีเหลือง (${dashTxt})`, `กว้าง ${mk.mkLineW.toFixed(2)} ม. หนา ≥ 3 มม. ผสมลูกแก้ว`, false, 3.45)}
-    ${cadCallout(50, shW>0?66.5:61, 44, 86, 16, shW>0?`ไหล่ทางข้างละ ${shW.toFixed(2)} ม.`:`ขอบผิวทางลาดยาง`, `เส้นทึบก่อนทางแยก ≥ 24.00 ม.`, true, 3.45)}
+    ${cadCallout(50, shW>0?66.5:61, 44, 86, 16, shW>0?`ไหล่ทาง${_apShLbl}ข้างละ ${shW.toFixed(2)} ม.`:`ขอบผิวทางลาดยาง`, `เส้นทึบก่อนทางแยก ≥ 24.00 ม.`, true, 3.45)}
 
     <text x="92" y="106.5" text-anchor="middle" font-size="4.5" font-weight="700" text-decoration="underline" fill="#000">รูปแปลนและเครื่องหมายจราจรบนผิวทางลาดยาง (PLAN VIEW · ไม่กำหนดมาตราส่วน)</text>
   </svg>`;
@@ -10851,6 +11513,31 @@ function renderA3Drawings() {
   let planSvg3 = '';
   let fullSpecHtml3 = '';
   const mk = window.LAST_MARKING_DETAIL;
+  const _shMode3 = getStr('shoulderMode', 'base_comp_15');
+  const _shMat3 = (_shMode3 === 'later_comp_16' || _shMode3 === 'later_nocomp') ? 'ลูกรัง' : 'หินคลุก';
+  const _effShW3 = (CURRENT_ROAD_TYPE === 'crushed' || CURRENT_ROAD_TYPE === 'earth' || _shMode3 === 'none') ? 0 : Math.max(0, st.shW || 0);
+  const _gp3 = getGradePrepSpec();
+  const _gradeNone3 = _gp3.isNone;
+  const _sandNone3 = getStr('sandMode', 'comp_13') === 'none';
+  const _subNone3 = getStr('subbaseMode', 'comp_16') === 'none';
+  const _baseNone3 = getStr('baseMode', 'blend_comp_15') === 'none';
+  const _soilNone3 = getStr('soilMode', 'comp_16') === 'none';
+  const _sgT3 = getNum('subgradeCompT', 0.15);
+  const _demoArea3 = getNum('demoConcArea', 0);
+
+  // Active drainage summary clause if any drainage item > 0
+  const _drainParts3 = [];
+  [['0.30','pipe30Len'],['0.40','pipe40Len'],['0.60','pipe60Len'],['0.80','pipe80Len'],['1.00','pipe100Len']].forEach(([d,id]) => {
+    const v = getNum(id, 0);
+    if (v > 0) _drainParts3.push(`ท่อ คสล. ชั้น 3 Ø ${d} ม. ยาว ${fmt(v,0)} ม.`);
+  });
+  if (getNum('uditchLen', 0) > 0) _drainParts3.push(`รางระบายน้ำ คสล. ตัวยู (${getStr('uditchSize','0.30x0.40')} ม.) ยาว ${fmt(getNum('uditchLen',0),0)} ม.`);
+  if (getNum('vditchLen', 0) > 0) _drainParts3.push(`รางระบายน้ำ คสล. ตัววี ยาว ${fmt(getNum('vditchLen',0),0)} ม.`);
+  const _mhTot3 = getNum('mh3040Qty',0)+getNum('mh60Qty',0)+getNum('mh80Qty',0)+getNum('mh100Qty',0)+getNum('mh120Qty',0);
+  if (_mhTot3 > 0) _drainParts3.push(`บ่อพัก คสล. (DS-402) รวม ${_mhTot3} แห่ง`);
+  if ((st.bcQty || 0) > 0) _drainParts3.push(`ท่อลอดเหลี่ยม คสล. ${st.bcQty} แห่ง`);
+  const _drainLi3 = _drainParts3.length > 0 ? `<li><strong>งานระบายน้ำและโครงสร้าง:</strong> ${_drainParts3.join(', ')}</li>` : '';
+  const _demoLi3 = _demoArea3 > 0 ? `<li><strong>งานรื้อผิวทาง คสล. เดิม:</strong> รื้อถอนผิวทางคอนกรีตเดิมพื้นที่ ${fmt(_demoArea3)} ตร.ม. หนา ${getNum('demoConcT',0.15).toFixed(2)} ม. และขนเศษวัสดุออกจากพื้นที่</li>` : '';
 
   if (CURRENT_ROAD_TYPE === 'concrete') {
     const cSpec = CONC_SPECS[getStr('concGrade', 'c3')] || CONC_SPECS.c3;
@@ -10858,51 +11545,79 @@ function renderA3Drawings() {
     const steelFull = getSelectedSteelLabel(false);
     const isWM = getStr('steelType', 'WIRE MESH') === 'WIRE MESH';
     const strengthClause = getConcreteStrengthSpecClause(cSpec, ageRule);
+    const effSandT3 = _sandNone3 ? 0 : (st.sandT || 0);
+    const cBaseT3 = _baseNone3 ? 0 : getNum('concBaseT', 0);
+    const cSubT3 = _subNone3 ? 0 : getNum('concSubbaseT', 0);
+    const cSoilV3 = _soilNone3 ? 0 : getNum('concSoilVol', 0);
+    const extraLayers3 = [];
+    if (cSoilV3 > 0) extraLayers3.push(`ดินถมเสริมคันทาง ${fmt(cSoilV3)} ลบ.ม.`);
+    if (cSubT3 > 0) extraLayers3.push(`รองพื้นทางลูกรังหนา ${cSubT3.toFixed(2)} ม. (CBR ≥ 25%)`);
+    if (cBaseT3 > 0) extraLayers3.push(`พื้นทางหินคลุกหนา ${cBaseT3.toFixed(2)} ม. (CBR ≥ 80%)`);
+    const mkAreaC = st.acMarkingArea || 0;
+
     planSvg3 = buildConcretePlanSVG(st);
     fullSpecHtml3 = `
       <div class="a3-sheet-box-title">รายการประกอบแบบก่อสร้างถนน คสล. (${stdRef})</div>
-      <ol class="a3-spec-list" style="font-size:10.8pt;line-height:1.21;">
+      <ol class="a3-spec-list" style="font-size:10.6pt;line-height:1.19;">
         <li>การก่อสร้างถนน คสล. ให้เป็นไปตามมาตรฐานกรมทางหลวงชนบท (มทช.) / กรมทางหลวง (ทล.) เฉพาะส่วนที่เกี่ยวข้อง</li>
+        ${_demoLi3}
         <li><strong>คอนกรีตและกำลังอัด:</strong> ชนิด ${cSpec.label} หนา ${(st.T||0.15).toFixed(2)} ม. ค่ายุบตัว (Slump) ≤ 10 ซม. โดย${strengthClause}</li>
         <li><strong>เหล็กเสริม:</strong> ใช้ ${steelFull}${isWM ? ' (มอก.737-2549, Minimum Yield Strength ≥ 5,500 กก./ตร.ซม., ทาบต่อ ≥ 1 ช่วงตะแกรง + 5 ซม.)' : ''} วางต่ำกว่าผิวบน 5 ซม.</li>
         <li><strong>EXPANSION JOINT:</strong> ทุกระยะ ${getNum('expSpace',100)} ม. Dowel RB${getStr('dowelDia','19')} ยาว 0.50 ม. @0.50 ม. + Cap + <strong>กระดาษชานอ้อยชุบยางมะตอย มอก.1041 หนา 25 มม.</strong></li>
-        <li><strong>CONTRACTION JOINT:</strong> ทุกระยะ ${getNum('contSpace',10)} ม. เซาะร่อง 10×37.5 มม. Dowel RB${getStr('dowelDia','19')} ทาจาระบีครึ่งท่อน</li>
-        ${getStr('hasLongJoint','มี')==='มี' ? `<li><strong>LONGITUDINAL JOINT:</strong> แบ่งครึ่งผิวจราจร ใช้เหล็กข้ออ้อย Tie Bar DB${getStr('tieDia','12')} ยาว 0.50 ม. @0.50 ม.</li>` : ''}
+        <li><strong>CONTRACTION JOINT:</strong> ทุกระยะ ${getNum('contSpace',10)} ม. เซาะร่อง 10×37.5 มม. Dowel RB${getStr('dowelDia','19')} ทาจาระบีครึ่งท่อน${getStr('hasLongJoint','มี')==='มี' ? ` | <strong>LONGITUDINAL JOINT:</strong> Tie Bar DB${getStr('tieDia','12')} ยาว 0.50 ม. @0.50 ม.` : ''}</li>
         <li><strong>วัสดุยาแนวรอยต่อ:</strong> ชนิดยืดหยุ่นเทร้อน (Hot-Poured Elastic Joint Sealer) ตาม มอก.479</li>
-        <li><strong>รองพื้นและแผ่นพลาสติก:</strong> ทรายหยาบบดอัดหนา ${(st.sandT||0.05).toFixed(2)} ม. แผ่นพลาสติกกันน้ำกว้าง 1.20 ม. หนา ≥ 0.07 มม. (อปท./ทช.) หรือ ≥ 0.30 มม. (ทล.)</li>
-        <li><strong>ผิวหยาบและการบ่ม:</strong> ลากไม้กวาดแปรงลวดให้ร่องลึก ≤ 2 มม. พ่นน้ำยาบ่มคอนกรีตหลังเท 2–3 ชม. 2 เที่ยว หรือบ่มน้ำชุ่มต่อเนื่องไม่น้อยกว่า 7 วัน</li>
-        <li><strong>ไหล่ทางและพื้นทางเดิม:</strong> ไหล่ทางหินคลุกข้างละ ${st.shW.toFixed(2)} ม. พื้นทางเดิมบดอัดแน่น ≥ 95% Standard Proctor</li>
+        ${effSandT3 > 0 ? `<li><strong>ทรายรองพื้นและแผ่นพลาสติก:</strong> ทรายหยาบหนา ${effSandT3.toFixed(2)} ม. + แผ่นพลาสติกกันน้ำกว้าง 1.20 ม. หนา ≥ 0.07 มม.</li>` : ''}
+        ${extraLayers3.length > 0 ? `<li><strong>ชั้นโครงสร้างใต้ผิวทาง:</strong> ${extraLayers3.join(', ')} บดอัดแน่น ≥ 95% Modified Proctor</li>` : ''}
+        <li><strong>ผิวหยาบและการบ่ม:</strong> ลากไม้กวาดแปรงลวดให้ร่องลึก ≤ 2 มม. พ่นน้ำยาบ่มคอนกรีตหลังเท 2–3 ชม. หรือบ่มน้ำชุ่มต่อเนื่องไม่น้อยกว่า 7 วัน</li>
+        ${(_effShW3 > 0 || !_gradeNone3 || _sgT3 > 0) ? `<li><strong>${_effShW3 > 0 ? 'ไหล่ทางและคันทางเดิม' : 'งานคันทางเดิม'}:</strong> ${_effShW3 > 0 ? `ไหล่ทาง${_shMat3}ข้างละ ${_effShW3.toFixed(2)} ม.` : ''}${(!_gradeNone3 || _sgT3 > 0) ? `${_effShW3 > 0 ? ' · ' : ''}${_gradeNone3 ? '' : _gp3.specText}${_sgT3 > 0 ? ((_gradeNone3 ? '' : ' และ') + 'บดอัดคันทางเดิม (' + _sgT3.toFixed(2) + ' ม.) ≥ 95% Std. Proctor') : ''}` : ''}</li>` : ''}
+        ${mkAreaC > 0 ? `<li><strong>งานตีเส้นจราจร:</strong> สีเทอร์โมพลาสติกสะท้อนแสง (มอก.542) พื้นที่รวม ${fmt(mkAreaC)} ตร.ม.</li>` : ''}
+        ${_drainLi3}
         <li><strong>งานทดสอบวัสดุและควบคุมคุณภาพ:</strong> ${getMaterialTestsA3Clause()}</li>
         <li>มิติต่างๆ ที่แสดงในแบบมีหน่วยเป็นเมตร ยกเว้นจะระบุไว้เป็นอย่างอื่น</li>
       </ol>`;
   } else if (CURRENT_ROAD_TYPE === 'asphalt') {
+    const aBaseT3 = _baseNone3 ? 0 : (st.acBaseT || 0);
+    const aSubT3 = _subNone3 ? 0 : (st.acSubbaseT || 0);
+    const aSCT3 = st.acSoilCemT || 0;
+    const aLayerParts = [];
+    if (aBaseT3 > 0) aLayerParts.push(`พื้นทางหินคลุก CBR ≥ 80% หนา ${aBaseT3.toFixed(2)} ม.`);
+    if (aSCT3 > 0) aLayerParts.push(`พื้นทางลูกรังผสมซีเมนต์ 5% หนา ${aSCT3.toFixed(2)} ม.`);
+    if (aSubT3 > 0) aLayerParts.push(`รองพื้นทางลูกรัง CBR ≥ 25% หนา ${aSubT3.toFixed(2)} ม.`);
+    if ((st.acRecycleArea || 0) > 0) aLayerParts.push(`Pavement In-Place Recycling ${fmt(st.acRecycleArea)} ตร.ม.`);
     planSvg3 = buildAsphaltMarkingPlanSVG(st);
     fullSpecHtml3 = `
       <div class="a3-sheet-box-title">รายการประกอบแบบก่อสร้างถนนลาดยาง (${stdRef})</div>
-      <ol class="a3-spec-list">
-        <li><strong>เตรียมพื้นผิวเดิม:</strong> เกรดไถแต่งไหล่ทาง กวาดฝุ่น เศษดิน และหินหลุดลอยออก แล้วเป่าลมทำความสะอาด</li>
-        <li><strong>งาน ${st.acCoatType==='tack'?'TACK COAT (มทช.227)':'PRIME COAT (มทช.225)'}:</strong> ใช้ยาง ${(st.acCoatMatKey||'CSS-1').toUpperCase()} อัตรา ${(st.acCoatRate||1.0).toFixed(2)} ลิตร/ตร.ม. ทิ้งไว้ 10–18 ชม.</li>
-        <li><strong>อุณหภูมิการราดยาง:</strong> RC-70 (60–100°C), RC-250 (80–110°C), CSS-1 / CRS-2 ใช้อุณหภูมิปกติ</li>
+      <ol class="a3-spec-list" style="font-size:10.8pt;line-height:1.21;">
+        ${_demoLi3}
+        ${!_gradeNone3 ? `<li><strong>เตรียมคันทาง/พื้นผิวเดิม:</strong> ${_gp3.specText} กวาดฝุ่น เศษดิน และหินหลุดลอยออก แล้วเป่าลมทำความสะอาด</li>` : ''}
+        <li><strong>งาน ${st.acCoatType==='tack'?'TACK COAT (มทช.227)':'PRIME COAT (มทช.225)'}:</strong> ใช้ยาง ${(st.acCoatMatKey||'CSS-1').toUpperCase()} อัตรา ${(st.acCoatRate||1.0).toFixed(2)} ลิตร/ตร.ม.</li>
         <li><strong>ผิวจราจรลาดยาง:</strong> ${st.acSurfaceType==='AC' ? 'แอสฟัลท์ติกคอนกรีต (มทช.230-2562) AC 60/70 หนา '+(st.acThickCm||5).toFixed(1)+' ซม.' : 'ผิวทางลาดยางแบบ '+st.acSurfaceType} บดทับแน่นตามมาตรฐาน</li>
-        <li><strong>โครงสร้างชั้นทาง:</strong> ${st.acBaseT>0 ? 'หินคลุก CBR≥80% หนา '+st.acBaseT.toFixed(2)+' ม. ' : ''}${st.acSubbaseT>0 ? 'ลูกรัง CBR≥25% หนา '+st.acSubbaseT.toFixed(2)+' ม. ' : ''}${st.acSoilCemT>0 ? 'Soil-Cement 5% หนา '+st.acSoilCemT.toFixed(2)+' ม.' : 'เสริมผิวบนพื้นทางเดิม'}</li>
-        <li><strong>การปิดการจราจร:</strong> ปิดกั้นห้ามรถวิ่งผ่านตลอดช่วงทำ Prime/Tack Coat จนกว่าจะปูลาดและบดทับแล้วเสร็จ</li>
-        <li><strong>สีตีเส้นจราจร (มอก.542):</strong> สีเทอร์โมพลาสติกสะท้อนแสงหนา ≥ 3 มม. ผสมลูกแก้วสะท้อนแสง</li>
-        <li><strong>เส้นแบ่งกลางและขอบทาง:</strong> เส้นแบ่งกลางสีเหลืองกว้าง ${(mk?mk.mkLineW:0.10).toFixed(2)} ม. (${mk?mk.mkCenterLabel:'-'}) ขอบทางสีขาว ${(mk?mk.mkEdgeSides:2)} ข้าง</li>
+        <li><strong>โครงสร้างชั้นทาง:</strong> ${aLayerParts.length > 0 ? aLayerParts.join(', ') + ' บดอัดแน่น ≥ 95% Mod. Proctor' : 'ปูเสริมผิวบนพื้นทางเดิม'}</li>
+        ${_effShW3 > 0 ? `<li><strong>งานไหล่ทาง:</strong> ไหล่ทาง${_shMat3}กว้างข้างละ ${_effShW3.toFixed(2)} ม.</li>` : ((st.acShoulderSqm||0) > 0 ? `<li><strong>งานไหล่ทางลาดยาง AC:</strong> พื้นที่ ${fmt(st.acShoulderSqm)} ตร.ม.</li>` : '')}
+        ${(st.acMarkingArea || 0) > 0 ? `<li><strong>งานตีเส้นจราจร (มอก.542):</strong> สีเทอร์โมพลาสติกหนา ≥ 3 มม. เส้นแบ่งกลางกว้าง ${(mk?mk.mkLineW:0.10).toFixed(2)} ม. (${mk?mk.mkCenterLabel:'-'}) ขอบทาง ${(mk?mk.mkEdgeSides:2)} ข้าง (รวม ${fmt(st.acMarkingArea)} ตร.ม.)</li>` : ''}
+        ${_drainLi3}
         <li><strong>งานทดสอบวัสดุและควบคุมคุณภาพ:</strong> ${getMaterialTestsA3Clause()}</li>
         <li>มิติต่างๆ ที่แสดงในแบบมีหน่วยเป็นเมตร ยกเว้นจะระบุไว้เป็นอย่างอื่น</li>
       </ol>`;
   } else {
+    const isCr = CURRENT_ROAD_TYPE === 'crushed';
+    const eClearNone3 = getStr('earthClearType', 'light') === 'none';
+    const fillH3 = _soilNone3 ? 0 : (isCr ? (st.crFillH || 0) : (st.earthFillH || 0));
+    const laterT3 = _subNone3 ? 0 : (isCr ? (st.crSubbaseT || 0) : (st.earthLaterT || 0));
+    const crBaseT3 = (isCr && !_baseNone3) ? (st.crBaseT || 0) : 0;
+    const slope3 = isCr ? 1.5 : (st.earthSlope || 1.5);
     planSvg3 = buildUnpavedPlanSVG(st);
     fullSpecHtml3 = `
       <div class="a3-sheet-box-title">รายการประกอบแบบก่อสร้าง${ROAD_TYPE_META[CURRENT_ROAD_TYPE].label} (${stdRef})</div>
-      <ol class="a3-spec-list">
-        <li><strong>ปริมาณงานก่อสร้าง:</strong> ${qtyText}</li>
-        <li><strong>งานเตรียมคันทางเดิม:</strong> ถางป่าขุดตอ เกรดปรับเกลี่ยแต่งคันทางเดิมและบดอัดแน่น ≥ 95% Standard Proctor</li>
-        <li><strong>งานดินถมคันทาง:</strong> ดินถม CBR > 4% ถมบดอัดเป็นชั้นหนาไม่เกิน 20 ซม. ความแน่น ≥ 95% Standard Proctor</li>
-        <li><strong>งานรองพื้นทาง/ผิวทางลูกรัง:</strong> ลูกรัง CBR ≥ 25% พรมน้ำผสมและบดอัดแน่น ≥ 95% Modified Proctor</li>
-        <li><strong>งานผิวจราจรหินคลุก:</strong> หินคลุก CBR ≥ 80% ความหนาตามแบบ บดอัดแน่น ≥ 95% Modified Proctor หลังเต่า 4%</li>
-        <li>หากผู้รับจ้างทำงานไม่ครบตามเนื้องานของสัญญา ผู้รับจ้างยินยอมให้ผู้ว่าจ้างหักเงินตามส่วนที่ขาดหายไป</li>
-        <li>สิ่งใดที่ไม่ปรากฏในแบบแต่เป็นงานที่ต้องดำเนินการให้เสร็จสมบูรณ์ตามหลักวิชาการ ผู้รับจ้างต้องดำเนินการโดยปราศจากข้อแม้</li>
+      <ol class="a3-spec-list" style="font-size:10.8pt;line-height:1.22;">
+        <li><strong>ปริมาณงานก่อสร้าง:</strong> ${qtyText} (ไม่มีไหล่ทาง · หลังเต่า 4%)</li>
+        ${_demoLi3}
+        ${(!isCr && !eClearNone3) ? `<li><strong>งานถางป่าขุดตอ:</strong> เปิดหน้าดินและถางป่าขุดตอตามแนวสายทางตลอดโครงการ</li>` : ''}
+        ${(!_gradeNone3 || _sgT3 > 0) ? `<li><strong>งานเตรียมคันทางเดิม:</strong> ${_gradeNone3 ? '' : _gp3.specText}${_sgT3 > 0 ? ((_gradeNone3 ? '' : ' และ') + 'บดอัดคันทางเดิม (' + _sgT3.toFixed(2) + ' ม.) ≥ 95% Standard Proctor') : ''}</li>` : ''}
+        ${fillH3 > 0 ? `<li><strong>งานดินถมคันทาง:</strong> ดินถม CBR ≥ 4% สูงเฉลี่ย ${fillH3.toFixed(2)} ม. (Slope 1:${slope3.toFixed(1)}) ถมบดอัดเป็นชั้น ≤ 20 ซม. ≥ 95% Standard Proctor</li>` : ''}
+        ${laterT3 > 0 ? `<li><strong>งาน${isCr ? 'รองพื้นทางลูกรัง' : 'ผิวจราจรลูกรัง'}:</strong> ลูกรัง CBR ≥ 25% หนา ${laterT3.toFixed(2)} ม. พรมน้ำผสมและบดอัดแน่น ≥ 95% Modified Proctor</li>` : ''}
+        ${crBaseT3 > 0 ? `<li><strong>งานผิวจราจรหินคลุก:</strong> หินคลุก CBR ≥ 80% หนา ${crBaseT3.toFixed(2)} ม. บดอัดแน่น ≥ 95% Modified Proctor หลังเต่า 4%</li>` : ''}
+        ${_drainLi3}
         <li><strong>งานทดสอบวัสดุและควบคุมคุณภาพ:</strong> ${getMaterialTestsA3Clause()}</li>
         <li>มิติต่างๆ ที่แสดงในแบบมีหน่วยเป็นเมตร ยกเว้นระบุเป็นอย่างอื่น</li>
       </ol>`;
@@ -10968,6 +11683,56 @@ function renderA3Drawings() {
         </table>
       </div>`;
   } else if (CURRENT_ROAD_TYPE === 'asphalt') {
+    const _mkInfo4 = st.markingInfo || {};
+    const _mkArea4 = _mkInfo4.totalSqm || 0;
+    const _mkLW4 = parseFloat(getStr('mkLineWidth', '0.10')) || 0.10;
+    const _mkEdge4 = parseInt(getStr('mkEdgeSides', '2'), 10) || 0;
+    const _mkCenter4 = getStr('mkCenterType', 'dash_3_9');
+    const _mkPaint4 = getStr('mkPaintType', 'thermo');
+    const _mkStop4 = getNum('mkStopCount', 0);
+    const _tfGuide4 = getNum('tfGuidePost', 0);
+    const _tfStud4 = getNum('tfRoadStud', 0);
+    const _tfGuard4 = getNum('tfGuardRail', 0);
+    const _tfSign4 = getNum('tfSignStd', 0);
+    const _tfRumble4 = getNum('tfRumble', 0);
+    const _tfCross4 = getNum('tfCrosswalk', 0);
+    const _tfFlash4 = getNum('tfFlashLight', 0);
+
+    const _acSafetyRows = [];
+    if (_mkArea4 > 0) {
+      if (_mkPaint4 === 'spray') {
+        _acSafetyRows.push(`<tr><td><strong>สีตีเส้นจราจรชนิดพ่น / ทา</strong></td><td>สีจราจรมาตรฐาน พื้นที่รวม ${fmt(_mkArea4)} ตร.ม.</td></tr>`);
+      } else {
+        _acSafetyRows.push(`<tr><td><strong>สีตีเส้นจราจรเทอร์โมพลาสติก</strong></td><td>มอก.542 หนาไม่น้อยกว่า 3 มม. ผสมลูกแก้วสะท้อนแสง (รวม ${fmt(_mkArea4)} ตร.ม.)</td></tr>`);
+      }
+      if (_mkCenter4 !== 'none') {
+        const _cDescMap = {
+          dash_1_3: `กว้าง ${_mkLW4.toFixed(2)} ม. เส้นประเขตชุมชน อปท. (ทึบ 1.00 ม. เว้น 3.00 ม.)`,
+          dash_3_9: `กว้าง ${_mkLW4.toFixed(2)} ม. เส้นประมาตรฐาน (ทึบ 3.00 ม. เว้น 9.00 ม.)`,
+          dash_3_6: `กว้าง ${_mkLW4.toFixed(2)} ม. เส้นประ (ทึบ 3.00 ม. เว้น 6.00 ม.)`,
+          solid_1:  `กว้าง ${_mkLW4.toFixed(2)} ม. เส้นทึบเดี่ยวตลอดแนวห้ามแซง`,
+          solid_2:  `กว้าง ${_mkLW4.toFixed(2)} ม. เส้นทึบคู่ตลอดแนวห้ามแซง`
+        };
+        _acSafetyRows.push(`<tr><td><strong>เส้นแบ่งทิศทางสีเหลือง</strong></td><td>${_cDescMap[_mkCenter4] || `กว้าง ${_mkLW4.toFixed(2)} ม.`}</td></tr>`);
+      }
+      if (_mkEdge4 > 0) {
+        _acSafetyRows.push(`<tr><td><strong>เส้นขอบทางสีขาวทึบ</strong></td><td>กว้าง ${_mkLW4.toFixed(2)} ม. ตีเส้นทึบตลอดแนวผิวจราจร (${_mkEdge4} ข้าง)</td></tr>`);
+      }
+      if (_mkStop4 > 0) {
+        _acSafetyRows.push(`<tr><td><strong>เส้นหยุด (Stop Line)</strong></td><td>สีขาวทึบ กว้าง 0.30 ม. จำนวน ${_mkStop4} จุด</td></tr>`);
+      }
+    }
+    if (_tfGuide4 > 0)  _acSafetyRows.push(`<tr><td><strong>หลักนำโค้ง คสล. (${_tfGuide4} หลัก)</strong></td><td>ทาสีขาว-ดำ พร้อมติดแผ่นสะท้อนแสง 2 ด้าน ตามแบบ ทช.</td></tr>`);
+    if (_tfStud4 > 0)   _acSafetyRows.push(`<tr><td><strong>ปุ่มสะท้อนแสง 2 หน้า (${_tfStud4} ชุด)</strong></td><td>ติดตั้งด้วยกาวอีพ็อกซี่ตามแนวเส้นแบ่งกลางและทางโค้ง</td></tr>`);
+    if (_tfSign4 > 0)   _acSafetyRows.push(`<tr><td><strong>ป้ายจราจรมาตรฐาน (${_tfSign4} ชุด)</strong></td><td>แผ่นสะท้อนแสง High Intensity เสาเหล็กอาบสังกะสีฐานราก คสล.</td></tr>`);
+    if (_tfGuard4 > 0)  _acSafetyRows.push(`<tr><td><strong>ราวกันอันตราย Guard Rail (${_tfGuard4} ม.)</strong></td><td>แผ่นเหล็กลูกฟูกอาบสังกะสีพร้อมเสาและเป้าสะท้อนแสงตามแบบ ทช.</td></tr>`);
+    if (_tfRumble4 > 0) _acSafetyRows.push(`<tr><td><strong>แถบชะลอความเร็ว (${_tfRumble4} แห่ง)</strong></td><td>สีเทอร์โมพลาสติกนูน (Rumble Strips) ตามมาตรฐานกรมทางหลวงชนบท</td></tr>`);
+    if (_tfCross4 > 0)  _acSafetyRows.push(`<tr><td><strong>งานทางม้าลาย (${_tfCross4} แห่ง)</strong></td><td>สีเทอร์โมพลาสติกสะท้อนแสงตามมาตรฐานความปลอดภัย</td></tr>`);
+    if (_tfFlash4 > 0)  _acSafetyRows.push(`<tr><td><strong>ไฟกะพริบเตือนโซลาร์เซลล์ (${_tfFlash4} ชุด)</strong></td><td>เสาเหล็กอาบสังกะสีพร้อมชุดแผงโซลาร์เซลล์และโคมไฟ LED</td></tr>`);
+    if (_acSafetyRows.length === 0) {
+      _acSafetyRows.push(`<tr class="a3-blank-row"><td></td><td></td></tr><tr class="a3-blank-row"><td></td><td></td></tr><tr class="a3-blank-row"><td></td><td></td></tr>`);
+    }
+
     sheet4Inner = `
       <div class="a3-detail-grid-2" style="grid-template-rows:1fr;">
         <div class="a3-detail-cell" style="align-items:stretch;">
@@ -10978,9 +11743,9 @@ function renderA3Drawings() {
               <tbody>
                 <tr><td><strong>ผิวจราจร (${st.acSurfaceType})</strong></td><td class="center">${st.acSurfaceType==='AC'?(st.acThickCm||5).toFixed(1)+' ซม.':'ตามแบบ'}</td><td>มทช.230-2562 / ยาง AC 60-70</td></tr>
                 <tr><td><strong>${st.acCoatType==='tack'?'Tack Coat':'Prime Coat'}</strong></td><td class="center">${(st.acCoatRate||1).toFixed(2)} ลิตร/ตร.ม.</td><td>ยาง ${(st.acCoatMatKey||'CSS-1').toUpperCase()} (${st.acCoatType==='tack'?'มทช.227':'มทช.225'})</td></tr>
-                <tr><td><strong>พื้นทางหินคลุก (Base)</strong></td><td class="center">${st.acBaseT>0?st.acBaseT.toFixed(2)+' ม.':'-'}</td><td>CBR ≥ 80%, ≥ 95% Modified Proctor</td></tr>
-                <tr><td><strong>พื้นทางผสมซีเมนต์ 5%</strong></td><td class="center">${st.acSoilCemT>0?st.acSoilCemT.toFixed(2)+' ม.':'-'}</td><td>UCS 7 วัน ≥ 17.5 ksc</td></tr>
-                <tr><td><strong>รองพื้นทางลูกรัง (Subbase)</strong></td><td class="center">${st.acSubbaseT>0?st.acSubbaseT.toFixed(2)+' ม.':'-'}</td><td>CBR ≥ 25%, ≥ 95% Modified Proctor</td></tr>
+                ${(!_baseNone3 && st.acBaseT > 0) ? `<tr><td><strong>พื้นทางหินคลุก (Base)</strong></td><td class="center">${st.acBaseT.toFixed(2)} ม.</td><td>CBR ≥ 80%, ≥ 95% Modified Proctor</td></tr>` : ''}
+                ${(st.acSoilCemT > 0) ? `<tr><td><strong>พื้นทางผสมซีเมนต์ 5%</strong></td><td class="center">${st.acSoilCemT.toFixed(2)} ม.</td><td>UCS 7 วัน ≥ 17.5 ksc</td></tr>` : ''}
+                ${(!_subNone3 && st.acSubbaseT > 0) ? `<tr><td><strong>รองพื้นทางลูกรัง (Subbase)</strong></td><td class="center">${st.acSubbaseT.toFixed(2)} ม.</td><td>CBR ≥ 25%, ≥ 95% Modified Proctor</td></tr>` : ''}
               </tbody>
             </table>
             <div style="font-size:13pt;margin-top:4mm;line-height:1.45;">
@@ -11000,12 +11765,7 @@ function renderA3Drawings() {
             <table class="a3-mini-tbl">
               <thead><tr><th style="width:36%;">รายการมาตรฐาน</th><th style="width:64%;">รายละเอียดข้อกำหนดทางเทคนิค</th></tr></thead>
               <tbody>
-                <tr><td><strong>สีตีเส้นจราจรเทอร์โมพลาสติก</strong></td><td>มอก.542 หนาไม่น้อยกว่า 3 มม. ผสมลูกแก้วสะท้อนแสง</td></tr>
-                <tr><td><strong>เส้นแบ่งทิศทางสีเหลือง</strong></td><td>กว้าง 0.10 ม. เส้นประ (ทึบ 3 ม. เว้น 9 ม. หรือ 6 ม.) / เส้นทึบ ≥ 24 ม.</td></tr>
-                <tr><td><strong>เส้นขอบทางสีขาวทึบ</strong></td><td>กว้าง 0.10 ม. ตีเส้นทึบตลอดแนวผิวจราจรทั้ง 2 ข้าง</td></tr>
-                <tr><td><strong>หลักนำโค้ง คสล.</strong></td><td>ทาสีขาว-ดำ พร้อมติดแผ่นสะท้อนแสง 2 ด้าน ตามแบบ ทช.</td></tr>
-                <tr><td><strong>ปุ่มสะท้อนแสง 2 หน้า</strong></td><td>ติดตั้งด้วยกาวอีพ็อกซี่ตามแนวเส้นแบ่งกลางและทางโค้ง</td></tr>
-                <tr><td><strong>ป้ายจราจร / Guard Rail</strong></td><td>แผ่นสะท้อนแสง High Intensity เสาเหล็กอาบสังกะสีฐานราก คสล.</td></tr>
+                ${_acSafetyRows.join('')}
               </tbody>
             </table>
           </div>
@@ -11013,6 +11773,16 @@ function renderA3Drawings() {
         </div>
       </div>`;
   } else {
+    const _unpRows4 = [];
+    const _unpBaseT4 = (CURRENT_ROAD_TYPE === 'crushed' && !_baseNone3) ? (st.crBaseT || 0) : 0;
+    const _unpSubT4  = !_subNone3 ? (CURRENT_ROAD_TYPE === 'crushed' ? (st.crSubbaseT || 0) : (st.earthLaterT || 0)) : 0;
+    const _unpFillH4 = !_soilNone3 ? (CURRENT_ROAD_TYPE === 'crushed' ? (st.crFillH || 0) : (st.earthFillH || 0)) : 0;
+    if (_unpBaseT4 > 0) _unpRows4.push(`<tr><td><strong>ผิวจราจรหินคลุก</strong></td><td class="center">${_unpBaseT4.toFixed(2)} ม.</td><td class="center">≥ 80%</td><td class="center">≥ 95% Modified Proctor</td></tr>`);
+    if (_unpSubT4 > 0)  _unpRows4.push(`<tr><td><strong>${CURRENT_ROAD_TYPE==='crushed'?'รองพื้นทางลูกรัง':'ผิวจราจรลูกรัง'}</strong></td><td class="center">${_unpSubT4.toFixed(2)} ม.</td><td class="center">≥ 25%</td><td class="center">≥ 95% Modified Proctor</td></tr>`);
+    if (_unpFillH4 > 0) _unpRows4.push(`<tr><td><strong>ดินถมคันทาง (Embankment)</strong></td><td class="center">${_unpFillH4.toFixed(2)} ม.</td><td class="center">≥ 4%</td><td class="center">≥ 95% Standard Proctor</td></tr>`);
+    if (!_gradeNone3 || _sgT3 > 0) _unpRows4.push(`<tr><td><strong>คันทางเดิม (Subgrade)</strong></td><td class="center">${_gp3.isScarify ? _gp3.scarThickM.toFixed(2)+' ม.' : (_sgT3 > 0 ? _sgT3.toFixed(2)+' ม.' : 'ตามสภาพเดิม')}</td><td class="center">ตามสภาพเดิม</td><td class="center">≥ 95% Standard Proctor</td></tr>`);
+    if (_unpRows4.length === 0) _unpRows4.push(`<tr class="a3-blank-row"><td></td><td></td><td></td><td></td></tr><tr class="a3-blank-row"><td></td><td></td><td></td><td></td></tr><tr class="a3-blank-row"><td></td><td></td><td></td><td></td></tr>`);
+
     sheet4Inner = `
       <div class="a3-detail-grid-2" style="grid-template-rows:1fr;">
         <div class="a3-detail-cell" style="align-items:stretch;">
@@ -11021,10 +11791,7 @@ function renderA3Drawings() {
             <table class="a3-mini-tbl">
               <thead><tr><th>ชั้นโครงสร้าง</th><th>ความหนาในแบบ</th><th>ค่า CBR ขั้นต่ำ</th><th>เกณฑ์ความแน่น (Proctor)</th></tr></thead>
               <tbody>
-                <tr><td><strong>ผิวจราจรหินคลุก</strong></td><td class="center">${CURRENT_ROAD_TYPE==='crushed'?(st.crBaseT||0.15).toFixed(2)+' ม.':'-'}</td><td class="center">≥ 80%</td><td class="center">≥ 95% Modified Proctor</td></tr>
-                <tr><td><strong>รองพื้นทาง / ผิวทางลูกรัง</strong></td><td class="center">${(CURRENT_ROAD_TYPE==='crushed'?st.crSubbaseT:st.earthLaterT).toFixed(2)} ม.</td><td class="center">≥ 25%</td><td class="center">≥ 95% Modified Proctor</td></tr>
-                <tr><td><strong>ดินถมคันทาง (Embankment)</strong></td><td class="center">${(CURRENT_ROAD_TYPE==='crushed'?st.crFillH:st.earthFillH).toFixed(2)} ม.</td><td class="center">≥ 4%</td><td class="center">≥ 95% Standard Proctor</td></tr>
-                <tr><td><strong>คันทางเดิม (Subgrade)</strong></td><td class="center">0.15 ม.</td><td class="center">ตามสภาพเดิม</td><td class="center">≥ 95% Standard Proctor</td></tr>
+                ${_unpRows4.join('')}
               </tbody>
             </table>
           </div>
@@ -11035,7 +11802,6 @@ function renderA3Drawings() {
             <div class="a3-sheet-box-title">2. ข้อกำหนดการควบคุมงานก่อสร้างและการตรวจรับงาน</div>
             <ol class="a3-spec-list" style="font-size:13.5pt;line-height:1.5;">
               <li>การถมดินคันทางให้ถมเป็นชั้นๆ หนาชั้นละไม่เกิน 20 ซม. พรมน้ำให้ได้ความชื้นที่เหมาะสม (O.M.C.) แล้วบดทับด้วยรถบดสั่นสะเทือน</li>
-              <li>ความกว้าง ความหนา และความลาดเอียงหลังเต่า (4%) ต้องตรวจสอบทุกระยะ 25 เมตร</li>
               <li>จัดทำผลทดสอบความแน่นในสนาม Field Density Test (Sand Cone Method) อย่างน้อย 1 จุด ต่อ 100 เมตร หรือตามที่ช่างผู้ควบคุมงานกำหนด</li>
               <li>งานปรับเกลี่ยแต่งไหล่ทางและลาดข้างคันทาง (Side Slope 1:1.5) ต้องเรียบร้อยสม่ำเสมอไม่ขวางทางระบายน้ำ</li>
             </ol>
@@ -11249,14 +12015,8 @@ function renderA3Drawings() {
   const blankRowsApp2 = ['๑','๒','๓','๔','๕'].map(n =>
     `<tr class="a3-blank-row"><td class="center">${n}</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`
   ).join('');
-  const blankRowsApp3 = [
-    ['๑', 'เหล็กเส้น', 'ตัน'],
-    ['๒', 'เหล็กข้ออ้อย', 'ตัน'],
-    ['๓', 'เหล็กเส้นกลม', 'ตัน'],
-    ['๔', '', ''],
-    ['๕', '', '']
-  ].map(r =>
-    `<tr class="a3-blank-row"><td class="center">${r[0]}</td><td>${r[1]}</td><td class="center">${r[2]}</td><td></td><td></td><td></td></tr>`
+  const blankRowsApp3 = ['๑','๒','๓','๔','๕'].map(n =>
+    `<tr class="a3-blank-row"><td class="center">${n}</td><td></td><td class="center"></td><td></td><td></td><td></td></tr>`
   ).join('');
 
   const sheetAppendix = `
@@ -11338,7 +12098,7 @@ function renderA3Drawings() {
 }
 
 function applyA3PreviewZoom() {
-  const z = parseFloat(getStr('a3ZoomSel', '0.65')) || 0.65;
+  const z = parseFloat(getStr('a3ZoomSel', '1.00')) || 1.00;
   document.querySelectorAll('.a3-sheet').forEach(el => {
     el.style.transform = `scale(${z})`;
     const wrap = el.parentElement;
@@ -11400,6 +12160,12 @@ window.addEventListener('DOMContentLoaded', () => {
   try {
     const saved = localStorage.getItem('road_est_2569_v6_draft');
     if (saved) { applyData(JSON.parse(saved)); loadedDraft = true; }
+  } catch (e) {}
+  try {
+    if (localStorage.getItem('road_est_v61_layers_none_init') !== '1') {
+      resetAllLayersToNone(false);
+      localStorage.setItem('road_est_v61_layers_none_init', '1');
+    }
   } catch (e) {}
 
   if (!loadedDraft) {
