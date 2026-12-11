@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RoadEst 2569 Pro — ประมาณราคาถนน + แบบก่อสร้าง CAD A3 (ปรับสูตรคำนวณตรงตามหลักเกณฑ์กรมบัญชีกลาง พ.ศ. 2569 ครบถ้วน) v71</title>
+<title>RoadEst 2569 Pro — ประมาณราคาถนน + แบบก่อสร้าง CAD A3 (อัปเดตภาพเหล็กเสริมเปลี่ยนชัดเจนครบทุกแบบ: รูปตัด แปลน รอยต่อทั้ง 3 แบบ และภาพขยายเหล็กสด) v74</title>
 <style>
   :root {
     --base-font: 19px;
@@ -2850,7 +2850,7 @@
     <div class="section-title" style="margin-top:24px;">🌐 คู่มือการนำโปรแกรมนี้ขึ้นเว็บฟรี (GitHub Pages / Google Sites)</div>
     <div class="note-box" style="background:#f8fafc;border-color:#cbd5e1;">
       <strong>วิธีขึ้นเว็บผ่าน GitHub Pages (ใช้งานได้ทั้งคอมพิวเตอร์และ iPhone ฟรี 100%):</strong><br>
-      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v71.html</code> เป็น <strong><code>index.html</code></strong><br>
+      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v74.html</code> เป็น <strong><code>index.html</code></strong><br>
       2. เข้าเว็บ GitHub สร้าง Repository ใหม่ (เช่น <code>road-estimator-2569</code>) แล้วอัปโหลดไฟล์ <code>index.html</code> เข้าไป<br>
       3. ไปที่เมนู <strong>Settings → Pages → Branch: main → กด Save</strong> รอ 1 นาที จะได้ลิงก์เว็บใช้งานทันที (และสามารถนำลิงก์ไปฝังใน <strong>Google Sites</strong> ด้วยเมนู <em>Embed → By URL</em> ได้เช่นกัน)
     </div>
@@ -6289,7 +6289,7 @@ function recalcAll() {
     const concAgeRule = getStr('concAgeRule', 'early_ok');
     const concEngBox = document.getElementById('concEngSpecPreview');
     if (concEngBox) {
-      concEngBox.innerHTML = `<strong style="color:var(--primary);">📋 ข้อกำหนดกำลังอัดคอนกรีตตามหลักวิศวกรรม (แสดงในแบบก่อสร้าง A3):</strong><br>คอนกรีตชนิด <strong>${cSpec.label}</strong> หนา <strong>${T.toFixed(2)} ม.</strong> เสริม <strong>${steelFullLabel}</strong> — ${getConcreteStrengthSpecClause(cSpec, concAgeRule)}`;
+      concEngBox.innerHTML = `<strong style="color:var(--primary);">📋 ข้อกำหนดกำลังอัดคอนกรีตและเหล็กเสริม (อัปเดตสดตามที่เลือก — แสดงในแบบก่อสร้าง A3):</strong><br>คอนกรีตชนิด <strong>${cSpec.label}</strong> หนา <strong>${T.toFixed(2)} ม.</strong> เสริม <strong>${steelFullLabel}</strong> — ${getConcreteStrengthSpecClause(cSpec, concAgeRule)}${buildSteelDetailMiniSVG()}`;
     }
 
     let concPerCum = 0, concDesc = '';
@@ -9886,12 +9886,64 @@ function buildCrossSectionSVG(scaleDenom, useMmUnits, customIdPrefix) {
     toeLeftX = xShL - slopeRun;
     toeRightX = xShR + slopeRun;
 
-    // Wire mesh dots inside concrete slab
+    // Steel reinforcement drawing inside concrete slab (dynamic by steelType, wireMeshSize, tieDia)
+    const _stType = getStr('steelType', 'WIRE MESH');
+    const _wmSpec = WIREMESH_SPECS[getStr('wireMeshSize', 'wm4_20')] || WIREMESH_SPECS.wm4_20;
+    const _tieDia = parseInt(getStr('tieDia', '12'), 10) || 12;
+    let steelBarSw = 0.55, dotR = 0.65, dotStep = Math.max(5.5, roadPxW / 18), steelCol = '#0f766e';
+    if (_stType === 'WIRE MESH') {
+      steelCol = '#0f766e';
+      steelBarSw = _wmSpec.dia >= 9 ? 0.95 : (_wmSpec.dia >= 6 ? 0.72 : 0.48);
+      dotR = _wmSpec.dia >= 9 ? 1.15 : (_wmSpec.dia >= 6 ? 0.88 : 0.62);
+      const spRatio = (_wmSpec.sx || 0.20) / 0.20;
+      dotStep = Math.max(2.6, (roadPxW / 18) * spRatio);
+    } else if (_stType === 'เหล็กเส้นกลม') {
+      steelCol = '#1d4ed8';
+      steelBarSw = 0.85;
+      dotR = 1.05;
+      dotStep = Math.max(5.5, roadPxW / 14);
+    } else {
+      steelCol = '#b45309';
+      steelBarSw = 1.10;
+      dotR = 1.25;
+      dotStep = Math.max(5.8, roadPxW / 13);
+    }
+    const yBarAt = xPos => topY + crownDrop * Math.abs(xPos - cx) / (roadPxW / 2) + tMm * 0.36;
     let meshDots = '';
-    const dotStep = Math.max(6.5, roadPxW / 18);
-    for (let x = xL + 4.0; x <= xR - 4.0; x += dotStep) {
+    for (let x = xL + 3.5; x <= xR - 3.5; x += dotStep) {
       if (hasLong && Math.abs(x - cx) < 2.8) continue;
-      meshDots += `<circle cx="${x.toFixed(1)}" cy="${(topY + crownDrop * Math.abs(x - cx) / (roadPxW / 2) + tMm * 0.36).toFixed(1)}" r="0.58" fill="#000"/>`;
+      const yb = yBarAt(x);
+      if (_stType === 'เหล็กข้ออ้อย') {
+        meshDots += `<circle cx="${x.toFixed(1)}" cy="${yb.toFixed(1)}" r="${dotR}" fill="${steelCol}" stroke="#451a03" stroke-width="0.25"/>`;
+        meshDots += `<line x1="${(x-1.6).toFixed(1)}" y1="${(yb-1.3).toFixed(1)}" x2="${(x+1.6).toFixed(1)}" y2="${(yb+1.3).toFixed(1)}" stroke="#451a03" stroke-width="0.34"/>`;
+      } else if (_stType === 'เหล็กเส้นกลม') {
+        meshDots += `<circle cx="${x.toFixed(1)}" cy="${yb.toFixed(1)}" r="${dotR}" fill="#ffffff" stroke="${steelCol}" stroke-width="0.58"/>`;
+      } else {
+        meshDots += `<circle cx="${x.toFixed(1)}" cy="${yb.toFixed(1)}" r="${dotR}" fill="${steelCol}"/>`;
+      }
+    }
+    let steelExtras = '';
+    if (_stType === 'เหล็กเส้นกลม') {
+      const yL0 = yBarAt(xL + 2.5), yR0 = yBarAt(xR - 2.5);
+      steelExtras += `<path d="M${(xL+2.5).toFixed(1)},${yL0.toFixed(1)} c-1.8,0 -1.8,2.4 0,2.4 h2.6" fill="none" stroke="${steelCol}" stroke-width="${steelBarSw}"/>`;
+      steelExtras += `<path d="M${(xR-2.5).toFixed(1)},${yR0.toFixed(1)} c1.8,0 1.8,2.4 0,2.4 h-2.6" fill="none" stroke="${steelCol}" stroke-width="${steelBarSw}"/>`;
+    } else if (_stType === 'เหล็กข้ออ้อย') {
+      const yL0 = yBarAt(xL + 2.5), yR0 = yBarAt(xR - 2.5);
+      steelExtras += `<polyline points="${(xL+2.5).toFixed(1)},${(yL0+3.0).toFixed(1)} ${(xL+2.5).toFixed(1)},${yL0.toFixed(1)}" fill="none" stroke="${steelCol}" stroke-width="${steelBarSw}"/>`;
+      steelExtras += `<polyline points="${(xR-2.5).toFixed(1)},${(yR0+3.0).toFixed(1)} ${(xR-2.5).toFixed(1)},${yR0.toFixed(1)}" fill="none" stroke="${steelCol}" stroke-width="${steelBarSw}"/>`;
+      for (let rx = xL + 4.5; rx <= xR - 4.5; rx += 3.0) {
+        if (hasLong && Math.abs(rx - cx) < 2.6) continue;
+        const yr = yBarAt(rx);
+        steelExtras += `<line x1="${rx.toFixed(1)}" y1="${(yr-1.2).toFixed(1)}" x2="${(rx+0.8).toFixed(1)}" y2="${(yr+1.2).toFixed(1)}" stroke="#451a03" stroke-width="0.34"/>`;
+      }
+    }
+    // Tie bar ribs at center longitudinal joint
+    let xsTieRibs = '';
+    const xsTieSw = _tieDia >= 16 ? 1.25 : 0.88;
+    if (hasLong) {
+      for (let tx = cx - 6.6; tx <= cx + 6.6; tx += 1.65) {
+        xsTieRibs += `<line x1="${tx.toFixed(1)}" y1="${(topY + tMm * 0.58 - 0.85).toFixed(1)}" x2="${(tx+0.4).toFixed(1)}" y2="${(topY + tMm * 0.58 + 0.85).toFixed(1)}" stroke="#000" stroke-width="0.28"/>`;
+      }
     }
 
     layersSvg = `
@@ -9919,13 +9971,14 @@ function buildCrossSectionSVG(scaleDenom, useMmUnits, customIdPrefix) {
 
       <!-- Concrete Pavement Slab -->
       <polygon points="${xL},${topY + crownDrop} ${cx},${topY} ${xR},${topY + crownDrop} ${xR},${topY + tMm} ${xL},${topY + tMm}" fill="url(#${pfx}_cad_conc)" stroke="#000" stroke-width="0.80"/>
-      <polyline points="${xL + 2},${topY + crownDrop + tMm * 0.36} ${cx - (hasLong ? 1.8 : 0)},${topY + tMm * 0.36}" fill="none" stroke="#000" stroke-width="0.5"/>
-      <polyline points="${cx + (hasLong ? 1.8 : 0)},${topY + tMm * 0.36} ${xR - 2},${topY + crownDrop + tMm * 0.36}" fill="none" stroke="#000" stroke-width="0.5"/>
-      ${meshDots}
+      <polyline points="${xL + 2.5},${topY + crownDrop + tMm * 0.36} ${cx - (hasLong ? 1.8 : 0)},${topY + tMm * 0.36}" fill="none" stroke="${steelCol}" stroke-width="${steelBarSw}"/>
+      <polyline points="${cx + (hasLong ? 1.8 : 0)},${topY + tMm * 0.36} ${xR - 2.5},${topY + crownDrop + tMm * 0.36}" fill="none" stroke="${steelCol}" stroke-width="${steelBarSw}"/>
+      ${steelExtras}${meshDots}
       ${hasLong ? `
         <rect x="${cx - 0.8}" y="${topY}" width="1.6" height="2.8" fill="#000"/>
         <line x1="${cx}" y1="${topY + 2.8}" x2="${cx}" y2="${topY + tMm}" stroke="#000" stroke-width="0.38" stroke-dasharray="1.3,0.7"/>
-        <line x1="${cx - 7.5}" y1="${topY + tMm * 0.58}" x2="${cx + 7.5}" y2="${topY + tMm * 0.58}" stroke="#000" stroke-width="0.95"/>
+        <line x1="${cx - 7.5}" y1="${topY + tMm * 0.58}" x2="${cx + 7.5}" y2="${topY + tMm * 0.58}" stroke="#000" stroke-width="${xsTieSw}"/>
+        ${xsTieRibs}
       ` : ''}
 
       <!-- Shoulders -->
@@ -10576,10 +10629,63 @@ function buildConcretePlanSVG(st) {
   const hasLong = getStr('hasLongJoint', 'มี') === 'มี';
   const steelLbl = getSelectedSteelLabel(true);
 
-  // Wire Mesh / Rebar Grid Cutaway Window
+  // Dynamic Steel Reinforcement Cutaway Window (high-contrast & unmistakable)
+  const _pStType = getStr('steelType', 'WIRE MESH');
+  const _pWmSpec = WIREMESH_SPECS[getStr('wireMeshSize', 'wm4_20')] || WIREMESH_SPECS.wm4_20;
   let meshLines = '';
-  for (let x = 44; x <= 74; x += 3.8) meshLines += `<line x1="${x}" y1="36.5" x2="${x}" y2="54.5" stroke="#1e293b" stroke-width="0.22"/>`;
-  for (let y = 38.5; y <= 53; y += 3.5) meshLines += `<line x1="42" y1="${y}" x2="76" y2="${y}" stroke="#1e293b" stroke-width="0.22"/>`;
+  if (_pStType === 'WIRE MESH') {
+    const stepX = Math.max(2.4, (_pWmSpec.sx || 0.20) * 24); // 0.10->2.4, 0.15->3.6, 0.20->4.8
+    const stepY = Math.max(2.4, (_pWmSpec.sy || 0.20) * 24); // 0.10->2.4, 0.15->3.6, 0.20->4.8, 0.30->7.2
+    const sw = _pWmSpec.dia >= 9 ? 0.65 : (_pWmSpec.dia >= 6 ? 0.45 : 0.28);
+    const wr = _pWmSpec.dia >= 9 ? 0.52 : (_pWmSpec.dia >= 6 ? 0.38 : 0.24);
+    const xs = [], ys = [];
+    meshLines += `<rect x="40" y="34" width="40" height="23" fill="#f0fdfa" stroke="#0f766e" stroke-width="0.35" stroke-dasharray="2.5,1.2"/>`;
+    for (let x = 42.0; x <= 78.5; x += stepX) { xs.push(x); meshLines += `<line x1="${x.toFixed(1)}" y1="34.5" x2="${x.toFixed(1)}" y2="56.5" stroke="#0f766e" stroke-width="${sw}"/>`; }
+    for (let y = 35.8; y <= 55.5; y += stepY) { ys.push(y); meshLines += `<line x1="40.5" y1="${y.toFixed(1)}" x2="79.5" y2="${y.toFixed(1)}" stroke="#0f766e" stroke-width="${sw}"/>`; }
+    xs.forEach(x => ys.forEach(y => {
+      meshLines += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${wr}" fill="#0f172a"/>`;
+    }));
+    meshLines += `<rect x="45.5" y="42.2" width="29" height="6.2" rx="1" fill="#ffffff" fill-opacity="0.92" stroke="#0f766e" stroke-width="0.24"/>`;
+    meshLines += `<text x="60" y="46.4" text-anchor="middle" font-size="3.1" font-weight="700" fill="#0f766e">WM Ø${_pWmSpec.dia} @${_pWmSpec.sx.toFixed(2)}×${_pWmSpec.sy.toFixed(2)}</text>`;
+  } else if (_pStType === 'เหล็กเส้นกลม') {
+    const xs = [], ys = [];
+    meshLines += `<rect x="40" y="34" width="40" height="23" fill="#eff6ff" stroke="#1d4ed8" stroke-width="0.35" stroke-dasharray="2.5,1.2"/>`;
+    for (let x = 43.0; x <= 77.5; x += 5.5) {
+      xs.push(x);
+      meshLines += `<line x1="${x.toFixed(1)}" y1="35.5" x2="${x.toFixed(1)}" y2="55.5" stroke="#1d4ed8" stroke-width="0.52"/>`;
+      meshLines += `<path d="M${x.toFixed(1)},35.5 c0,-1.1 1.2,-1.1 1.2,0" fill="none" stroke="#1d4ed8" stroke-width="0.42"/>`;
+      meshLines += `<path d="M${x.toFixed(1)},55.5 c0,1.1 1.2,1.1 1.2,0" fill="none" stroke="#1d4ed8" stroke-width="0.42"/>`;
+    }
+    for (let y = 37.5; y <= 54.0; y += 5.2) {
+      ys.push(y);
+      meshLines += `<line x1="41.5" y1="${y.toFixed(1)}" x2="78.5" y2="${y.toFixed(1)}" stroke="#1d4ed8" stroke-width="0.52"/>`;
+      meshLines += `<path d="M41.5,${y.toFixed(1)} c-1.1,0 -1.1,1.2 0,1.2" fill="none" stroke="#1d4ed8" stroke-width="0.42"/>`;
+      meshLines += `<path d="M78.5,${y.toFixed(1)} c1.1,0 1.1,1.2 0,1.2" fill="none" stroke="#1d4ed8" stroke-width="0.42"/>`;
+    }
+    xs.forEach(x => ys.forEach(y => {
+      meshLines += `<line x1="${(x-1.0).toFixed(1)}" y1="${(y-1.0).toFixed(1)}" x2="${(x+1.0).toFixed(1)}" y2="${(y+1.0).toFixed(1)}" stroke="#dc2626" stroke-width="0.34"/>`;
+    }));
+    meshLines += `<rect x="46.5" y="42.2" width="27" height="6.2" rx="1" fill="#ffffff" fill-opacity="0.92" stroke="#1d4ed8" stroke-width="0.24"/>`;
+    meshLines += `<text x="60" y="46.4" text-anchor="middle" font-size="3.1" font-weight="700" fill="#1d4ed8">SR24 @0.20 (งอขอ)</text>`;
+  } else {
+    const xs = [], ys = [];
+    meshLines += `<rect x="40" y="34" width="40" height="23" fill="#fffbeb" stroke="#b45309" stroke-width="0.35" stroke-dasharray="2.5,1.2"/>`;
+    for (let x = 43.0; x <= 77.5; x += 5.8) {
+      xs.push(x);
+      meshLines += `<line x1="${x.toFixed(1)}" y1="35.0" x2="${x.toFixed(1)}" y2="56.0" stroke="#b45309" stroke-width="0.72"/>`;
+      for (let ry = 36.2; ry <= 55.0; ry += 1.6) meshLines += `<line x1="${(x-0.75).toFixed(1)}" y1="${ry.toFixed(1)}" x2="${(x+0.75).toFixed(1)}" y2="${(ry+0.35).toFixed(1)}" stroke="#78350f" stroke-width="0.24"/>`;
+    }
+    for (let y = 37.5; y <= 54.0; y += 5.4) {
+      ys.push(y);
+      meshLines += `<line x1="41.0" y1="${y.toFixed(1)}" x2="79.0" y2="${y.toFixed(1)}" stroke="#b45309" stroke-width="0.72"/>`;
+      for (let rx = 42.2; rx <= 78.0; rx += 1.8) meshLines += `<line x1="${rx.toFixed(1)}" y1="${(y-0.75).toFixed(1)}" x2="${(rx+0.35).toFixed(1)}" y2="${(y+0.75).toFixed(1)}" stroke="#78350f" stroke-width="0.24"/>`;
+    }
+    xs.forEach(x => ys.forEach(y => {
+      meshLines += `<line x1="${(x-1.1).toFixed(1)}" y1="${(y-1.1).toFixed(1)}" x2="${(x+1.1).toFixed(1)}" y2="${(y+1.1).toFixed(1)}" stroke="#0f172a" stroke-width="0.34"/>`;
+    }));
+    meshLines += `<rect x="46" y="42.2" width="28" height="6.2" rx="1" fill="#ffffff" fill-opacity="0.92" stroke="#b45309" stroke-width="0.24"/>`;
+    meshLines += `<text x="60" y="46.4" text-anchor="middle" font-size="3.1" font-weight="700" fill="#b45309">SD40 @0.20 (ข้ออ้อย)</text>`;
+  }
 
   // Broom finish transverse micro-texture indicator in right panel
   let broomTicks = '';
@@ -10597,19 +10703,21 @@ function buildConcretePlanSVG(st) {
     }
   }
 
-  // Dowel bars across transverse joints (EJ at x=30, CJ at x=92, CJ at x=150) + Cap on EJ
+  // Dowel bars across transverse joints (thickness reflects RB15 vs RB19)
+  const dowelSw = parseInt(dowelDia, 10) >= 19 ? 0.82 : 0.52;
+  const tieSw   = parseInt(tieDia, 10) >= 16 ? 0.84 : 0.54;
   let dowels = '';
   for (let y = 32; y <= 60; y += 5.5) {
-    dowels += `<line x1="25" y1="${y}" x2="35" y2="${y}" stroke="#000" stroke-width="0.65"/>`;
+    dowels += `<line x1="25" y1="${y}" x2="35" y2="${y}" stroke="#000" stroke-width="${dowelSw}"/>`;
     dowels += `<rect x="33.2" y="${y - 0.85}" width="2.2" height="1.7" fill="#fff" stroke="#000" stroke-width="0.28"/>`;
-    dowels += `<line x1="87" y1="${y}" x2="97" y2="${y}" stroke="#000" stroke-width="0.65"/>`;
-    dowels += `<line x1="145" y1="${y}" x2="155" y2="${y}" stroke="#000" stroke-width="0.65"/>`;
+    dowels += `<line x1="87" y1="${y}" x2="97" y2="${y}" stroke="#000" stroke-width="${dowelSw}"/>`;
+    dowels += `<line x1="145" y1="${y}" x2="155" y2="${y}" stroke="#000" stroke-width="${dowelSw}"/>`;
   }
-  // Tie bars across centerline longitudinal joint
+  // Tie bars across centerline longitudinal joint (thickness reflects DB12 vs DB16)
   let ties = '';
   if (hasLong) {
     for (let x = 39; x <= 143; x += 10.4) {
-      ties += `<line x1="${x}" y1="43" x2="${x}" y2="49" stroke="#000" stroke-width="0.62"/>`;
+      ties += `<line x1="${x}" y1="43" x2="${x}" y2="49" stroke="#000" stroke-width="${tieSw}"/>`;
     }
   }
 
@@ -10626,8 +10734,7 @@ function buildConcretePlanSVG(st) {
 
     <!-- Main Concrete Slab (2 Standard Panels) -->
     <rect x="24" y="28.5" width="136" height="35" fill="#ffffff" stroke="#000" stroke-width="0.72"/>
-    <!-- Cutaway Window for Wire Mesh / Rebar Grid -->
-    <rect x="42" y="36.5" width="34" height="18" fill="none" stroke="#000" stroke-width="0.28" stroke-dasharray="2.5,1.2"/>
+    <!-- Dynamic Cutaway Window for Selected Steel Reinforcement -->
     ${meshLines}
     ${broomTicks}
 
@@ -10664,11 +10771,118 @@ function buildConcretePlanSVG(st) {
     <!-- Crisp CAD Callouts -->
     ${cadCallout(30, 29, 36, 11, 42, `EXPANSION JOINT @${getNum('expSpace',100)} ม.`, `DOWEL RB${dowelDia} + CAP @0.50 ม.`, false, 3.45)}
     ${cadCallout(92, 31, 100, 11, 105, `CONTRACTION JOINT`, `DOWEL RB${dowelDia} ยาว 0.50 ม. @0.50`, false, 3.45)}
-    ${cadCallout(58, 50, 52, 93, 16, `${steelLbl}`, hasLong ? `TIE BAR DB${tieDia} @0.50 ม.` : `เต็มความกว้างแผง`, true, 3.4)}
-    ${cadCallout(111, 37, 134, 93, 140, shW>0?`ไหล่ทาง${_cpShLbl} ${shW.toFixed(2)} ม.`:`ผิวหยาบไม้กวาดขวางถนน`, `ร่องกันลื่นลึก ≤ 2 มม.`, false, 3.4)}
+    ${cadCallout(58, 50, 74, 96, 68, `${steelLbl}`, hasLong ? `TIE BAR DB${tieDia} ยาว 0.50 ม. @0.50 ม.` : `เต็มความกว้างแผง (ไม่มีรอยต่อตามยาว)`, true, 3.35)}
+    ${cadCallout(111, shW>0?66.5:37, 118, 96, 124, shW>0?`ไหล่ทาง${_cpShLbl}ข้างละ ${shW.toFixed(2)} ม.`:`ผิวหยาบไม้กวาดขวางถนน`, shW>0?`บดอัดแน่นตามแบบ`:`ร่องกันลื่นลึก ≤ 2 มม.`, false, 3.35)}
 
     <text x="92" y="106.5" text-anchor="middle" font-size="4.6" font-weight="700" text-decoration="underline" fill="#000">รูปแปลนผิวจราจรคอนกรีตเสริมเหล็ก (PLAN VIEW · ไม่กำหนดมาตราส่วน)</text>
   </svg>`;
+}
+
+function buildSteelDetailMiniSVG() {
+  const st = getStr('steelType', 'WIRE MESH');
+  const wm = WIREMESH_SPECS[getStr('wireMeshSize', 'wm4_20')] || WIREMESH_SPECS.wm4_20;
+  const dDia = getStr('dowelDia', '19');
+  const tDia = getStr('tieDia', '12');
+
+  let gridSvg = '', profileSvg = '', badgeTitle = '', badgeSub = '';
+  if (st === 'WIRE MESH') {
+    const sx = wm.sx || 0.20, sy = wm.sy || 0.20;
+    const stepX = Math.max(8, Math.min(26, sx * 90));
+    const stepY = Math.max(8, Math.min(26, sy * 90));
+    const sw = wm.dia >= 9 ? 2.4 : (wm.dia >= 6 ? 1.6 : 1.0);
+    const wr = wm.dia >= 9 ? 2.2 : (wm.dia >= 6 ? 1.6 : 1.1);
+    const xs = [], ys = [];
+    for (let x = 18; x <= 116; x += stepX) { xs.push(x); gridSvg += `<line x1="${x.toFixed(1)}" y1="14" x2="${x.toFixed(1)}" y2="74" stroke="#0f766e" stroke-width="${sw}"/>`; }
+    for (let y = 18; y <= 70; y += stepY) { ys.push(y); gridSvg += `<line x1="12" y1="${y.toFixed(1)}" x2="122" y2="${y.toFixed(1)}" stroke="#0f766e" stroke-width="${sw}"/>`; }
+    xs.forEach(x => ys.forEach(y => { gridSvg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${wr}" fill="#0f172a"/>`; }));
+    gridSvg += `<text x="67" y="85" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">ช่องตะแกรง ${sx.toFixed(2)} × ${sy.toFixed(2)} ม. (เชื่อมจุด)</text>`;
+    // Bar profile
+    const barH = wm.dia >= 9 ? 8 : (wm.dia >= 6 ? 5.5 : 3.6);
+    profileSvg = `<rect x="148" y="${(36 - barH/2).toFixed(1)}" width="128" height="${barH}" rx="1.5" fill="#0f766e" stroke="#0f172a" stroke-width="0.9"/>
+      <text x="212" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">ตะแกรงเหล็กเชื่อมติด WIRE MESH Ø ${wm.dia} มม.</text>
+      <text x="212" y="55" text-anchor="middle" font-size="9.2" fill="#334155">น้ำหนัก ${wm.weight.toFixed(2)} กก./ตร.ม. · มอก.737-2549</text>
+      <text x="212" y="69" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e40af">Dowel RB${dDia} @0.50 ม. | Tie Bar DB${tDia} @0.50 ม.</text>`;
+  } else if (st === 'เหล็กเส้นกลม') {
+    const xs = [22, 46, 70, 94, 114], ys = [22, 44, 66];
+    xs.forEach(x => {
+      gridSvg += `<line x1="${x}" y1="16" x2="${x}" y2="72" stroke="#1d4ed8" stroke-width="2.0"/>`;
+      gridSvg += `<path d="M${x},16 c0,-4 4,-4 4,0" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>`;
+      gridSvg += `<path d="M${x},72 c0,4 4,4 4,0" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>`;
+    });
+    ys.forEach(y => {
+      gridSvg += `<line x1="16" y1="${y}" x2="118" y2="${y}" stroke="#1d4ed8" stroke-width="2.0"/>`;
+      gridSvg += `<path d="M16,${y} c-4,0 -4,4 0,4" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>`;
+      gridSvg += `<path d="M118,${y} c4,0 4,4 0,4" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>`;
+    });
+    xs.forEach(x => ys.forEach(y => {
+      gridSvg += `<line x1="${x-3.5}" y1="${y-3.5}" x2="${x+3.5}" y2="${y+3.5}" stroke="#b91c1c" stroke-width="1.2"/>`;
+    }));
+    gridSvg += `<text x="67" y="85" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">เหล็กเส้นกลม SR24 @0.20 ม. (งอขอ 180° + ผูกลวด)</text>`;
+    profileSvg = `<path d="M156,36 H268 c6,0 6,8 0,8 h-10 M156,36 c-6,0 -6,8 0,8 h10" fill="none" stroke="#1d4ed8" stroke-width="4.5" stroke-linecap="round"/>
+      <text x="212" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">เหล็กเส้นกลมผิวเรียบ SR24 (งอขอปลาย 180°)</text>
+      <text x="212" y="56" text-anchor="middle" font-size="9.2" fill="#334155">ตะแกรงผูกเหล็ก @ 0.20×0.20 ม. · มอก.20-2559</text>
+      <text x="212" y="70" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e40af">Dowel RB${dDia} @0.50 ม. | Tie Bar DB${tDia} @0.50 ม.</text>`;
+  } else {
+    // เหล็กข้ออ้อย SD40
+    const xs = [22, 46, 70, 94, 114], ys = [22, 44, 66];
+    xs.forEach(x => {
+      gridSvg += `<line x1="${x}" y1="15" x2="${x}" y2="73" stroke="#b45309" stroke-width="2.8"/>`;
+      for (let ry = 18; ry <= 70; ry += 5) gridSvg += `<line x1="${x-2.4}" y1="${ry}" x2="${x+2.4}" y2="${ry+1.5}" stroke="#78350f" stroke-width="0.9"/>`;
+    });
+    ys.forEach(y => {
+      gridSvg += `<line x1="15" y1="${y}" x2="119" y2="${y}" stroke="#b45309" stroke-width="2.8"/>`;
+      for (let rx = 18; rx <= 116; rx += 5) gridSvg += `<line x1="${rx}" y1="${y-2.4}" x2="${rx+1.5}" y2="${y+2.4}" stroke="#78350f" stroke-width="0.9"/>`;
+    });
+    xs.forEach(x => ys.forEach(y => {
+      gridSvg += `<line x1="${x-4}" y1="${y-4}" x2="${x+4}" y2="${y+4}" stroke="#0f172a" stroke-width="1.3"/>`;
+    }));
+    gridSvg += `<text x="67" y="85" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">เหล็กข้ออ้อย SD40 @0.20 ม. (มีบั้ง + งอฉาก 90°)</text>`;
+    let ribs = '';
+    for (let rx = 160; rx <= 264; rx += 7) ribs += `<line x1="${rx}" y1="31" x2="${rx+2.5}" y2="41" stroke="#451a03" stroke-width="1.5"/>`;
+    profileSvg = `<polyline points="154,46 154,36 270,36 270,46" fill="none" stroke="#b45309" stroke-width="5.2" stroke-linejoin="round"/>
+      ${ribs}
+      <text x="212" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">เหล็กเส้นข้ออ้อย SD40 (ผิวมีบั้ง + งอฉาก 90°)</text>
+      <text x="212" y="57" text-anchor="middle" font-size="9.2" fill="#334155">ตะแกรงผูกเหล็ก DB12 @ 0.20×0.20 ม. · มอก.24-2559</text>
+      <text x="212" y="71" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e40af">Dowel RB${dDia} @0.50 ม. | Tie Bar DB${tDia} @0.50 ม.</text>`;
+  }
+
+  return `<svg viewBox="0 0 292 92" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:540px;height:auto;display:block;margin-top:8px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-family:'TH Sarabun New','Sarabun',sans-serif;">
+    <rect x="8" y="8" width="118" height="79" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    ${gridSvg}
+    <rect x="134" y="8" width="150" height="79" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    ${profileSvg}
+  </svg>`;
+}
+
+function buildJointTopSteelSVG(xL1, xL2, xR1, xR2, yPos) {
+  const st = getStr('steelType', 'WIRE MESH');
+  const wm = WIREMESH_SPECS[getStr('wireMeshSize', 'wm4_20')] || WIREMESH_SPECS.wm4_20;
+  const sw = st === 'เหล็กข้ออ้อย' ? 1.15 : (st === 'เหล็กเส้นกลม' ? 0.85 : (wm.dia >= 9 ? 1.0 : (wm.dia >= 6 ? 0.72 : 0.48)));
+  const r  = st === 'เหล็กข้ออ้อย' ? 1.35 : (st === 'เหล็กเส้นกลม' ? 1.15 : (wm.dia >= 9 ? 1.25 : (wm.dia >= 6 ? 0.95 : 0.72)));
+  const step = st === 'WIRE MESH' ? Math.max(6.8, (wm.sx || 0.20) * 65) : 13.0;
+  const col = st === 'เหล็กข้ออ้อย' ? '#92400e' : (st === 'เหล็กเส้นกลม' ? '#1d4ed8' : '#0f172a');
+  let out = `<line x1="${xL1}" y1="${yPos}" x2="${xL2}" y2="${yPos}" stroke="${col}" stroke-width="${sw}"/>`;
+  out += `<line x1="${xR1}" y1="${yPos}" x2="${xR2}" y2="${yPos}" stroke="${col}" stroke-width="${sw}"/>`;
+  if (st === 'เหล็กเส้นกลม') {
+    out += `<path d="M${xL2},${yPos} c1.6,0 1.6,2.2 0,2.2 h-2.0" fill="none" stroke="${col}" stroke-width="${sw}"/>`;
+    out += `<path d="M${xR1},${yPos} c-1.6,0 -1.6,2.2 0,2.2 h2.0" fill="none" stroke="${col}" stroke-width="${sw}"/>`;
+  } else if (st === 'เหล็กข้ออ้อย') {
+    out += `<polyline points="${xL2},${yPos} ${xL2},${yPos+3.2}" fill="none" stroke="${col}" stroke-width="${sw}"/>`;
+    out += `<polyline points="${xR1},${yPos} ${xR1},${yPos+3.2}" fill="none" stroke="${col}" stroke-width="${sw}"/>`;
+    for (let rx = xL1 + 2; rx <= xL2 - 2; rx += 3.0) out += `<line x1="${rx}" y1="${yPos-1.3}" x2="${rx+0.9}" y2="${yPos+1.3}" stroke="${col}" stroke-width="0.34"/>`;
+    for (let rx = xR1 + 2; rx <= xR2 - 2; rx += 3.0) out += `<line x1="${rx}" y1="${yPos-1.3}" x2="${rx+0.9}" y2="${yPos+1.3}" stroke="${col}" stroke-width="0.34"/>`;
+  }
+  for (let x = xL1 + 5; x <= xL2 - 2; x += step) {
+    out += st === 'เหล็กเส้นกลม'
+      ? `<circle cx="${x.toFixed(1)}" cy="${yPos}" r="${r}" fill="#fff" stroke="${col}" stroke-width="0.55"/>`
+      : `<circle cx="${x.toFixed(1)}" cy="${yPos}" r="${r}" fill="${col}"/>`;
+  }
+  for (let x = xR1 + 3; x <= xR2 - 4; x += step) {
+    out += st === 'เหล็กเส้นกลม'
+      ? `<circle cx="${x.toFixed(1)}" cy="${yPos}" r="${r}" fill="#fff" stroke="${col}" stroke-width="0.55"/>`
+      : `<circle cx="${x.toFixed(1)}" cy="${yPos}" r="${r}" fill="${col}"/>`;
+  }
+  return out;
 }
 
 function buildConcreteJointsSheetSVG(st) {
@@ -10692,11 +10906,8 @@ function buildConcreteJointsSheetSVG(st) {
     ${cadBreakV(26, 34, 74)}
     ${cadBreakV(116, 34, 74)}
 
-    <!-- Top Wire Mesh Rebar Line + Dots (5 cm cover) -->
-    <line x1="26" y1="43" x2="65" y2="43" stroke="#000" stroke-width="0.42"/>
-    <line x1="77" y1="43" x2="116" y2="43" stroke="#000" stroke-width="0.42"/>
-    <circle cx="34" cy="43" r="0.75" fill="#000"/><circle cx="48" cy="43" r="0.75" fill="#000"/><circle cx="62" cy="43" r="0.75" fill="#000"/>
-    <circle cx="80" cy="43" r="0.75" fill="#000"/><circle cx="94" cy="43" r="0.75" fill="#000"/><circle cx="108" cy="43" r="0.75" fill="#000"/>
+    <!-- Top Steel Reinforcement (dynamic) -->
+    ${buildJointTopSteelSVG(26, 65, 77, 116, 43)}
 
     <!-- Joint Sealer (25x25 mm Solid Black) & Non-Extruding Joint Filler (มอก.1041) -->
     <rect x="68" y="34" width="6" height="7" fill="#0f172a" stroke="#000" stroke-width="0.4"/>
@@ -10746,11 +10957,8 @@ function buildConcreteJointsSheetSVG(st) {
     ${cadBreakV(26, 34, 74)}
     ${cadBreakV(116, 34, 74)}
 
-    <!-- Top Wire Mesh Rebar -->
-    <line x1="26" y1="43" x2="66" y2="43" stroke="#000" stroke-width="0.42"/>
-    <line x1="76" y1="43" x2="116" y2="43" stroke="#000" stroke-width="0.42"/>
-    <circle cx="35" cy="43" r="0.75" fill="#000"/><circle cx="50" cy="43" r="0.75" fill="#000"/><circle cx="64" cy="43" r="0.75" fill="#000"/>
-    <circle cx="78" cy="43" r="0.75" fill="#000"/><circle cx="93" cy="43" r="0.75" fill="#000"/><circle cx="107" cy="43" r="0.75" fill="#000"/>
+    <!-- Top Steel Reinforcement (dynamic) -->
+    ${buildJointTopSteelSVG(26, 66, 76, 116, 43)}
 
     <!-- Saw-Cut Groove (10 x 37.5 mm) Filled Black + Jagged Induced Crack Line -->
     <rect x="69.5" y="34" width="3.0" height="8.5" fill="#0f172a" stroke="#000" stroke-width="0.35"/>
@@ -10800,17 +11008,14 @@ function buildConcreteJointsSheetSVG(st) {
     ${cadBreakV(26, 34, 74)}
     ${cadBreakV(116, 34, 74)}
 
-    <!-- Top Wire Mesh Rebar -->
-    <line x1="26" y1="43" x2="66" y2="43" stroke="#000" stroke-width="0.42"/>
-    <line x1="76" y1="43" x2="116" y2="43" stroke="#000" stroke-width="0.42"/>
-    <circle cx="35" cy="43" r="0.75" fill="#000"/><circle cx="50" cy="43" r="0.75" fill="#000"/><circle cx="64" cy="43" r="0.75" fill="#000"/>
-    <circle cx="78" cy="43" r="0.75" fill="#000"/><circle cx="93" cy="43" r="0.75" fill="#000"/><circle cx="107" cy="43" r="0.75" fill="#000"/>
+    <!-- Top Steel Reinforcement (dynamic) -->
+    ${buildJointTopSteelSVG(26, 66, 76, 116, 43)}
 
     <!-- Longitudinal Groove (10 x 37.5 mm) Filled Black -->
     <rect x="69.5" y="34" width="3.0" height="8.5" fill="#0f172a" stroke="#000" stroke-width="0.35"/>
 
     <!-- Deformed Tie Bar DB12/16 with Ribbed Ticks at Mid-Depth (T/2) -->
-    <rect x="44" y="48.8" width="54" height="2.4" fill="#000"/>
+    <rect x="44" y="${parseInt(tDia,10)>=16?'48.3':'48.9'}" width="54" height="${parseInt(tDia,10)>=16?'3.4':'2.2'}" fill="#000"/>
     ${tieRibs}
 
     <line x1="71" y1="12" x2="71" y2="82" stroke="#000" stroke-width="0.24" stroke-dasharray="5,1.5,1,1.5"/>
@@ -10972,7 +11177,7 @@ function buildAsphaltMarkingPlanSVG(st) {
     <!-- Crisp CAD Callouts -->
     ${cadCallout(64, 31.6, 72, 11.5, 78, `เส้นขอบทางสีขาวทึบ (${mk.mkEdgeSides} ข้าง)`, `กว้าง ${mk.mkLineW.toFixed(2)} ม. สีเทอร์โมพลาสติก มอก.542`, false, 3.45)}
     ${cadCallout(96, 47.4, 102, 86, 108, `เส้นแบ่งทิศทางสีเหลือง (${dashTxt})`, `กว้าง ${mk.mkLineW.toFixed(2)} ม. หนา ≥ 3 มม. ผสมลูกแก้ว`, false, 3.45)}
-    ${cadCallout(50, shW>0?66.5:61, 44, 86, 16, shW>0?`ไหล่ทาง${_apShLbl}ข้างละ ${shW.toFixed(2)} ม.`:`ขอบผิวทางลาดยาง`, `เส้นทึบก่อนทางแยก ≥ 24.00 ม.`, true, 3.45)}
+    ${cadCallout(50, shW>0?66.5:61, 74, 88, 68, shW>0?`ไหล่ทาง${_apShLbl}ข้างละ ${shW.toFixed(2)} ม.`:`ขอบผิวทางลาดยาง`, `เส้นทึบก่อนทางแยก ≥ 24.00 ม.`, true, 3.4)}
 
     <text x="92" y="106.5" text-anchor="middle" font-size="4.5" font-weight="700" text-decoration="underline" fill="#000">รูปแปลนและเครื่องหมายจราจรบนผิวทางลาดยาง (PLAN VIEW · ไม่กำหนดมาตราส่วน)</text>
   </svg>`;
