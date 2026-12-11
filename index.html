@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RoadEst 2569 Pro — ประมาณราคาถนน + แบบก่อสร้าง CAD A3 (ชื่อไฟล์ Excel: ชื่อโครงการ ม. ก ย ไม่ใส่วันที่/เวลา) v67</title>
+<title>RoadEst 2569 Pro — ประมาณราคาถนน + แบบก่อสร้าง CAD A3 (ปรับหัวตาราง ปร.1 และ ปร.5 แบบ 6 แถวทั้งบนเว็บและ Excel) v70</title>
 <style>
   :root {
     --base-font: 19px;
@@ -323,6 +323,10 @@
   }
   .a4-sheet h2 { text-align: center; margin: 0 0 6px; font-size: 22px; }
   .a4-sheet .meta { text-align: center; margin-bottom: 12px; font-size: 16.5px; }
+  .meta-hdr-tbl { width: 100%; border-collapse: collapse; margin: 4px 0 12px; font-size: 16px; }
+  .meta-hdr-tbl td { border: 1px solid #cbd5e1 !important; padding: 4px 10px !important; background: #ffffff !important; color: #0f172a !important; vertical-align: middle; }
+  .meta-hdr-tbl td.mh-k { width: 28%; text-align: right; font-weight: 700; white-space: nowrap; }
+  .meta-hdr-tbl td.mh-v { text-align: left; }
   .a4-sheet table { font-size: 16px; }
   .a4-sheet table th { background: #f1f5f9; color: #000; border: 1px solid #000; padding: 6px; }
   .a4-sheet table td { border: 1px solid #000; padding: 5px 7px; }
@@ -2846,7 +2850,7 @@
     <div class="section-title" style="margin-top:24px;">🌐 คู่มือการนำโปรแกรมนี้ขึ้นเว็บฟรี (GitHub Pages / Google Sites)</div>
     <div class="note-box" style="background:#f8fafc;border-color:#cbd5e1;">
       <strong>วิธีขึ้นเว็บผ่าน GitHub Pages (ใช้งานได้ทั้งคอมพิวเตอร์และ iPhone ฟรี 100%):</strong><br>
-      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v67.html</code> เป็น <strong><code>index.html</code></strong><br>
+      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v70.html</code> เป็น <strong><code>index.html</code></strong><br>
       2. เข้าเว็บ GitHub สร้าง Repository ใหม่ (เช่น <code>road-estimator-2569</code>) แล้วอัปโหลดไฟล์ <code>index.html</code> เข้าไป<br>
       3. ไปที่เมนู <strong>Settings → Pages → Branch: main → กด Save</strong> รอ 1 นาที จะได้ลิงก์เว็บใช้งานทันที (และสามารถนำลิงก์ไปฝังใน <strong>Google Sites</strong> ด้วยเมนู <em>Embed → By URL</em> ได้เช่นกัน)
     </div>
@@ -3999,11 +4003,6 @@
       </div>
       <div style="margin-top:12px;font-weight:700;" id="pr1BahtText"></div>
       <div style="margin-top:4px;font-size:14px;color:#334155;" id="pr1MocRef"></div>
-      <div class="sig-grid" style="grid-template-columns: repeat(3, 1fr); margin-top:28px;">
-        <div>(ลงชื่อ)........................................<br>(<span class="s-com1"></span>)<br>ประธานกรรมการกำหนดราคากลาง</div>
-        <div>(ลงชื่อ)........................................<br>(<span class="s-com2"></span>)<br>กรรมการกำหนดราคากลาง</div>
-        <div>(ลงชื่อ)........................................<br>(<span class="s-com3"></span>)<br>กรรมการกำหนดราคากลาง</div>
-      </div>
     </div>
   </div>
 
@@ -4012,10 +4011,35 @@
     <div class="no-print" style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px;">
       <button type="button" class="btn btn-primary" style="background:#15803d;" onclick="exportExcelWorkbook()">📗 ส่งออก Excel (ครบทุกชีต)</button>
         <button type="button" class="btn btn-light" onclick="openMultiExcelModal()">📚 หลายโครงการ</button>
-      <button type="button" class="btn btn-primary" onclick="printSection('tab-pr5')">🖨️ พิมพ์แบบ ปร.5(1) และ ปร.5(2)</button>
+      <button type="button" class="btn btn-primary" onclick="printSection('tab-pr5')">🖨️ พิมพ์แบบ ปร.1 (ก) และ ปร.5(1)</button>
     </div>
 
     <div class="a4-sheet">
+      <h2>สรุปผลการประมาณราคาก่อสร้าง (แบบ ปร.1 (ก) - ผู้ประมาณการ / อนุมัติ)</h2>
+      <div id="pr5Meta2" style="margin-bottom:10px;"></div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:60px;">ลำดับที่</th>
+            <th>รายการ</th>
+            <th style="width:140px;">รวมค่างานต้นทุน (บาท)</th>
+            <th style="width:95px;">Factor F</th>
+            <th style="width:150px;">รวมค่าก่อสร้าง (บาท)</th>
+            <th style="width:180px;">หมายเหตุ</th>
+          </tr>
+        </thead>
+        <tbody id="pr5Body2"></tbody>
+      </table>
+      <div style="margin-top:8px;font-size:14px;color:#334155;" id="pr5MocRef2"></div>
+      <div class="sig-grid" style="margin-top:34px;row-gap:34px;">
+        <div class="sig-box">ประมาณราคา ................................................<br>( <span class="s-est"></span> )<br><span class="s-estp-fmt"></span></div>
+        <div class="sig-box">ตรวจ ................................................<br>( <span class="s-chk"></span> )<br><span class="s-chkp-fmt"></span></div>
+        <div class="sig-box">เห็นชอบ ................................................<br>( <span class="s-app1"></span> )<br><span class="s-app1p-fmt"></span></div>
+        <div class="sig-box">อนุมัติ ................................................<br>( <span class="s-app2"></span> )<br><span class="s-app2p-fmt"></span></div>
+      </div>
+    </div>
+
+    <div class="a4-sheet" style="page-break-before: always;">
       <h2>สรุปผลการประมาณราคาก่อสร้าง (แบบ ปร.5(1) - คณะกรรมการกำหนดราคากลาง)</h2>
       <div id="pr5Meta1" style="margin-bottom:10px;"></div>
       <table>
@@ -4031,34 +4055,11 @@
         </thead>
         <tbody id="pr5Body1"></tbody>
       </table>
+      <div style="margin-top:8px;font-size:14px;color:#334155;" id="pr5MocRef1"></div>
       <div class="sig-grid" style="grid-template-columns: repeat(3, 1fr); margin-top:32px;">
-        <div>(ลงชื่อ)........................................<br>(<span class="s-com1"></span>)<br><span class="s-com1p"></span><br>ประธานกรรมการกำหนดราคากลาง</div>
-        <div>(ลงชื่อ)........................................<br>(<span class="s-com2"></span>)<br>กรรมการกำหนดราคากลาง</div>
-        <div>(ลงชื่อ)........................................<br>(<span class="s-com3"></span>)<br>กรรมการกำหนดราคากลาง</div>
-      </div>
-    </div>
-
-    <div class="a4-sheet" style="page-break-before: always;">
-      <h2>สรุปผลการประมาณราคาก่อสร้าง (แบบ ปร.5(2) - ผู้ประมาณการ / อนุมัติ)</h2>
-      <div id="pr5Meta2" style="margin-bottom:10px;"></div>
-      <table>
-        <thead>
-          <tr>
-            <th style="width:60px;">ลำดับที่</th>
-            <th>รายการ</th>
-            <th style="width:140px;">รวมค่างานต้นทุน (บาท)</th>
-            <th style="width:95px;">Factor F</th>
-            <th style="width:150px;">รวมค่าก่อสร้าง (บาท)</th>
-            <th style="width:180px;">หมายเหตุ</th>
-          </tr>
-        </thead>
-        <tbody id="pr5Body2"></tbody>
-      </table>
-      <div class="sig-grid">
-        <div class="sig-box">ประมาณราคา ................................................<br>( <span class="s-est"></span> )<br>ตำแหน่ง <span class="s-estp"></span></div>
-        <div class="sig-box">ตรวจ ................................................<br>( <span class="s-chk"></span> )<br>ตำแหน่ง <span class="s-chkp"></span></div>
-        <div class="sig-box">เห็นชอบ ................................................<br>( <span class="s-app1"></span> )<br>ตำแหน่ง <span class="s-app1p"></span></div>
-        <div class="sig-box">อนุมัติ ................................................<br>( <span class="s-app2"></span> )<br>ตำแหน่ง <span class="s-app2p"></span></div>
+        <div>(ลงชื่อ)........................................<br>( <span class="s-com1"></span> )<br><span class="s-com1p"></span><br>ประธานกรรมการกำหนดราคากลาง</div>
+        <div>(ลงชื่อ)........................................<br>( <span class="s-com2"></span> )<br>กรรมการกำหนดราคากลาง</div>
+        <div>(ลงชื่อ)........................................<br>( <span class="s-com3"></span> )<br>กรรมการกำหนดราคากลาง</div>
       </div>
     </div>
   </div>
@@ -7378,10 +7379,24 @@ function getThaiDate() {
 }
 
 function renderPR1(rows, directTotal, ff, grandTotal, finalTotal, dimSub, areaSurface) {
+  const _pName1 = getStr('projectName').trim();
+  const _pTitle1 = _pName1.startsWith('โครงการ') ? _pName1 : ('โครงการ' + _pName1);
+  const _org1 = getStr('orgName').trim();
+  const _owner1 = _org1.includes('กองช่าง') ? _org1 : ('กองช่าง ' + _org1);
+  const _loc1 = getStr('roadName').trim()
+    ? `${getStr('roadName').trim()}${getStr('location').trim() ? ' (' + getStr('location').trim() + ')' : ''}`
+    : getStr('location').trim();
   document.getElementById('pr1Header').innerHTML = `
-    <strong>โครงการ${getStr('projectName')}</strong> สายทาง ${getStr('roadName')}<br>
-    หน่วยงาน: ${getStr('orgName')} | แบบเลขที่: ${getStr('drawingNo')} | วันที่ประมาณราคา: ${getThaiDate()} | <strong>น้ำมันโซล่า ณ อ.เมือง: ${getNum('fuelPrice', 39.61).toFixed(2)} บ./ลิตร</strong><br>
-    ประเภทงาน: ${ROAD_TYPE_META[CURRENT_ROAD_TYPE].label} | ${dimSub} (พื้นที่ผิวจราจร ${fmt(areaSurface)} ตร.ม.)
+    <table class="meta-hdr-tbl">
+      <tbody>
+        <tr><td class="mh-k">ชื่อโครงการ :</td><td class="mh-v">${escHtml(_pTitle1)}</td></tr>
+        <tr><td class="mh-k">ปริมาณงาน :</td><td class="mh-v">${escHtml(dimSub)} หรือมีพื้นที่ไม่น้อยกว่า ${fmt(areaSurface)} ตารางเมตร</td></tr>
+        <tr><td class="mh-k">สถานที่ก่อสร้าง :</td><td class="mh-v">${escHtml(_loc1)}</td></tr>
+        <tr><td class="mh-k">หน่วยงานเจ้าของโครงการ :</td><td class="mh-v">${escHtml(_owner1)}</td></tr>
+        <tr><td class="mh-k">ประเภทงานก่อสร้าง :</td><td class="mh-v">งานทาง (${escHtml(ROAD_TYPE_META[CURRENT_ROAD_TYPE].label)}) ตามหลักเกณฑ์การคำนวณราคากลางงานก่อสร้าง กรมบัญชีกลาง</td></tr>
+        <tr><td class="mh-k">ประมาณราคาเมื่อวันที่ :</td><td class="mh-v">${escHtml(getThaiDate())} &nbsp;|&nbsp; แบบเลขที่: ${escHtml(getStr('drawingNo') || '-')} &nbsp;|&nbsp; น้ำมันโซล่า ณ อ.เมือง: ${getNum('fuelPrice', 39.61).toFixed(2)} บ./ลิตร</td></tr>
+      </tbody>
+    </table>
   `;
 
   let visNo = 0;
@@ -7446,13 +7461,29 @@ function renderPR5(directTotal, ff, grandRoadTotal, finalTotal, dimSub, L, areaS
   const avgKm = km > 0 ? Math.round((finalTotal / km) / 1000) * 1000 : 0;
   const roadLabel = ROAD_TYPE_META[CURRENT_ROAD_TYPE].label;
 
-  const metaHtml = `
-    <strong>ส่วนราชการ:</strong> ${getStr('orgName')} &nbsp;|&nbsp; <strong>แบบเลขที่:</strong> ${getStr('drawingNo')} &nbsp;|&nbsp; <strong>วันที่:</strong> ${getThaiDate()} &nbsp;|&nbsp; <strong>น้ำมันโซล่า:</strong> ${getNum('fuelPrice', 39.61).toFixed(2)} บ./ลิตร<br>
-    <strong>ประเภทงาน:</strong> งานทาง (${roadLabel}) — ${dimSub} (พื้นที่ ${fmt(areaSurface)} ตร.ม.)<br>
-    <strong>สถานที่ก่อสร้าง:</strong> ${getStr('projectName')} สายทาง ${getStr('roadName')} (${getStr('location')})
-  `;
-  document.getElementById('pr5Meta1').innerHTML = metaHtml;
-  document.getElementById('pr5Meta2').innerHTML = metaHtml;
+  const _pName5 = getStr('projectName').trim();
+  const _pTitle5 = _pName5.startsWith('โครงการ') ? _pName5 : ('โครงการ' + _pName5);
+  const _org5 = getStr('orgName').trim();
+  const _owner5 = _org5.includes('กองช่าง') ? _org5 : ('กองช่าง ' + _org5);
+  const _loc5 = getStr('roadName').trim()
+    ? `${getStr('roadName').trim()}${getStr('location').trim() ? ' (' + getStr('location').trim() + ')' : ''}`
+    : getStr('location').trim();
+  const metaTblHtml = `
+    <table class="meta-hdr-tbl">
+      <tbody>
+        <tr><td class="mh-k">ชื่อโครงการ :</td><td class="mh-v">${escHtml(_pTitle5)}</td></tr>
+        <tr><td class="mh-k">ปริมาณงาน :</td><td class="mh-v">${escHtml(dimSub)} หรือมีพื้นที่ไม่น้อยกว่า ${fmt(areaSurface)} ตารางเมตร</td></tr>
+        <tr><td class="mh-k">สถานที่ก่อสร้าง :</td><td class="mh-v">${escHtml(_loc5)}</td></tr>
+        <tr><td class="mh-k">หน่วยงานเจ้าของโครงการ :</td><td class="mh-v">${escHtml(_owner5)}</td></tr>
+        <tr><td class="mh-k">ประเภทงานก่อสร้าง :</td><td class="mh-v">งานทาง (${escHtml(roadLabel)}) ตามหลักเกณฑ์การคำนวณราคากลางงานก่อสร้าง กรมบัญชีกลาง</td></tr>
+        <tr><td class="mh-k">ประมาณราคาเมื่อวันที่ :</td><td class="mh-v">${escHtml(getThaiDate())} &nbsp;|&nbsp; แบบเลขที่: ${escHtml(getStr('drawingNo') || '-')} &nbsp;|&nbsp; น้ำมันโซล่า ณ อ.เมือง: ${getNum('fuelPrice', 39.61).toFixed(2)} บ./ลิตร</td></tr>
+      </tbody>
+    </table>`;
+  document.getElementById('pr5Meta1').innerHTML = metaTblHtml;
+  document.getElementById('pr5Meta2').innerHTML = metaTblHtml;
+  const pr5MocTxt = 'อ้างอิงราคาวัสดุ: ' + MOC_DATA.office + ' (งวดเดือน/ปี: ' + cleanPeriodLabel(MOC_DATA.period) + ')';
+  const r1 = document.getElementById('pr5MocRef1'); if (r1) r1.textContent = pr5MocTxt;
+  const r2 = document.getElementById('pr5MocRef2'); if (r2) r2.textContent = pr5MocTxt;
 
   const bodyHtml = `
     <tr>
@@ -7508,16 +7539,51 @@ function renderPR5(directTotal, ff, grandRoadTotal, finalTotal, dimSub, L, areaS
   updateSigners();
 }
 
+function escHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function splitActingPosition(posStr) {
+  const s = String(posStr || '').trim().replace(/\s+/g, ' ');
+  const kw = 'รักษาราชการแทน';
+  const idx = s.indexOf(kw);
+  if (idx >= 0) {
+    const before = s.slice(0, idx).trim();
+    const after = s.slice(idx + kw.length).trim();
+    return {
+      line1: before ? `${before}  ${kw}` : kw,
+      line2: after
+    };
+  }
+  return {
+    line1: s ? `ตำแหน่ง ${s}` : '',
+    line2: ''
+  };
+}
+
 function updateSigners() {
   const setAll = (cls, val) => document.querySelectorAll('.' + cls).forEach(el => el.textContent = val);
+  const setPosFmt = (cls, posStr) => {
+    const sp = splitActingPosition(posStr);
+    const htmlPos = sp.line2 ? `${escHtml(sp.line1)}<br>${escHtml(sp.line2)}` : escHtml(sp.line1);
+    document.querySelectorAll('.' + cls).forEach(el => el.innerHTML = htmlPos);
+  };
   setAll('s-est', getStr('sigEstName'));
   setAll('s-estp', getStr('sigEstPos'));
+  setPosFmt('s-estp-fmt', getStr('sigEstPos'));
   setAll('s-chk', getStr('sigChkName'));
   setAll('s-chkp', getStr('sigChkPos'));
+  setPosFmt('s-chkp-fmt', getStr('sigChkPos'));
   setAll('s-app1', getStr('sigApp1Name'));
   setAll('s-app1p', getStr('sigApp1Pos'));
+  setPosFmt('s-app1p-fmt', getStr('sigApp1Pos'));
   setAll('s-app2', getStr('sigApp2Name'));
   setAll('s-app2p', getStr('sigApp2Pos'));
+  setPosFmt('s-app2p-fmt', getStr('sigApp2Pos'));
   setAll('s-com1', getStr('sigCom1Name'));
   setAll('s-com1p', getStr('sigCom1Pos'));
   setAll('s-com2', getStr('sigCom2Name'));
@@ -7889,13 +7955,25 @@ function buildExcelWorkbookPayload(customPrefix) {
   const avgSqm = areaSurface > 0 ? Math.floor(finalTotal / areaSurface) : 0;
   const avgKm = km > 0 ? Math.round((finalTotal / km) / 1000) * 1000 : 0;
 
+  const hdrProjTitle = String(projName || '').trim().startsWith('โครงการ') ? String(projName || '').trim() : ('โครงการ' + String(projName || '').trim());
+  const hdrQtyDesc = `${dimSub} หรือมีพื้นที่ไม่น้อยกว่า ${fmt(areaSurface)} ตารางเมตร`;
+  const hdrLocDesc = String(roadName || '').trim()
+    ? `${String(roadName || '').trim()}${String(location || '').trim() ? ' (' + String(location || '').trim() + ')' : ''}`
+    : String(location || '').trim();
+  const hdrOwnerDesc = String(orgName || '').trim().includes('กองช่าง') ? String(orgName || '').trim() : ('กองช่าง ' + String(orgName || '').trim());
+  const hdrTypeDesc = `งานทาง (${roadLabel}) ตามหลักเกณฑ์การคำนวณราคากลางงานก่อสร้าง กรมบัญชีกลาง`;
+  const hdrDateDesc = `${thaiDate}  |  แบบเลขที่: ${drawingNo || '-'}  |  น้ำมันโซล่า ณ อ.เมือง: ${fuel.toFixed(2)} บ./ลิตร`;
+
   // ---------- SHEET 1: แบบ ปร.1 (BOQ) — พอดีกระดาษ A4 แนวนอน ----------
   const pr1Cols = [36, 255, 46, 66, 76, 88, 62, 82, 94, 115].map(w => `<Column ss:AutoFitWidth="0" ss:Width="${w}"/>`).join('');
   const pr1Rows = [];
   pr1Rows.push(xlRow([xlCell('แบบสรุปราคากลางงานก่อสร้างทาง สะพาน และท่อเหลี่ยม (ปร.1)', 'sTitle', { mergeAcross: 9 })], 28));
-  pr1Rows.push(xlRow([xlCell(`โครงการ${projName}  สายทาง ${roadName}`, 'sSubTitle', { mergeAcross: 9 })], 22));
-  pr1Rows.push(xlRow([xlCell(`หน่วยงาน: ${orgName}  |  แบบเลขที่: ${drawingNo}  |  วันที่ประมาณราคา: ${thaiDate}  |  น้ำมันโซล่า ณ อ.เมือง: ${fuel.toFixed(2)} บ./ลิตร`, 'sMeta', { mergeAcross: 9 })], 20));
-  pr1Rows.push(xlRow([xlCell(`ประเภทงาน: ${roadLabel}  |  ${dimSub} (พื้นที่ผิวจราจร ${fmt(areaSurface)} ตร.ม.)  |  ส่งออกเมื่อ: ${exportStampText}`, 'sMeta', { mergeAcross: 9 })], 20));
+  pr1Rows.push(xlRow([xlCell('ชื่อโครงการ :', 'sHdrKey', { mergeAcross: 1 }), xlCell(hdrProjTitle, 'sHdrVal', { mergeAcross: 7 })], calcRowHeight(hdrProjTitle, 80, 22, 18)));
+  pr1Rows.push(xlRow([xlCell('ปริมาณงาน :', 'sHdrKey', { mergeAcross: 1 }), xlCell(hdrQtyDesc, 'sHdrVal', { mergeAcross: 7 })], calcRowHeight(hdrQtyDesc, 80, 22, 18)));
+  pr1Rows.push(xlRow([xlCell('สถานที่ก่อสร้าง :', 'sHdrKey', { mergeAcross: 1 }), xlCell(hdrLocDesc, 'sHdrVal', { mergeAcross: 7 })], calcRowHeight(hdrLocDesc, 80, 22, 18)));
+  pr1Rows.push(xlRow([xlCell('หน่วยงานเจ้าของโครงการ :', 'sHdrKey', { mergeAcross: 1 }), xlCell(hdrOwnerDesc, 'sHdrVal', { mergeAcross: 7 })], 22));
+  pr1Rows.push(xlRow([xlCell('ประเภทงานก่อสร้าง :', 'sHdrKey', { mergeAcross: 1 }), xlCell(hdrTypeDesc, 'sHdrVal', { mergeAcross: 7 })], 22));
+  pr1Rows.push(xlRow([xlCell('ประมาณราคาเมื่อวันที่ :', 'sHdrKey', { mergeAcross: 1 }), xlCell(hdrDateDesc, 'sHdrVal', { mergeAcross: 7 })], 22));
   pr1Rows.push(xlRow([xlCell('', 'sPlain')], 6));
   pr1Rows.push(xlRow([
     xlCell('ลำดับ', 'sTh'),
@@ -7910,12 +7988,14 @@ function buildExcelWorkbookPayload(customPrefix) {
     xlCell('หมายเหตุ', 'sTh')
   ], 30));
 
-  const dataStartRow = 7;
-  const nRows = activeRows.length;
+  const nonZeroRows = activeRows.filter(r => round2(r.qty) > 0 && round2(r.unitPrice) > 0);
+  const exportRows = nonZeroRows.length > 0 ? nonZeroRows : activeRows;
+  const dataStartRow = 10;
+  const nRows = exportRows.length;
   const totalRowIdx = dataStartRow + nRows; // แถวรวมค่างานต้นทุน
   const netRowIdx = totalRowIdx + 1;        // แถวสรุปราคากลางสุทธิ
 
-  activeRows.forEach((r, idx) => {
+  exportRows.forEach((r, idx) => {
     const z = idx % 2 === 1 ? 'Z' : '';
     const h = Math.max(calcRowHeight(r.displayName, 44, 22, 18), calcRowHeight(r.note || '', 22, 22, 18));
     const qtyOpts = (r.qtyFormula && String(r.qtyFormula).trim())
@@ -7958,31 +8038,18 @@ function buildExcelWorkbookPayload(customPrefix) {
     xlCell(`ตัวอักษร: ( ${bahtText(finalTotal)} )`, 'sBoldLeft', { mergeAcross: 9, formula: '="ตัวอักษร: ( " & BAHTTEXT(R[-1]C[8]) & " )"' })
   ], 22));
   pr1Rows.push(xlRow([xlCell(mocRef, 'sNoteLeft', { mergeAcross: 9 })], 19));
-  pr1Rows.push(xlRow([xlCell('', 'sPlain')], 14));
-  pr1Rows.push(xlRow([
-    xlCell('(ลงชื่อ)..............................................', 'sSig', { mergeAcross: 2 }),
-    xlCell('(ลงชื่อ)..............................................', 'sSig', { mergeAcross: 2 }),
-    xlCell('(ลงชื่อ)..............................................', 'sSig', { mergeAcross: 2 })
-  ], 20));
-  pr1Rows.push(xlRow([
-    xlCell(`( ${getStr('sigCom1Name')} )`, 'sSig', { mergeAcross: 2 }),
-    xlCell(`( ${getStr('sigCom2Name')} )`, 'sSig', { mergeAcross: 2 }),
-    xlCell(`( ${getStr('sigCom3Name')} )`, 'sSig', { mergeAcross: 2 })
-  ], 20));
-  pr1Rows.push(xlRow([
-    xlCell('ประธานกรรมการกำหนดราคากลาง', 'sSig', { mergeAcross: 2 }),
-    xlCell('กรรมการกำหนดราคากลาง', 'sSig', { mergeAcross: 2 }),
-    xlCell('กรรมการกำหนดราคากลาง', 'sSig', { mergeAcross: 2 })
-  ], 20));
 
-  // ---------- Helper to build ปร.5(1) & ปร.5(2) — พอดี 1 หน้า A4 แนวตั้ง ----------
+  // ---------- Helper to build ปร.1 (ก) [ปร.5(2)] & ปร.5(1) — พอดี 1 หน้า A4 แนวตั้ง ----------
   function buildPR5Sheet(titleText, isCommittee) {
     const cols = [46, 185, 92, 64, 98, 138].map(w => `<Column ss:AutoFitWidth="0" ss:Width="${w}"/>`).join('');
     const rows = [];
     rows.push(xlRow([xlCell(titleText, 'sTitle', { mergeAcross: 5 })], 28));
-    rows.push(xlRow([xlCell(`ส่วนราชการ: ${orgName}  |  แบบเลขที่: ${drawingNo}  |  วันที่: ${thaiDate}  |  น้ำมันโซล่า: ${fuel.toFixed(2)} บ./ลิตร`, 'sMetaLeft', { mergeAcross: 5 })], 20));
-    rows.push(xlRow([xlCell(`ประเภทงาน: งานทาง (${roadLabel}) — ${dimSub} (พื้นที่ ${fmt(areaSurface)} ตร.ม.)`, 'sMetaLeft', { mergeAcross: 5 })], 20));
-    rows.push(xlRow([xlCell(`สถานที่ก่อสร้าง: ${projName} สายทาง ${roadName} (${location})`, 'sMetaLeft', { mergeAcross: 5 })], calcRowHeight(roadName + location, 78, 22, 18)));
+    rows.push(xlRow([xlCell('ชื่อโครงการ :', 'sHdrKey', { mergeAcross: 1 }), xlCell(hdrProjTitle, 'sHdrVal', { mergeAcross: 3 })], calcRowHeight(hdrProjTitle, 52, 22, 18)));
+    rows.push(xlRow([xlCell('ปริมาณงาน :', 'sHdrKey', { mergeAcross: 1 }), xlCell(hdrQtyDesc, 'sHdrVal', { mergeAcross: 3 })], calcRowHeight(hdrQtyDesc, 52, 22, 18)));
+    rows.push(xlRow([xlCell('สถานที่ก่อสร้าง :', 'sHdrKey', { mergeAcross: 1 }), xlCell(hdrLocDesc, 'sHdrVal', { mergeAcross: 3 })], calcRowHeight(hdrLocDesc, 52, 22, 18)));
+    rows.push(xlRow([xlCell('หน่วยงานเจ้าของโครงการ :', 'sHdrKey', { mergeAcross: 1 }), xlCell(hdrOwnerDesc, 'sHdrVal', { mergeAcross: 3 })], 22));
+    rows.push(xlRow([xlCell('ประเภทงานก่อสร้าง :', 'sHdrKey', { mergeAcross: 1 }), xlCell(hdrTypeDesc, 'sHdrVal', { mergeAcross: 3 })], calcRowHeight(hdrTypeDesc, 52, 22, 18)));
+    rows.push(xlRow([xlCell('ประมาณราคาเมื่อวันที่ :', 'sHdrKey', { mergeAcross: 1 }), xlCell(hdrDateDesc, 'sHdrVal', { mergeAcross: 3 })], 22));
     rows.push(xlRow([xlCell('', 'sPlain')], 6));
     rows.push(xlRow([
       xlCell('ลำดับที่', 'sTh'),
@@ -7991,7 +8058,7 @@ function buildExcelWorkbookPayload(customPrefix) {
       xlCell('Factor F', 'sTh'),
       xlCell('รวมค่าก่อสร้าง (บาท)', 'sTh'),
       xlCell('หมายเหตุ', 'sTh')
-    ], 30));
+    ], isCommittee ? 30 : 45));
 
     const ffCondText = `เงื่อนไข Factor F:\n- ล่วงหน้าจ่าย: ${advPay}%\n- ประกันผลงาน: ${retention}%\n- ดอกเบี้ย MLR: ${mlr}%\n- ภาษี VAT: ${vat}%`;
     rows.push(xlRow([
@@ -8001,7 +8068,7 @@ function buildExcelWorkbookPayload(customPrefix) {
       xlCell(ff, 'sTdFF', { type: 'Number', formula: `='แบบ ปร.1 (BOQ)'!R${totalRowIdx}C7` }),
       xlCell(round2(grandTotal), 'sTdNum', { type: 'Number', formula: '=ROUND(RC[-2]*RC[-1],2)' }),
       xlCell(ffCondText, 'sTdWrap', { mergeDown: 2 })
-    ], 28));
+    ], isCommittee ? 28 : 45));
     rows.push(xlRow([
       xlCell(2, 'sTdCenterZ', { type: 'Number' }),
       xlCell('ประเภทงานสะพานและท่อเหลี่ยม', 'sTdLeftZ'),
@@ -8013,19 +8080,17 @@ function buildExcelWorkbookPayload(customPrefix) {
       xlCell('รวมเป็นค่าก่อสร้างทั้งสิ้น', 'sTotLabel', { mergeAcross: 3 }),
       xlCell(round2(grandTotal), 'sTotNum', { type: 'Number', formula: '=SUM(R[-2]C:R[-1]C)' })
     ], 26));
-    // Row 10: สรุป คิดเป็นเงินค่าก่อสร้างประมาณ
     rows.push(xlRow([
       xlCell('สรุป คิดเป็นเงินค่าก่อสร้างประมาณ (ปรับยอด)', 'sNetLabel', { mergeAcross: 3 }),
       xlCell(round2(finalTotal), 'sNetNum', { type: 'Number', formula: `='แบบ ปร.1 (BOQ)'!R${netRowIdx}C9` }),
       xlCell(`(${bahtText(finalTotal)})`, 'sNetText', { formula: '="(" & BAHTTEXT(RC[-1]) & ")"' })
     ], 30));
-    // Row 11-12: ตารางสรุปอัตราเฉลี่ยพร้อมสูตรคำนวณจริง
     rows.push(xlRow([
       xlCell('ความยาวถนน (กม.)', 'sThSub', { mergeAcross: 1 }),
       xlCell('พื้นที่ผิวจราจร (ตร.ม.)', 'sThSub'),
       xlCell('เฉลี่ย ตร.ม. ละ (บาท)', 'sThSub', { mergeAcross: 1 }),
       xlCell('เฉลี่ย กม. ละ (บาท)', 'sThSub')
-    ], 22));
+    ], isCommittee ? 22 : 42));
     rows.push(xlRow([
       xlCell(km, 'sTdNum3', { type: 'Number', mergeAcross: 1 }),
       xlCell(round2(areaSurface), 'sTdNum', { type: 'Number' }),
@@ -8034,9 +8099,9 @@ function buildExcelWorkbookPayload(customPrefix) {
     ], 24));
 
     rows.push(xlRow([xlCell(mocRef, 'sNoteLeft', { mergeAcross: 5 })], 20));
-    rows.push(xlRow([xlCell('', 'sPlain')], 18));
 
     if (isCommittee) {
+      rows.push(xlRow([xlCell('', 'sPlain')], 18));
       rows.push(xlRow([
         xlCell('(ลงชื่อ)........................................', 'sSig', { mergeAcross: 1 }),
         xlCell('(ลงชื่อ)........................................', 'sSig', { mergeAcross: 1 }),
@@ -8058,6 +8123,14 @@ function buildExcelWorkbookPayload(customPrefix) {
         xlCell('', 'sSig', { mergeAcross: 1 })
       ], 20));
     } else {
+      const estPos = splitActingPosition(getStr('sigEstPos'));
+      const chkPos = splitActingPosition(getStr('sigChkPos'));
+      const app1Pos = splitActingPosition(getStr('sigApp1Pos'));
+      const app2Pos = splitActingPosition(getStr('sigApp2Pos'));
+
+      rows.push(xlRow([xlCell('', 'sPlain')], 20));
+      rows.push(xlRow([xlCell('', 'sPlain')], 20));
+      rows.push(xlRow([xlCell('', 'sPlain')], 18));
       rows.push(xlRow([
         xlCell('ประมาณราคา ................................................', 'sSig', { mergeAcross: 2 }),
         xlCell('ตรวจ ................................................', 'sSig', { mergeAcross: 2 })
@@ -8067,9 +8140,16 @@ function buildExcelWorkbookPayload(customPrefix) {
         xlCell(`( ${getStr('sigChkName')} )`, 'sSig', { mergeAcross: 2 })
       ], 20));
       rows.push(xlRow([
-        xlCell(`ตำแหน่ง ${getStr('sigEstPos')}`, 'sSigWrap', { mergeAcross: 2 }),
-        xlCell(`ตำแหน่ง ${getStr('sigChkPos')}`, 'sSigWrap', { mergeAcross: 2 })
+        xlCell(estPos.line1, 'sSigWrap', { mergeAcross: 2 }),
+        xlCell(chkPos.line1, 'sSigWrap', { mergeAcross: 2 })
       ], 28));
+      if (estPos.line2 || chkPos.line2) {
+        rows.push(xlRow([
+          xlCell(estPos.line2, 'sSigWrap', { mergeAcross: 2 }),
+          xlCell(chkPos.line2, 'sSigWrap', { mergeAcross: 2 })
+        ], 24));
+      }
+      rows.push(xlRow([xlCell('', 'sPlain')], 28));
       rows.push(xlRow([xlCell('', 'sPlain')], 18));
       rows.push(xlRow([
         xlCell('เห็นชอบ ................................................', 'sSig', { mergeAcross: 2 }),
@@ -8080,15 +8160,21 @@ function buildExcelWorkbookPayload(customPrefix) {
         xlCell(`( ${getStr('sigApp2Name')} )`, 'sSig', { mergeAcross: 2 })
       ], 20));
       rows.push(xlRow([
-        xlCell(`ตำแหน่ง ${getStr('sigApp1Pos')}`, 'sSigWrap', { mergeAcross: 2 }),
-        xlCell(`ตำแหน่ง ${getStr('sigApp2Pos')}`, 'sSigWrap', { mergeAcross: 2 })
+        xlCell(app1Pos.line1, 'sSigWrap', { mergeAcross: 2 }),
+        xlCell(app2Pos.line1, 'sSigWrap', { mergeAcross: 2 })
       ], 28));
+      if (app1Pos.line2 || app2Pos.line2) {
+        rows.push(xlRow([
+          xlCell(app1Pos.line2, 'sSigWrap', { mergeAcross: 2 }),
+          xlCell(app2Pos.line2, 'sSigWrap', { mergeAcross: 2 })
+        ], 24));
+      }
     }
     return { cols, rows };
   }
 
   const pr5_1 = buildPR5Sheet('สรุปผลการประมาณราคาก่อสร้าง (แบบ ปร.5(1) - คณะกรรมการกำหนดราคากลาง)', true);
-  const pr5_2 = buildPR5Sheet('สรุปผลการประมาณราคาก่อสร้าง (แบบ ปร.5(2) - ผู้ประมาณการ / อนุมัติ)', false);
+  const pr5_2 = buildPR5Sheet('สรุปผลการประมาณราคาก่อสร้าง (แบบ ปร.1 (ก) - ผู้ประมาณการ / อนุมัติ)', false);
 
   // ---------- SHEET 4: วิเคราะห์ Unit Cost ----------
   const ucCols = [38, 215, 425, 92, 60].map(w => `<Column ss:AutoFitWidth="0" ss:Width="${w}"/>`).join('');
@@ -8276,6 +8362,8 @@ function buildExcelWorkbookPayload(customPrefix) {
    <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
    <Font ss:FontName="TH Sarabun PSK" ss:Size="14" ss:Color="#0F172A"/>
   </Style>
+  ${tdStyle('sHdrKey', 'Right', { bold: true, size: 15, color: '#0F172A' })}
+  ${tdStyle('sHdrVal', 'Left', { wrap: true, size: 15, color: '#0F172A' })}
   ${tdStyle('sTh', 'Center', { bg: '#1B365D', color: '#FFFFFF', bold: true, wrap: true, size: 15 })}
   ${tdStyle('sThSub', 'Center', { bg: '#E2E8F0', color: '#1B365D', bold: true, wrap: true, size: 14 })}
   ${tdStyle('sTdLeft', 'Left', { wrap: true })}
@@ -8311,8 +8399,8 @@ function buildExcelWorkbookPayload(customPrefix) {
  <Styles>${stylesXml}
  </Styles>
  ${makeSheet('แบบ ปร.1 (BOQ)', pr1Cols, pr1Rows, true, pr1FitH)}
- ${makeSheet('แบบ ปร.5(1) คณะกรรมการ', pr5_1.cols, pr5_1.rows, false, 1)}
  ${makeSheet('แบบ ปร.5(2) อนุมัติ', pr5_2.cols, pr5_2.rows, false, 1)}
+ ${makeSheet('แบบ ปร.5(1) คณะกรรมการ', pr5_1.cols, pr5_1.rows, false, 1)}
  ${makeSheet('วิเคราะห์ Unit Cost', ucCols, ucRows, true, 0)}
  ${makeSheet('ถอดปริมาณงาน (QTO)', qtoCols, qtoRowsXml, false, 1)}
  ${makeSheet('วัสดุและค่าขนส่ง', matCols, matRowsXml, true, 0)}
