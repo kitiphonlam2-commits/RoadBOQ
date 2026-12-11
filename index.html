@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RoadEst 2569 Pro — ประมาณราคาถนน + แบบก่อสร้าง CAD A3 (อัปเดตภาพเหล็กเสริมเปลี่ยนชัดเจนครบทุกแบบ: รูปตัด แปลน รอยต่อทั้ง 3 แบบ และภาพขยายเหล็กสด) v74</title>
+<title>RoadEst 2569 Pro — ประมาณราคาถนน + แบบก่อสร้าง CAD A3 (แก้บรรทัดอ้างอิงพาณิชย์ซ้อนกันใน ปร.5 + หน้าต่างแสดงตัวอย่างตาราง ปร.1 และ ปร.5 ก่อนสั่งพิมพ์) v78</title>
 <style>
   :root {
     --base-font: 19px;
@@ -1786,7 +1786,7 @@
     width: 86%;
     margin: 0.4mm auto 0.4mm;
   }
-  .tb-sig-pos { font-size: 9.6pt; line-height: 1.06; }
+  .tb-sig-pos { font-size: 9.4pt; line-height: 1.12; text-align: center; }
   .a3-titleblock.tb-compact .tb-logo-cell { height: 32mm; }
   .a3-titleblock.tb-compact .tb-proj-cell { height: 26mm; }
   .a3-titleblock.tb-compact .tb-loc-cell { height: 21mm; }
@@ -2500,6 +2500,119 @@
     color: var(--text);
   }
 
+
+  /* ==================== v78: PR1 / PR5 PRINT PREVIEW MODAL ==================== */
+  #prPrintPreviewModal .modal-card {
+    max-width: 1180px;
+    width: 96vw;
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #prPrintPreviewModal .preview-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--surface-subtle);
+    border-bottom: 1.5px solid var(--border);
+  }
+  #prPrintPreviewModal .preview-stage {
+    flex: 1;
+    overflow: auto;
+    background: #cbd5e1;
+    padding: 20px 16px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  body.theme-dark #prPrintPreviewModal .preview-stage {
+    background: #0f172a;
+  }
+  #prPrintPreviewModal .preview-paper-wrap {
+    transform-origin: top center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+  #prPrintPreviewModal .preview-a4-sheet {
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.28);
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    padding: 18px 24px;
+    font-family: 'TH Sarabun New', 'TH Sarabun PSK', 'Sarabun', sans-serif;
+    box-sizing: border-box;
+  }
+  #prPrintPreviewModal .preview-a4-sheet.landscape {
+    width: 297mm;
+    max-width: 100%;
+  }
+  #prPrintPreviewModal .preview-a4-sheet.portrait {
+    width: 210mm;
+    max-width: 100%;
+  }
+  #prPrintPreviewModal .preview-a4-sheet h2 {
+    text-align: center;
+    margin: 0 0 6px;
+    font-size: 21px;
+    color: #1b365d;
+  }
+  #prPrintPreviewModal .preview-a4-sheet table {
+    width: 100% !important;
+    min-width: 0 !important;
+    border-collapse: collapse;
+    font-size: 15.5px;
+  }
+  #prPrintPreviewModal .preview-a4-sheet table th {
+    background: #1b365d !important;
+    color: #ffffff !important;
+    border: 1px solid #334155 !important;
+    padding: 5px 6px;
+    text-align: center;
+  }
+  #prPrintPreviewModal .preview-a4-sheet table td {
+    border: 1px solid #64748b !important;
+    padding: 4px 6px;
+    color: #000000 !important;
+  }
+  #prPrintPreviewModal .preview-a4-sheet table.meta-hdr-tbl td {
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+  }
+  #prPrintPreviewModal .preview-a4-sheet tr.total-row td {
+    background: #dbeafe !important;
+    color: #1b365d !important;
+    font-weight: 700 !important;
+  }
+  #prPrintPreviewModal .preview-a4-sheet tr.net-total-row td {
+    background: #dcfce7 !important;
+    color: #065f46 !important;
+    font-weight: 700 !important;
+    border-bottom: 3px double #065f46 !important;
+  }
+  #prPrintPreviewModal .preview-a4-sheet .pr5-sub-th {
+    background: #e2e8f0 !important;
+    color: #1b365d !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+  }
+  #prPrintPreviewModal .preview-mode-btn.active {
+    background: var(--accent) !important;
+    color: #ffffff !important;
+    border-color: var(--accent) !important;
+  }
+  @media print {
+    #prPrintPreviewModal { display: none !important; }
+    .panel.print-page-break { page-break-before: always !important; break-before: page !important; }
+  }
 </style>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -2850,7 +2963,7 @@
     <div class="section-title" style="margin-top:24px;">🌐 คู่มือการนำโปรแกรมนี้ขึ้นเว็บฟรี (GitHub Pages / Google Sites)</div>
     <div class="note-box" style="background:#f8fafc;border-color:#cbd5e1;">
       <strong>วิธีขึ้นเว็บผ่าน GitHub Pages (ใช้งานได้ทั้งคอมพิวเตอร์และ iPhone ฟรี 100%):</strong><br>
-      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v74.html</code> เป็น <strong><code>index.html</code></strong><br>
+      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v78.html</code> เป็น <strong><code>index.html</code></strong><br>
       2. เข้าเว็บ GitHub สร้าง Repository ใหม่ (เช่น <code>road-estimator-2569</code>) แล้วอัปโหลดไฟล์ <code>index.html</code> เข้าไป<br>
       3. ไปที่เมนู <strong>Settings → Pages → Branch: main → กด Save</strong> รอ 1 นาที จะได้ลิงก์เว็บใช้งานทันที (และสามารถนำลิงก์ไปฝังใน <strong>Google Sites</strong> ด้วยเมนู <em>Embed → By URL</em> ได้เช่นกัน)
     </div>
@@ -2949,7 +3062,7 @@
         <div class="field"><label>ความหนาทรายรองพื้น (ม.)</label><input type="number" step="0.01" id="sandT" value="0" oninput="syncLayerFromNum('sand', this.value)"></div>
         <div class="field field-wide">
           <label>ชนิดคอนกรีต (มถ.101-2550 / ทล.)</label>
-          <select id="concGrade" onchange="recalcAll()">
+          <select id="concGrade" onchange="onConcreteSteelChange()" oninput="onConcreteSteelChange()">
             <option value="lean">คอนกรีตหยาบ Lean 1:3:6 — 180 กก./ตร.ซม. รูปลูกบาศก์ (140 กก./ตร.ซม. ทรงกระบอก)</option>
             <option value="c1">ค1 — 180 กก./ตร.ซม. รูปลูกบาศก์ (140 กก./ตร.ซม. ทรงกระบอก) [มถ.101-2550]</option>
             <option value="c210">คอนกรีต 210 กก./ตร.ซม. รูปลูกบาศก์ (180 กก./ตร.ซม. ทรงกระบอก) [โครงสร้างทั่วไป]</option>
@@ -2966,7 +3079,7 @@
         </div>
         <div class="field">
           <label>ชนิดเหล็กเสริม</label>
-          <select id="steelType" onchange="toggleWireMeshSelect();recalcAll()">
+          <select id="steelType" onchange="onConcreteSteelChange()" oninput="onConcreteSteelChange()">
             <option value="WIRE MESH" selected>WIRE MESH (ตะแกรงเหล็กไวร์เมช มอก.737)</option>
             <option value="เหล็กเส้นกลม">เหล็กเส้นกลม (SR24)</option>
             <option value="เหล็กข้ออ้อย">เหล็กข้ออ้อย (SD40)</option>
@@ -2974,7 +3087,7 @@
         </div>
         <div class="field field-wide" id="wireMeshSizeField">
           <label>ขนาดตะแกรงเหล็กไวร์เมช (Wire Mesh · มอก.737-2549 · Yield ≥ 5,500 กก./ตร.ซม.)</label>
-          <select id="wireMeshSize" onchange="recalcAll()">
+          <select id="wireMeshSize" onchange="onConcreteSteelChange()" oninput="onConcreteSteelChange()">
             <option value="wm4_20" selected>Ø 4 มม. @ 0.20 × 0.20 ม. (น้ำหนัก 0.99 กก./ตร.ม.) — มาตรฐานถนนทั่วไป</option>
             <option value="wm4_15">Ø 4 มม. @ 0.15 × 0.15 ม. (น้ำหนัก 1.32 กก./ตร.ม.) — ถนนซอย/ชุมชน</option>
             <option value="wm4_1030">Ø 4 มม. @ 0.10 × 0.30 ม. (น้ำหนัก 1.32 กก./ตร.ม.) — แบบมาตรฐานถนนในหมู่บ้าน มทช./อปท.</option>
@@ -2989,7 +3102,7 @@
         </div>
         <div class="field">
           <label>รอยต่อตามยาว (Longitudinal Joint)</label>
-          <select id="hasLongJoint" onchange="recalcAll()">
+          <select id="hasLongJoint" onchange="onConcreteSteelChange()" oninput="onConcreteSteelChange()">
             <option value="มี" selected>มี (แบ่งครึ่งแผง W/2)</option>
             <option value="ไม่มี">ไม่มี (เต็มความกว้าง W)</option>
           </select>
@@ -2998,13 +3111,13 @@
         <div class="field"><label>ระยะ Expansion Joint (ม.)</label><input type="number" step="10" id="expSpace" value="100" oninput="recalcAll()"></div>
         <div class="field"><label>ขนาดเหล็ก Dowel / Tie (มม.)</label>
           <div style="display:flex;gap:4px;">
-            <select id="dowelDia" onchange="recalcAll()"><option value="15">RB15</option><option value="19" selected>RB19</option></select>
-            <select id="tieDia" onchange="recalcAll()"><option value="12" selected>DB12</option><option value="16">DB16</option></select>
+            <select id="dowelDia" onchange="onConcreteSteelChange()" oninput="onConcreteSteelChange()"><option value="15">RB15</option><option value="19" selected>RB19</option></select>
+            <select id="tieDia" onchange="onConcreteSteelChange()" oninput="onConcreteSteelChange()"><option value="12" selected>DB12</option><option value="16">DB16</option></select>
           </div>
         </div>
         <div class="field field-wide">
           <label>เกณฑ์การรับกำลังอัดคอนกรีตกรณีอายุไม่ครบ 28 วัน (แสดงในรายการประกอบแบบ A3 อัตโนมัติ)</label>
-          <select id="concAgeRule" onchange="recalcAll()">
+          <select id="concAgeRule" onchange="onConcreteSteelChange()" oninput="onConcreteSteelChange()">
             <option value="early_ok" selected>รับรองตามหลักวิศวกรรม: หากอายุไม่ครบ 28 วัน แต่ผลทดสอบรับกำลังอัดประลัยไม่น้อยกว่าที่กำหนดในแบบ ให้ถือว่าผ่านเกณฑ์ตามข้อกำหนดทางวิศวกรรม</option>
             <option value="strict_28">เกณฑ์ปกติ: ทดสอบกำลังอัดประลัยเมื่อคอนกรีตมีอายุครบ 28 วันเต็มตามมาตรฐาน</option>
           </select>
@@ -4140,6 +4253,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-primary btn-sm" onclick="addA3Signatory()">➕ เพิ่มช่องผู้ลงนามในแบบ</button>
+                <button type="button" class="btn btn-blue btn-sm" onclick="syncTab1SignersToA3()">🔄 ดึงผู้ลงนามจากแท็บ 1 ลงแบบ A3</button>
                 <button type="button" class="btn btn-light btn-sm" onclick="resetA3Signatories()">🔄 คืนค่าผู้ลงนามมาตรฐาน (6 ช่อง)</button>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
@@ -4376,6 +4490,37 @@ function doPost(e) {
           <button type="button" class="btn btn-primary" style="background:#15803d;" id="btnRunMultiExcel" onclick="runMultiProjectExcelExport()">📗 ส่งออกที่เลือก (<span id="multiExcelSelCnt">0</span> โครงการ)</button>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PRINT PREVIEW MODAL FOR PR1 & PR5 -->
+<div id="prPrintPreviewModal" class="modal-backdrop no-print" onclick="if(event.target===this) closePrPrintPreview()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="prPreviewModalTitle">🖨️ ตัวอย่างตาราง ปร.1 / ปร.5 ก่อนสั่งพิมพ์</h3>
+      <button type="button" class="modal-close" onclick="closePrPrintPreview()">&times;</button>
+    </div>
+    <div class="preview-toolbar">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-light btn-sm preview-mode-btn" id="btnPrevPr1" onclick="switchPrPreviewMode('tab-pr1')">📄 แบบ ปร.1 (แนวนอน)</button>
+        <button type="button" class="btn btn-light btn-sm preview-mode-btn" id="btnPrevPr5" onclick="switchPrPreviewMode('tab-pr5')">📑 แบบ ปร.1 (ก) และ ปร.5(1) (แนวตั้ง)</button>
+        <button type="button" class="btn btn-light btn-sm preview-mode-btn" id="btnPrevBoth" onclick="switchPrPreviewMode('both')">📚 ดูรวม ปร.1 + ปร.5</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <label style="font-size:15px;font-weight:700;color:var(--muted);">ย่อ/ขยาย:</label>
+        <select id="prPreviewZoomSel" onchange="applyPrPreviewZoom()" style="padding:4px 8px;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:15px;background:var(--input-bg);color:var(--text);">
+          <option value="0.75">75%</option>
+          <option value="0.88">88%</option>
+          <option value="1.00" selected>100%</option>
+        </select>
+        <button type="button" class="btn btn-primary" onclick="confirmPrPrintFromPreview()">🖨️ ยืนยันสั่งพิมพ์ (Print)</button>
+        <button type="button" class="btn btn-light" onclick="closePrPrintPreview()">✕ ปิด</button>
+      </div>
+    </div>
+    <div class="preview-stage" id="prPreviewStage">
+      <div class="preview-paper-wrap" id="prPreviewPaperWrap"></div>
     </div>
   </div>
 </div>
@@ -6275,22 +6420,18 @@ function recalcAll() {
       steelDesc = `${wmSpec.fullLabel} (ราคา ${fmt(wmMat.total)} × เผื่อทาบ 10% = ${fmt(wmMatC)} + ค่าแรงวาง ว 809 ข้อ 1.10.4 = ${fmt(wmLabC)}) = ${fmt(steelSqmCost)} บ./ตร.ม.`;
     } else if (steelType === 'เหล็กเส้นกลม') {
       const kgPerSqm = 2.40; // RB6/RB9 ตะแกรง @0.20 ม.
-      const rateKg = round2((matMap.rb6.total + getLabor('rebarSmall')) / 1000);
+      const rateKg = round2((((matMap.rb6 && matMap.rb6.total) || 19000) + getLabor('rebarSmall')) / 1000);
       steelSqmCost = round2(kgPerSqm * rateKg);
       steelDesc = `เหล็กเส้นกลม SR24 (${kgPerSqm} กก./ตร.ม. × ${fmt(rateKg)} บ./กก. [รวมค่าแรง ว 809 ข้อ 1.10.1 = ${fmt(getLabor('rebarSmall'),0)} บ./ตัน]) = ${fmt(steelSqmCost)} บ./ตร.ม.`;
     } else {
       const kgPerSqm = 4.44; // DB12 ตะแกรง @0.20 ม.
-      const rateKg = round2((matMap.db12.total + getLabor('rebarMed')) / 1000);
+      const rateKg = round2((((matMap.db12 && matMap.db12.total) || 18000) + getLabor('rebarMed')) / 1000);
       steelSqmCost = round2(kgPerSqm * rateKg);
       steelDesc = `เหล็กข้ออ้อย SD40 (${kgPerSqm} กก./ตร.ม. × ${fmt(rateKg)} บ./กก. [รวมค่าแรง ว 809 ข้อ 1.10.2 = ${fmt(getLabor('rebarMed'),0)} บ./ตัน]) = ${fmt(steelSqmCost)} บ./ตร.ม.`;
     }
 
-    // อัปเดตกล่องแสดงข้อกำหนดทางวิศวกรรมกำลังอัดคอนกรีตในแท็บ 1
-    const concAgeRule = getStr('concAgeRule', 'early_ok');
-    const concEngBox = document.getElementById('concEngSpecPreview');
-    if (concEngBox) {
-      concEngBox.innerHTML = `<strong style="color:var(--primary);">📋 ข้อกำหนดกำลังอัดคอนกรีตและเหล็กเสริม (อัปเดตสดตามที่เลือก — แสดงในแบบก่อสร้าง A3):</strong><br>คอนกรีตชนิด <strong>${cSpec.label}</strong> หนา <strong>${T.toFixed(2)} ม.</strong> เสริม <strong>${steelFullLabel}</strong> — ${getConcreteStrengthSpecClause(cSpec, concAgeRule)}${buildSteelDetailMiniSVG()}`;
-    }
+    // อัปเดตกล่องแสดงข้อกำหนดทางวิศวกรรมกำลังอัดคอนกรีตและภาพขยายเหล็กเสริมในแท็บ 1
+    updateConcSteelPreviewBox();
 
     let concPerCum = 0, concDesc = '';
     if (concMode === 'ready') {
@@ -6311,7 +6452,7 @@ function recalcAll() {
 
     // ==================== แยกวิเคราะห์ราคาต่อหน่วย รอยต่อ 3 แบบ (Expansion / Contraction / Longitudinal Joint) ====================
     const dowelDia = parseInt(getStr('dowelDia', '19'), 10) || 19;
-    const dowelMat = dowelDia === 15 ? matMap.rb15 : matMap.rb19;
+    const dowelMat = (dowelDia === 15 ? matMap.rb15 : matMap.rb19) || matMap.rb19 || { total: 19000 };
     const dowelLaborTon = dowelDia <= 16 ? getLabor('rebarMed') : getLabor('rebarLarge');
     const dowelRef = dowelDia <= 16 ? '1.10.2' : '1.10.3';
     const dowelPriceKg = round2((dowelMat.total + dowelLaborTon) / 1000);
@@ -6355,7 +6496,7 @@ function recalcAll() {
 
     // 3) Longitudinal Joint (รอยต่อตามยาว)
     const tieDia = parseInt(getStr('tieDia', '12'), 10) || 12;
-    const tieMat = tieDia === 16 ? matMap.db16 : matMap.db12;
+    const tieMat = (tieDia === 16 ? matMap.db16 : matMap.db12) || matMap.db12 || { total: 18000 };
     const tieLaborTon = getLabor('rebarMed'); // ว 809 ข้อ 1.10.2 (10-16 มม.) = 3,900 บ./ตัน
     const tiePriceKg = round2((tieMat.total + tieLaborTon) / 1000);
     const nTie = Math.max(1, Math.round(panelL / 0.5));
@@ -7061,9 +7202,13 @@ function recalcAll() {
     document.getElementById('statusText').textContent = '✅ ระบบพร้อมใช้งาน — คำนวณล่าสุด ' + new Date().toLocaleTimeString('th-TH');
   } catch (err) {
     const sb = document.getElementById('statusBar');
-    sb.classList.add('err');
-    document.getElementById('statusText').textContent = '❌ พบข้อผิดพลาด: ' + err.message;
+    if (sb) sb.classList.add('err');
+    const stT = document.getElementById('statusText');
+    if (stT) stT.textContent = '❌ พบข้อผิดพลาด: ' + err.message;
     console.error(err);
+    try { updateConcSteelPreviewBox(); } catch (_) {}
+    try { renderLiveCrossSection(); } catch (_) {}
+    try { renderA3Drawings(); } catch (_) {}
   }
 }
 
@@ -7553,11 +7698,6 @@ function renderPR5(directTotal, ff, grandRoadTotal, finalTotal, dimSub, L, areaS
       <td colspan="2" class="num" style="font-weight:700;color:#1b365d;">${fmt(avgSqm, 0)}</td>
       <td class="num" style="font-weight:700;color:#1b365d;">${fmt(avgKm, 0)}</td>
     </tr>
-    <tr>
-      <td colspan="6" style="font-size:13.5px;color:#334155;border:none !important;padding-top:6px;">
-        อ้างอิงราคาวัสดุ: ${MOC_DATA.office} (งวดเดือน/ปี: ${cleanPeriodLabel(MOC_DATA.period)})
-      </td>
-    </tr>
   `;
   document.getElementById('pr5Body1').innerHTML = bodyHtml;
   document.getElementById('pr5Body2').innerHTML = bodyHtml;
@@ -7573,20 +7713,26 @@ function escHtml(s) {
 }
 
 function splitActingPosition(posStr) {
-  const s = String(posStr || '').trim().replace(/\s+/g, ' ');
-  const kw = 'รักษาราชการแทน';
-  const idx = s.indexOf(kw);
-  if (idx >= 0) {
-    const before = s.slice(0, idx).trim();
-    const after = s.slice(idx + kw.length).trim();
-    return {
-      line1: before ? `${before}  ${kw}` : kw,
-      line2: after
-    };
+  const s = String(posStr || '').trim().replace(/^ตำแหน่ง\s*/, '').replace(/\s+/g, ' ');
+  if (!s) return { line1: '', line2: '', isActing: false };
+  const keywords = ['รักษาราชการแทน', 'รักษาการในตำแหน่ง', 'ปฏิบัติราชการแทน', 'รักษาการแทน'];
+  for (let i = 0; i < keywords.length; i++) {
+    const kw = keywords[i];
+    const idx = s.indexOf(kw);
+    if (idx >= 0) {
+      const before = s.slice(0, idx).trim();
+      const after = s.slice(idx + kw.length).trim();
+      return {
+        line1: before ? `${before} ${kw}` : kw,
+        line2: after,
+        isActing: true
+      };
+    }
   }
   return {
-    line1: s ? `ตำแหน่ง ${s}` : '',
-    line2: ''
+    line1: `ตำแหน่ง ${s}`,
+    line2: '',
+    isActing: false
   };
 }
 
@@ -7610,7 +7756,7 @@ function updateSigners() {
   setAll('s-app2p', getStr('sigApp2Pos'));
   setPosFmt('s-app2p-fmt', getStr('sigApp2Pos'));
   setAll('s-com1', getStr('sigCom1Name'));
-  setAll('s-com1p', getStr('sigCom1Pos'));
+  setPosFmt('s-com1p', getStr('sigCom1Pos'));
   setAll('s-com2', getStr('sigCom2Name'));
   setAll('s-com3', getStr('sigCom3Name'));
 }
@@ -7736,14 +7882,116 @@ function updateOfficialPrintHeaders() {
   );
 }
 
-function printSection(id) {
+let CURRENT_PR_PREVIEW_MODE = 'tab-pr1';
+
+function buildCleanPreviewSheet(sheetEl, orientation) {
+  const clone = sheetEl.cloneNode(true);
+  clone.removeAttribute('style');
+  clone.classList.remove('a4-sheet');
+  clone.classList.add('preview-a4-sheet', orientation);
+
+  // ลบองค์ประกอบที่ไม่พิมพ์ (ปุ่ม, ช่องติ๊กเลือก, ช่องลบ, แถบทิป)
+  clone.querySelectorAll('.no-print, .qty-formula-tag').forEach(el => el.remove());
+
+  // แปลงช่อง input ในตารางให้เป็นข้อความสะอาดเหมือนกระดาษพิมพ์จริง
+  const origInputs = sheetEl.querySelectorAll('input');
+  const cloneInputs = clone.querySelectorAll('input');
+  cloneInputs.forEach((inp, i) => {
+    const val = (inp.value || '').trim();
+    const span = document.createElement('span');
+    span.textContent = val;
+    if (inp.classList.contains('qty-formula-inp')) span.style.fontWeight = '700';
+    inp.parentNode.replaceChild(span, inp);
+  });
+
+  // ลบ table-wrap overflow เพื่อแสดงตารางเต็มหน้ากระดาษ
+  clone.querySelectorAll('.table-wrap').forEach(tw => {
+    tw.style.overflow = 'visible';
+  });
+
+  return clone;
+}
+
+function openPrPrintPreview(mode) {
+  CURRENT_PR_PREVIEW_MODE = mode || 'tab-pr1';
   updateOfficialPrintHeaders();
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('print-target'));
-  const target = document.getElementById(id);
-  if (target) target.classList.add('print-target');
+  const modal = document.getElementById('prPrintPreviewModal');
+  if (!modal) { executeDirectPrint(CURRENT_PR_PREVIEW_MODE); return; }
+  renderPrPrintPreviewContent();
+  modal.classList.add('open');
+}
+
+function switchPrPreviewMode(mode) {
+  CURRENT_PR_PREVIEW_MODE = mode;
+  renderPrPrintPreviewContent();
+}
+
+function renderPrPrintPreviewContent() {
+  const wrap = document.getElementById('prPreviewPaperWrap');
+  const titleEl = document.getElementById('prPreviewModalTitle');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+
+  const btn1 = document.getElementById('btnPrevPr1');
+  const btn5 = document.getElementById('btnPrevPr5');
+  const btnB = document.getElementById('btnPrevBoth');
+  if (btn1) btn1.classList.toggle('active', CURRENT_PR_PREVIEW_MODE === 'tab-pr1');
+  if (btn5) btn5.classList.toggle('active', CURRENT_PR_PREVIEW_MODE === 'tab-pr5');
+  if (btnB) btnB.classList.toggle('active', CURRENT_PR_PREVIEW_MODE === 'both');
+
+  if (CURRENT_PR_PREVIEW_MODE === 'tab-pr1' || CURRENT_PR_PREVIEW_MODE === 'both') {
+    const pr1Sheets = document.querySelectorAll('#tab-pr1 .a4-sheet');
+    pr1Sheets.forEach(sh => wrap.appendChild(buildCleanPreviewSheet(sh, 'landscape')));
+  }
+  if (CURRENT_PR_PREVIEW_MODE === 'tab-pr5' || CURRENT_PR_PREVIEW_MODE === 'both') {
+    const pr5Sheets = document.querySelectorAll('#tab-pr5 .a4-sheet');
+    pr5Sheets.forEach(sh => wrap.appendChild(buildCleanPreviewSheet(sh, 'portrait')));
+  }
+
+  if (titleEl) {
+    if (CURRENT_PR_PREVIEW_MODE === 'tab-pr1') titleEl.textContent = '🖨️ ตัวอย่างก่อนพิมพ์: แบบสรุปราคากลาง (ปร.1) — A4 แนวนอน';
+    else if (CURRENT_PR_PREVIEW_MODE === 'tab-pr5') titleEl.textContent = '🖨️ ตัวอย่างก่อนพิมพ์: แบบ ปร.1 (ก) และ ปร.5(1) — A4 แนวตั้ง';
+    else titleEl.textContent = '🖨️ ตัวอย่างก่อนพิมพ์: ชุดรวมแบบ ปร.1 + ปร.1 (ก) + ปร.5(1)';
+  }
+  applyPrPreviewZoom();
+}
+
+function applyPrPreviewZoom() {
+  const z = parseFloat(getStr('prPreviewZoomSel', '1.00')) || 1.00;
+  const wrap = document.getElementById('prPreviewPaperWrap');
+  if (wrap) wrap.style.transform = `scale(${z})`;
+}
+
+function closePrPrintPreview() {
+  const modal = document.getElementById('prPrintPreviewModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function confirmPrPrintFromPreview() {
+  const mode = CURRENT_PR_PREVIEW_MODE;
+  closePrPrintPreview();
+  setTimeout(() => executeDirectPrint(mode), 120);
+}
+
+function executeDirectPrint(id) {
+  updateOfficialPrintHeaders();
+  document.querySelectorAll('.panel').forEach(p => {
+    p.classList.remove('print-target');
+    p.classList.remove('print-page-break');
+  });
+
+  if (id === 'both') {
+    const p1 = document.getElementById('tab-pr1');
+    const p5 = document.getElementById('tab-pr5');
+    if (p1) p1.classList.add('print-target');
+    if (p5) { p5.classList.add('print-target'); p5.classList.add('print-page-break'); }
+  } else {
+    const target = document.getElementById(id);
+    if (target) target.classList.add('print-target');
+  }
 
   // กำหนดแนวกระดาษ A4 ให้ตรงกับการส่งออก Excel และระเบียบงานสารบรรณ
-  const isLandscape = ['tab-pr1', 'tab-unitcost', 'tab-materials'].includes(id);
+  const isLandscape = ['tab-pr1', 'tab-unitcost', 'tab-materials', 'both'].includes(id);
   let dynStyle = document.getElementById('dynamicPrintPage');
   if (!dynStyle) {
     dynStyle = document.createElement('style');
@@ -7755,6 +8003,14 @@ function printSection(id) {
     : '@media print { @page { size: A4 portrait; margin: 14mm 14mm 12mm 16mm; } }';
 
   window.print();
+}
+
+function printSection(id) {
+  if (id === 'tab-pr1' || id === 'tab-pr5') {
+    openPrPrintPreview(id);
+    return;
+  }
+  executeDirectPrint(id);
 }
 
 function printActiveReport() {
@@ -8834,16 +9090,108 @@ function cancelEditStaff() {
   renderStaffDropdowns();
 }
 
+function propagateStaffEdit(oldName, oldPos, newName, newPos) {
+  const oN = (oldName || '').trim();
+  const oP = (oldPos || '').trim();
+  if (!oN) return;
+
+  // 1) อัปเดตช่องผู้ลงนามในแท็บ 1 (ปร.5 / ปร.1(ก))
+  const pairs = [
+    ['sigEstName', 'sigEstPos'],
+    ['sigChkName', 'sigChkPos'],
+    ['sigApp1Name', 'sigApp1Pos'],
+    ['sigApp2Name', 'sigApp2Pos'],
+    ['sigCom1Name', 'sigCom1Pos']
+  ];
+  pairs.forEach(([nId, pId]) => {
+    const nEl = document.getElementById(nId);
+    const pEl = document.getElementById(pId);
+    if (!nEl || !pEl) return;
+    const curN = nEl.value.trim(), curP = pEl.value.trim();
+    if (curN === oN && curP === oP) {
+      nEl.value = newName;
+      pEl.value = newPos;
+    } else if (curN === oN && oN !== newName) {
+      nEl.value = newName;
+    }
+  });
+  ['sigCom2Name', 'sigCom3Name'].forEach(cId => {
+    const cEl = document.getElementById(cId);
+    if (!cEl) return;
+    const oldComb = oN + (oP ? ' (' + oP + ')' : '');
+    const newComb = newName + (newPos ? ' (' + newPos + ')' : '');
+    if (cEl.value.trim() === oldComb) cEl.value = newComb;
+    else if (oN !== newName && cEl.value.includes(oN)) cEl.value = cEl.value.replace(oN, newName);
+  });
+
+  // 2) อัปเดตช่องผู้ลงนามในแบบก่อสร้าง A3 (A3_SIGNATORIES)
+  let a3Changed = false;
+  if (Array.isArray(A3_SIGNATORIES)) {
+    A3_SIGNATORIES.forEach(sig => {
+      const curN = (sig.name || '').trim();
+      const curP = (sig.pos || '').trim();
+      if (curN === oN && curP === oP) {
+        sig.name = newName;
+        sig.pos = newPos;
+        a3Changed = true;
+      } else if (curN === oN && oN !== newName) {
+        sig.name = newName;
+        a3Changed = true;
+      }
+    });
+  }
+  if (a3Changed) saveA3Signatories();
+}
+
 function saveEditStaff(idx) {
   const nEl = document.getElementById('editStaffName_' + idx);
   const pEl = document.getElementById('editStaffPos_' + idx);
   const newName = (nEl ? nEl.value : '').trim();
   const newPos = (pEl ? pEl.value : '').trim();
   if (!newName) { alert('กรุณากรอกชื่อ-นามสกุลเจ้าหน้าที่'); return; }
-  STAFF_LIST[idx] = { name: newName, pos: newPos || '-' };
+  const oldStaff = STAFF_LIST[idx] || { name: '', pos: '' };
+  const finalPos = newPos || '-';
+  STAFF_LIST[idx] = { name: newName, pos: finalPos };
   EDITING_STAFF_IDX = -1;
+  propagateStaffEdit(oldStaff.name, oldStaff.pos, newName, finalPos);
   saveStaffList();
   renderStaffDropdowns();
+  updateSigners();
+  renderA3Drawings();
+  saveDraftSilent();
+}
+
+function syncTab1SignersToA3() {
+  if (!Array.isArray(A3_SIGNATORIES) || A3_SIGNATORIES.length === 0) return;
+  const estN = getStr('sigEstName').trim(), estP = getStr('sigEstPos').trim();
+  const chkN = getStr('sigChkName').trim(), chkP = getStr('sigChkPos').trim();
+  const app1N = getStr('sigApp1Name').trim(), app1P = getStr('sigApp1Pos').trim();
+  const app2N = getStr('sigApp2Name').trim(), app2P = getStr('sigApp2Pos').trim();
+
+  // หาช่อง "ตรวจสอบ" ช่องสุดท้าย (ผอ.กองช่าง/ผู้ตรวจ) เพื่อไม่ทับช่องหัวหน้าฝ่ายการโยธา
+  let lastChkIdx = -1;
+  A3_SIGNATORIES.forEach((s, i) => {
+    if ((s.role || '').includes('ตรวจ')) lastChkIdx = i;
+  });
+
+  A3_SIGNATORIES.forEach((s, i) => {
+    const r = s.role || '';
+    if (r.includes('สำรวจ') || r.includes('เขียนแบบ')) {
+      if (estN) { s.name = estN; s.pos = estP; }
+    } else if (i === lastChkIdx && chkN) {
+      s.name = chkN; s.pos = chkP;
+    } else if (r.includes('เห็นชอบ')) {
+      if (app1N) { s.name = app1N; s.pos = app1P; }
+    } else if (r.includes('อนุมัติ')) {
+      if (app2N) { s.name = app2N; s.pos = app2P; }
+    }
+  });
+  saveA3Signatories();
+  renderA3SignatoryEditor();
+  renderA3Drawings();
+  saveDraftSilent();
+  const stEl = document.getElementById('statusText');
+  if (stEl) stEl.textContent = '✅ ดึงรายชื่อผู้ลงนามจากแท็บ 1 มาอัปเดตลงกรอบ Title Block แบบ A3 เรียบร้อยแล้ว';
 }
 
 function resetDefaultStaff() {
@@ -9801,8 +10149,8 @@ function getGradePrepSpec() {
 }
 
 function buildCrossSectionSVG(scaleDenom, useMmUnits, customIdPrefix) {
-  if (!lastState || !lastState.W) return '';
-  const st = lastState;
+  const st = getLiveRoadState();
+  if (!st || !st.W) return '';
   const pfx = customIdPrefix || ('h' + Math.floor(Math.random() * 1e5));
   const W = Math.max(2, st.W || 4);
   const _shMode = getStr('shoulderMode', 'base_comp_15');
@@ -10297,22 +10645,73 @@ function buildCrossSectionSVG(scaleDenom, useMmUnits, customIdPrefix) {
   </svg>`;
 }
 
+function getLiveRoadState() {
+  if (lastState && lastState.W) return lastState;
+  const W = Math.max(1, getNum('roadW', 5.0));
+  const L = Math.max(1, getNum('roadL', 200));
+  const T = Math.max(0.05, getNum('roadT', 0.15));
+  const sandT = Math.max(0, getNum('sandT', 0));
+  const shW = Math.max(0, getNum('shoulderW', 0));
+  return {
+    W, L, T, sandT, shW,
+    areaSurface: round2(W * L),
+    dimSub: `กว้าง ${W.toFixed(2)} ม. × ยาว ${L.toFixed(2)} ม. × หนา ${T.toFixed(2)} ม.`
+  };
+}
+
+function updateConcSteelPreviewBox() {
+  const concEngBox = document.getElementById('concEngSpecPreview');
+  if (!concEngBox) return;
+  const cSpec = CONC_SPECS[getStr('concGrade', 'c3')] || CONC_SPECS.c3;
+  const T = getNum('roadT', 0.15);
+  const concAgeRule = getStr('concAgeRule', 'early_ok');
+  const steelFullLabel = getSelectedSteelLabel(false);
+  const dDia = getStr('dowelDia', '19');
+  const tDia = getStr('tieDia', '12');
+  const nowT = new Date().toLocaleTimeString('th-TH');
+  concEngBox.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
+      <strong style="color:var(--primary);">📋 ข้อกำหนดกำลังอัดคอนกรีตและเหล็กเสริม (อัปเดตสดตามที่เลือก — แสดงในแบบก่อสร้าง A3):</strong>
+      <span style="font-size:13px;font-weight:700;color:#0f766e;background:#ccfbf1;padding:1px 9px;border-radius:99px;">✓ อัปเดตแล้ว ${nowT} · ${getSelectedSteelLabel(true)} · RB${dDia} / DB${tDia}</span>
+    </div>
+    คอนกรีตชนิด <strong>${cSpec.label}</strong> หนา <strong>${T.toFixed(2)} ม.</strong> เสริม <strong>${steelFullLabel}</strong> — ${getConcreteStrengthSpecClause(cSpec, concAgeRule)}${buildSteelDetailMiniSVG()}`;
+}
+
+function onConcreteSteelChange() {
+  try { toggleWireMeshSelect(); } catch (e) { console.error(e); }
+  try { updateConcSteelPreviewBox(); } catch (e) { console.error(e); }
+  try { renderLiveCrossSection(); } catch (e) { console.error(e); }
+  try { recalcAll(); } catch (e) { console.error(e); }
+  try { renderLiveCrossSection(); } catch (e) { console.error(e); }
+  try { renderA3Drawings(); } catch (e) { console.error(e); }
+}
+
 function renderLiveCrossSection() {
   const box = document.getElementById('liveCrossSectionBox');
   const planBox = document.getElementById('livePlanViewBox');
   const lbl = document.getElementById('xsecSummaryLabel');
   if (!box) return;
+  const st = getLiveRoadState();
   const scaleDenom = parseInt(getStr('a3ScaleSel', '50'), 10) || 50;
-  box.innerHTML = buildCrossSectionSVG(scaleDenom, false, 'live');
-  if (planBox && lastState && lastState.W) {
-    let pSvg = '';
-    if (CURRENT_ROAD_TYPE === 'concrete') pSvg = buildConcretePlanSVG(lastState);
-    else if (CURRENT_ROAD_TYPE === 'asphalt') pSvg = buildAsphaltMarkingPlanSVG(lastState);
-    else pSvg = buildUnpavedPlanSVG(lastState);
-    planBox.innerHTML = `<div style="width:100%;max-width:860px;margin:0 auto;display:flex;justify-content:center;align-items:center;">${pSvg}</div>`;
+  try {
+    box.innerHTML = buildCrossSectionSVG(scaleDenom, false, 'live');
+  } catch (e) {
+    console.error('buildCrossSectionSVG error:', e);
+    box.innerHTML = `<div style="color:#b91c1c;font-weight:700;padding:10px;">❌ วาดรูปตัดขวางไม่สำเร็จ: ${e.message}</div>`;
   }
-  if (lbl && lastState) {
-    lbl.textContent = `${ROAD_TYPE_META[CURRENT_ROAD_TYPE].label} | ${lastState.dimSub} | พื้นที่ผิวจราจร ${fmt(lastState.areaSurface)} ตร.ม.`;
+  if (planBox && st && st.W) {
+    try {
+      let pSvg = '';
+      if (CURRENT_ROAD_TYPE === 'concrete') pSvg = buildConcretePlanSVG(st);
+      else if (CURRENT_ROAD_TYPE === 'asphalt') pSvg = buildAsphaltMarkingPlanSVG(st);
+      else pSvg = buildUnpavedPlanSVG(st);
+      planBox.innerHTML = `<div style="width:100%;max-width:860px;margin:0 auto;display:flex;justify-content:center;align-items:center;">${pSvg}</div>`;
+    } catch (e) {
+      console.error('buildPlanSVG error:', e);
+      planBox.innerHTML = `<div style="color:#b91c1c;font-weight:700;padding:10px;">❌ วาดรูปแปลนไม่สำเร็จ: ${e.message}</div>`;
+    }
+  }
+  if (lbl && st) {
+    lbl.textContent = `${ROAD_TYPE_META[CURRENT_ROAD_TYPE].label} | ${st.dimSub || ''} | พื้นที่ผิวจราจร ${fmt(st.areaSurface || 0)} ตร.ม.`;
   }
 }
 
@@ -10474,10 +10873,10 @@ function renderA3SignatoryEditor() {
         <button type="button" class="btn btn-light btn-sm" style="padding:1px 5px;margin-left:2px;" title="เลื่อนขึ้น" onclick="moveA3Signatory(${i}, -1)" ${i===0?'disabled':''}>▲</button>
         <button type="button" class="btn btn-light btn-sm" style="padding:1px 5px;" title="เลื่อนลง" onclick="moveA3Signatory(${i}, 1)" ${i===A3_SIGNATORIES.length-1?'disabled':''}>▼</button>
       </td>
-      <td><input type="text" class="txt-left" value="${escAttr(sig.role)}" placeholder="เช่น ตรวจสอบ / เห็นชอบ" oninput="updateA3SigField(${i}, 'role', this.value)"></td>
+      <td><input type="text" class="txt-left" value="${escAttr(sig.role)}" placeholder="เช่น ตรวจสอบ / เห็นชอบ" oninput="updateA3SigField(${i}, 'role', this.value)" onchange="updateA3SigField(${i}, 'role', this.value)"></td>
       <td><select onchange="pickStaffForA3Sig(${i}, this.value); this.value='';">${staffOpts}</select></td>
-      <td><input type="text" class="txt-left" id="a3SigName_${i}" value="${escAttr(sig.name)}" placeholder="ชื่อ-นามสกุล" oninput="updateA3SigField(${i}, 'name', this.value)"></td>
-      <td><input type="text" class="txt-left" id="a3SigPos_${i}" value="${escAttr(sig.pos)}" placeholder="ตำแหน่ง" oninput="updateA3SigField(${i}, 'pos', this.value)"></td>
+      <td><input type="text" class="txt-left" id="a3SigName_${i}" value="${escAttr(sig.name)}" placeholder="ชื่อ-นามสกุล" oninput="updateA3SigField(${i}, 'name', this.value)" onchange="updateA3SigField(${i}, 'name', this.value)"></td>
+      <td><input type="text" class="txt-left" id="a3SigPos_${i}" value="${escAttr(sig.pos)}" placeholder="ตำแหน่ง" oninput="updateA3SigField(${i}, 'pos', this.value)" onchange="updateA3SigField(${i}, 'pos', this.value)"></td>
       <td class="center"><button type="button" class="btn btn-danger btn-sm" onclick="deleteA3Signatory(${i})" title="ลบช่องนี้">✕</button></td>
     </tr>
   `).join('');
@@ -10488,6 +10887,7 @@ function updateA3SigField(idx, field, val) {
   A3_SIGNATORIES[idx][field] = val;
   saveA3Signatories();
   renderA3Drawings();
+  saveDraftSilent();
 }
 
 function pickStaffForA3Sig(sigIdx, staffIdxStr) {
@@ -10502,6 +10902,7 @@ function pickStaffForA3Sig(sigIdx, staffIdxStr) {
   if (pEl) pEl.value = stf.pos;
   saveA3Signatories();
   renderA3Drawings();
+  saveDraftSilent();
 }
 
 function addA3Signatory() {
@@ -10563,15 +10964,21 @@ function buildA3TitleBlock(sheetNo, totalSheets, sheetShort) {
   const densityCls = sigList.length >= 8 ? ' tb-dense' : (sigList.length === 7 ? ' tb-compact' : '');
   const sealPx = sigList.length >= 8 ? 36 : (sigList.length === 7 ? 40 : 46);
 
-  const sigCellsHtml = sigList.map(sig => `
+  const sigCellsHtml = sigList.map(sig => {
+    const sp = splitActingPosition(sig.pos || '');
+    const posHtml = sp.line2
+      ? `${escHtml(sp.line1)}<br>${escHtml(sp.line2)}`
+      : (sp.line1 ? escHtml(sp.line1) : '&nbsp;');
+    return `
     <div class="tb-cell tb-sig-cell">
       <div class="tb-head">${escAttr(sig.role || '')}</div>
       <div class="tb-sig-area">
         <div class="tb-sig-name">${escAttr(sig.name || '................................')}</div>
         <div class="tb-sig-line"></div>
-        <div class="tb-sig-pos">${sig.pos ? 'ตำแหน่ง ' + escAttr(sig.pos) : '&nbsp;'}</div>
+        <div class="tb-sig-pos">${posHtml}</div>
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 
   return `<div class="a3-titleblock${densityCls}">
     <div class="tb-cell tb-logo-cell">
@@ -11639,8 +12046,9 @@ function buildDrainageDetailsSVGs(st) {
 
 function renderA3Drawings() {
   const vp = document.getElementById('a3Viewport');
-  if (!vp || !lastState || !lastState.W) return;
-  const st = lastState;
+  if (!vp) return;
+  const st = getLiveRoadState();
+  if (!st || !st.W) return;
   const org = getStr('orgName', 'เทศบาลตำบลหนองหัวแรต');
   const proj = getStr('projectName', '');
   const road = getStr('roadName', '');
@@ -12496,6 +12904,12 @@ window.addEventListener('DOMContentLoaded', () => {
     recalcAll();
     switchTab('tab-project');
   }
+
+  // ผูก Event Listener เสริมสำหรับชุดควบคุมเหล็กเสริม คสล. เพื่อรับประกันการอัปเดตรูปวาดทันที
+  ['concGrade', 'steelType', 'wireMeshSize', 'hasLongJoint', 'dowelDia', 'tieDia', 'concAgeRule'].forEach(cid => {
+    const el = document.getElementById(cid);
+    if (el) el.addEventListener('change', onConcreteSteelChange);
+  });
 
   // อัปเดตสถานะ Cloud และดึงข้อมูลล่าสุดจาก Google Drive Cloud อัตโนมัติเมื่อเปิดโปรแกรม
   updateCloudUI();
