@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RoadEst 2569 Pro — ประมาณราคาถนน 4 ประเภท + งานท่อระบายน้ำ คสล. และบ่อพัก (ตัดงานรางระบายน้ำออก คงงานท่อระบายน้ำ คสล. แผ่นพื้นรองท่อ และบ่อพัก DS-402 พร้อมแบบ CAD ลายเส้นขาว-ดำ) v98</title>
+<title>RoadEst 2569 Pro — ประมาณราคาถนน 4 ประเภท + งานท่อระบายน้ำ คสล. และบ่อพัก (ตัดข้อความมาตรฐานทางหลวงออกทุกรายการ คงงานถนน ท่อระบายน้ำ และบ่อพัก คสล. พร้อมแบบ CAD ลายเส้นขาว-ดำ) v101</title>
 <style>
   :root {
     --base-font: 19px;
@@ -3281,7 +3281,7 @@
     <div class="section-title" style="margin-top:24px;">🌐 คู่มือการนำโปรแกรมนี้ขึ้นเว็บฟรี (GitHub Pages / Google Sites)</div>
     <div class="note-box" style="background:#f8fafc;border-color:#cbd5e1;">
       <strong>วิธีขึ้นเว็บผ่าน GitHub Pages (ใช้งานได้ทั้งคอมพิวเตอร์และ iPhone ฟรี 100%):</strong><br>
-      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v98.html</code> เป็น <strong><code>index.html</code></strong><br>
+      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v101.html</code> เป็น <strong><code>index.html</code></strong><br>
       2. เข้าเว็บ GitHub สร้าง Repository ใหม่ (เช่น <code>road-estimator-2569</code>) แล้วอัปโหลดไฟล์ <code>index.html</code> เข้าไป<br>
       3. ไปที่เมนู <strong>Settings → Pages → Branch: main → กด Save</strong> รอ 1 นาที จะได้ลิงก์เว็บใช้งานทันที (และสามารถนำลิงก์ไปฝังใน <strong>Google Sites</strong> ด้วยเมนู <em>Embed → By URL</em> ได้เช่นกัน)
     </div>
@@ -3333,9 +3333,9 @@
         <label>📋 เกณฑ์การออกแบบถนนและพิกัดรับน้ำหนักบรรทุกตามแบบมาตรฐาน อปท. (แสดงในแบบแปลน A3 กันหน่วยตรวจสอบ)</label>
         <select id="roadDesignClass" onchange="recalcAll()">
           <option value="apt_local" selected>แบบมาตรฐาน อปท. — ถนนในหมู่บ้าน/ชุมชน (รถบรรทุก ≤ 15 ตัน · เพลาเดี่ยว 8.2 ตัน · ความเร็วออกแบบ 30–40 กม./ชม.)</option>
-          <option value="apt_main">แบบมาตรฐาน อปท./มทช. — ถนนสายหลักเชื่อมตำบล (รถบรรทุก 6–10 ล้อ ≤ 21–25 ตัน · ความเร็วออกแบบ 40–60 กม./ชม.)</option>
+          <option value="apt_main">แบบมาตรฐาน อปท. — ถนนสายหลักเชื่อมตำบล (รถบรรทุก 6–10 ล้อ ≤ 21–25 ตัน · ความเร็วออกแบบ 40–60 กม./ชม.)</option>
           <option value="apt_soi">แบบมาตรฐาน อปท. — ถนนซอย/ทางลำลองเกษตร (รถเก๋ง-กระบะ-รถการเกษตร ≤ 8 ตัน · ห้ามรถบรรทุกหนักวิ่งผ่าน)</option>
-          <option value="apt_heavy">แบบมาตรฐาน ทล./ทช. — ถนนขนส่งหนัก/อุตสาหกรรม (AASHTO H20-44 / HS20-44 · รถบรรทุกหนักตามกฎหมาย ≤ 25 ตัน)</option>
+          <option value="apt_heavy">แบบมาตรฐานงานก่อสร้างทาง — ถนนขนส่งหนัก/อุตสาหกรรม (AASHTO H20-44 / HS20-44 · รถบรรทุกหนักตามกฎหมาย ≤ 25 ตัน)</option>
         </select>
       </div>
     </div>
@@ -3396,7 +3396,7 @@
         <div class="field"><label>ความหนาคอนกรีต (ม.)</label><input type="number" step="0.01" id="roadT" value="0.15" oninput="recalcAll()"></div>
         <div class="field"><label>ความหนาทรายรองพื้น (ม.)</label><input type="number" step="0.01" id="sandT" value="0" oninput="syncLayerFromNum('sand', this.value)"></div>
         <div class="field field-wide">
-          <label>ชนิดคอนกรีต (มถ.101-2550 / ทล.)</label>
+          <label>ชนิดคอนกรีต (มถ.101-2550)</label>
           <select id="concGrade" onchange="onConcreteSteelChange()" oninput="onConcreteSteelChange()">
             <option value="lean">คอนกรีตหยาบ Lean 1:3:6 — 180 กก./ตร.ซม. รูปลูกบาศก์ (140 กก./ตร.ซม. ทรงกระบอก)</option>
             <option value="c1">ค1 — 180 กก./ตร.ซม. รูปลูกบาศก์ (140 กก./ตร.ซม. ทรงกระบอก) [มถ.101-2550]</option>
@@ -3404,12 +3404,12 @@
             <option value="c2">ค2 — 240 กก./ตร.ซม. รูปลูกบาศก์ (210 กก./ตร.ซม. ทรงกระบอก) [มถ.101-2550]</option>
             <option value="c3" selected>ค3 (280) — 280 กก./ตร.ซม. รูปลูกบาศก์ (240 กก./ตร.ซม. ทรงกระบอก) [ผิวทาง คสล. มาตรฐาน อปท./พาณิชย์ฯ]</option>
             <option value="c3_300">ค3 (300) — 300 กก./ตร.ซม. รูปลูกบาศก์ (250 กก./ตร.ซม. ทรงกระบอก) [ผิวทาง คสล. มถ.101-2550]</option>
-            <option value="c3_320">ค3 (320) — 320 กก./ตร.ซม. รูปลูกบาศก์ (270 กก./ตร.ซม. ทรงกระบอก) [ผิวทาง คสล. ทล.]</option>
-            <option value="c3_325">ค3 (325) / Class C — 325 กก./ตร.ซม. รูปลูกบาศก์ (280 กก./ตร.ซม. ทรงกระบอก) [ผิวทาง คสล. มทช.]</option>
-            <option value="ab_struct">Class A &amp; B โครงสร้าง — 350 กก./ตร.ซม. รูปลูกบาศก์ (280 กก./ตร.ซม. ทรงกระบอก) [ทล.]</option>
-            <option value="ab_bridge">Class A &amp; B สะพาน — 350 กก./ตร.ซม. รูปลูกบาศก์ (280 กก./ตร.ซม. ทรงกระบอก) [ทล.]</option>
+            <option value="c3_320">ค3 (320) — 320 กก./ตร.ซม. รูปลูกบาศก์ (270 กก./ตร.ซม. ทรงกระบอก) [ผิวทาง คสล.]</option>
+            <option value="c3_325">ค3 (325) / Class C — 325 กก./ตร.ซม. รูปลูกบาศก์ (280 กก./ตร.ซม. ทรงกระบอก) [ผิวทาง คสล.]</option>
+            <option value="ab_struct">Class A &amp; B โครงสร้าง — 350 กก./ตร.ซม. รูปลูกบาศก์ (280 กก./ตร.ซม. ทรงกระบอก)</option>
+            <option value="ab_bridge">Class A &amp; B สะพาน — 350 กก./ตร.ซม. รูปลูกบาศก์ (280 กก./ตร.ซม. ทรงกระบอก)</option>
             <option value="c4_380">ค4 (380) — 380 กก./ตร.ซม. รูปลูกบาศก์ (320 กก./ตร.ซม. ทรงกระบอก) [โครงสร้างรับแรงสูง]</option>
-            <option value="c4">ค4 / Special A — 420 กก./ตร.ซม. รูปลูกบาศก์ (350 กก./ตร.ซม. ทรงกระบอก) [ทล. โครงสร้างพิเศษ]</option>
+            <option value="c4">ค4 / Special A — 420 กก./ตร.ซม. รูปลูกบาศก์ (350 กก./ตร.ซม. ทรงกระบอก) [โครงสร้างพิเศษ]</option>
           </select>
         </div>
         <div class="field">
@@ -3425,7 +3425,7 @@
           <select id="wireMeshSize" onchange="onConcreteSteelChange()" oninput="onConcreteSteelChange()">
             <option value="wm4_20" selected>Ø 4 มม. @ 0.20 × 0.20 ม. (น้ำหนัก 0.99 กก./ตร.ม.) — มาตรฐานถนนทั่วไป</option>
             <option value="wm4_15">Ø 4 มม. @ 0.15 × 0.15 ม. (น้ำหนัก 1.32 กก./ตร.ม.) — ถนนซอย/ชุมชน</option>
-            <option value="wm4_1030">Ø 4 มม. @ 0.10 × 0.30 ม. (น้ำหนัก 1.32 กก./ตร.ม.) — แบบมาตรฐานถนนในหมู่บ้าน มทช./อปท.</option>
+            <option value="wm4_1030">Ø 4 มม. @ 0.10 × 0.30 ม. (น้ำหนัก 1.32 กก./ตร.ม.) — แบบมาตรฐานถนนในหมู่บ้าน อปท.</option>
             <option value="wm4_1020">Ø 4 มม. @ 0.10 × 0.20 ม. (น้ำหนัก 1.48 กก./ตร.ม.) — ถนนระยะถี่ตามขวาง</option>
             <option value="wm4_10">Ø 4 มม. @ 0.10 × 0.10 ม. (น้ำหนัก 1.97 กก./ตร.ม.) — ตะแกรงถี่พิเศษ</option>
             <option value="wm6_20">Ø 6 มม. @ 0.20 × 0.20 ม. (น้ำหนัก 2.22 กก./ตร.ม.) — ถนนสายหลัก/รถบรรทุกปานกลาง</option>
@@ -3516,7 +3516,7 @@
       </div>
 
       <div style="margin-top:12px;padding-top:10px;border-top:1px dashed #14b8a6;">
-        <div style="font-weight:700;color:var(--primary);margin-bottom:8px;">🚦 งานเครื่องหมายจราจรและอุปกรณ์อำนวยความปลอดภัย (อ้างอิงมาตรฐาน ทช./ทล.)</div>
+        <div style="font-weight:700;color:var(--primary);margin-bottom:8px;">🚦 งานเครื่องหมายจราจรและอุปกรณ์อำนวยความปลอดภัย (มาตรฐานงานทาง)</div>
         <div class="grid-4">
           <div class="field"><label>ตีเส้นจราจรรวม (ตร.ม. · คำนวณจากกล่อง 🟨 ด้านล่าง)</label><input type="number" step="0.01" id="acMarkingArea" value="40" readonly style="background:#fefce8;color:#854d0e;"></div>
           <div class="field"><label>หลักนำโค้ง คสล. (หลัก · 475 บ.)</label><input type="number" step="1" id="tfGuidePost" value="0" oninput="recalcAll()"></div>
@@ -3705,7 +3705,7 @@
     <!-- 3E. DRAINAGE: PIPES, U-DITCH, V-DITCH, MANHOLE -->
     <details class="clean-collapse accent-sky">
       <summary>
-        <span>🌊 งานท่อระบายน้ำ คสล., แผ่นพื้นรองท่อ และบ่อพัก คสล. (DS-402)</span>
+        <span>🌊 งานท่อระบายน้ำ คสล., แผ่นพื้นรองท่อ และบ่อพัก คสล.</span>
         <span class="sum-hint">คลิกเพื่อกรอกปริมาณ ▾</span>
       </summary>
       <div class="collapse-body">
@@ -3738,13 +3738,13 @@
           <input type="text" id="pipeDepthLabel" value="แปรผันตามสภาพพื้นที่" oninput="renderA3Drawings()">
         </div>
         <div class="field"><label>บ่อพัก คสล. ท่อ Ø 0.30–0.40 ม. (แห่ง)</label><input type="number" step="1" id="mh3040Qty" value="0" oninput="recalcAll()"></div>
-        <div class="field"><label>บ่อพัก คสล. ท่อ Ø 0.60 ม. (แห่ง · DS-402)</label><input type="number" step="1" id="mh60Qty" value="0" oninput="recalcAll()"></div>
-        <div class="field"><label>บ่อพัก คสล. ท่อ Ø 0.80 ม. (แห่ง · DS-402)</label><input type="number" step="1" id="mh80Qty" value="0" oninput="recalcAll()"></div>
-        <div class="field"><label>บ่อพัก คสล. ท่อ Ø 1.00 ม. (แห่ง · DS-402)</label><input type="number" step="1" id="mh100Qty" value="0" oninput="recalcAll()"></div>
-        <div class="field"><label>บ่อพัก คสล. ท่อ Ø 1.20 ม. (แห่ง · DS-402)</label><input type="number" step="1" id="mh120Qty" value="0" oninput="recalcAll()"></div>
+        <div class="field"><label>บ่อพัก คสล. ท่อ Ø 0.60 ม. (แห่ง)</label><input type="number" step="1" id="mh60Qty" value="0" oninput="recalcAll()"></div>
+        <div class="field"><label>บ่อพัก คสล. ท่อ Ø 0.80 ม. (แห่ง)</label><input type="number" step="1" id="mh80Qty" value="0" oninput="recalcAll()"></div>
+        <div class="field"><label>บ่อพัก คสล. ท่อ Ø 1.00 ม. (แห่ง)</label><input type="number" step="1" id="mh100Qty" value="0" oninput="recalcAll()"></div>
+        <div class="field"><label>บ่อพัก คสล. ท่อ Ø 1.20 ม. (แห่ง)</label><input type="number" step="1" id="mh120Qty" value="0" oninput="recalcAll()"></div>
         <div class="field"><label>ความลึกบ่อพักภายใน H (ม., 0=อัตโนมัติตามท่อ)</label><input type="number" step="0.1" id="mhCustomH" value="0" oninput="recalcAll()"></div>
         <div class="field field-wide">
-          <label>ชนิดฝาบ่อพัก (ตามแบบมาตรฐานกรมทางหลวง DS-402)</label>
+          <label>ชนิดฝาบ่อพัก คสล.</label>
           <select id="mhCoverType" onchange="recalcAll()">
             <option value="precast" selected>ฝา คสล. สำเร็จรูป หนา 0.10 ม. + ขอบเหล็กฉาก L50×50×6 ทาสีกันสนิม (Precast Concrete Cover)</option>
             <option value="steel_grating">ฝาตะแกรงเหล็กฉาก+เหล็กเส้น (Steel Grating Cover — ทาสีกันสนิม 2 ชั้น+สีน้ำมัน 1 ชั้น)</option>
@@ -3758,7 +3758,7 @@
     <!-- 3G. TRAFFIC MARKING CALCULATOR (ใช้ได้ทั้งถนน คสล. และถนนลาดยาง) -->
     <details class="clean-collapse" style="border-left-color:#eab308;">
       <summary>
-        <span>🟨 งานตีเส้นจราจรมาตรฐาน อปท. / ทช. / ทล. (คำนวณพื้นที่ ตร.ม. อัตโนมัติ + สร้างแบบขยาย A3)</span>
+        <span>🟨 งานตีเส้นจราจรมาตรฐาน อปท. (คำนวณพื้นที่ ตร.ม. อัตโนมัติ + สร้างแบบขยาย A3)</span>
         <span class="sum-hint" id="markingSumHint">คลิกเพื่อตั้งค่าเส้นจราจร ▾</span>
       </summary>
       <div class="collapse-body">
@@ -3789,7 +3789,7 @@
           <div class="field">
             <label>ความกว้างเส้นมาตรฐาน (ม.)</label>
             <select id="mkLineWidth" onchange="recalcAll()">
-              <option value="0.10" selected>0.10 ม. (ถนนทั่วไป / ทช. / อปท.)</option>
+              <option value="0.10" selected>0.10 ม. (ถนนทั่วไป / อปท.)</option>
               <option value="0.15">0.15 ม. (ทางหลวงสายหลัก / ถนนกว้าง)</option>
             </select>
           </div>
@@ -3805,7 +3805,7 @@
             <label>เส้นแบ่งทิศทางจราจรสีเหลือง (Centerline)</label>
             <select id="mkCenterType" onchange="recalcAll()">
               <option value="dash_1_3">เส้นประในเขตชุมชน มาตรฐาน อปท. (ทึบ 1.00 ม. เว้น 3.00 ม. กว้าง 0.10 ม. = 25% ของ L)</option>
-              <option value="dash_3_9" selected>เส้นประมาตรฐาน ทล./ทช. นอกชุมชน (ทึบ 3 ม. เว้น 9 ม. = 25% ของ L)</option>
+              <option value="dash_3_9" selected>เส้นประมาตรฐานนอกชุมชน (ทึบ 3 ม. เว้น 9 ม. = 25% ของ L)</option>
               <option value="dash_3_6">เส้นประเขตชุมชนเดิม (ทึบ 3 ม. เว้น 6 ม. = 33.33% ของ L)</option>
               <option value="solid_1">เส้นทึบเดี่ยว (ห้ามแซง = 100% ของ L)</option>
               <option value="solid_2">เส้นทึบคู่ (2 เส้น × 100% ของ L)</option>
@@ -3859,7 +3859,7 @@
           <div class="field"><label>ความยาวท่อลอดเหลี่ยม (ม.)</label><input type="number" step="0.5" id="bcLen" value="9.00" oninput="recalcAll()"></div>
         </div>
 
-        <div style="font-weight:700;color:var(--primary);margin:14px 0 8px;padding-top:10px;border-top:1px dashed #c4b5fd;">2) งานกำแพงปากท่อ คสล. (Headwall + Endwall ต่อ 2 ด้าน — ตามแบบมาตรฐาน ทช.)</div>
+        <div style="font-weight:700;color:var(--primary);margin:14px 0 8px;padding-top:10px;border-top:1px dashed #c4b5fd;">2) งานกำแพงปากท่อ คสล. (Headwall + Endwall ต่อ 2 ด้าน )</div>
         <div class="grid-4">
           <div class="field"><label>จำนวนกำแพงปากท่อ (แห่ง, 0=ไม่มี)</label><input type="number" step="1" id="hwQty" value="0" oninput="recalcAll()"></div>
           <div class="field">
@@ -3897,7 +3897,7 @@
     <!-- 3I. MATERIAL TESTING FOR อปท. ROAD CONSTRUCTION -->
     <details class="clean-collapse" style="border-left-color:#0891b2;">
       <summary>
-        <span>🧪 งานทดสอบวัสดุที่จำเป็นในงานก่อสร้างทางของ อปท. (ทช. / ทล. / ตรวจรับงาน สตง.)</span>
+        <span>🧪 งานทดสอบวัสดุที่จำเป็นในงานก่อสร้างทางของ อปท. (งานก่อสร้างทาง อปท.)</span>
         <span class="sum-hint" id="matTestSumHint">รวมค่างานทดสอบ 0.00 บ. ▾</span>
       </summary>
       <div class="collapse-body">
@@ -3920,7 +3920,7 @@
               <tr>
                 <th style="width:48px;">เลือก</th>
                 <th style="width:135px;">หมวดงาน</th>
-                <th style="min-width:290px;">รายการทดสอบวัสดุ (มาตรฐาน ทช./ทล./อปท.)</th>
+                <th style="min-width:290px;">รายการทดสอบวัสดุ (มาตรฐาน อปท.)</th>
                 <th style="width:95px;">จำนวน</th>
                 <th style="width:75px;">หน่วย</th>
                 <th style="width:115px;">ราคา/หน่วย (บ.)</th>
@@ -4241,7 +4241,7 @@
         <label>รูปแบบการผสมคอนกรีต (สำหรับถนน คสล.)</label>
         <select id="concMode" onchange="recalcAll()">
           <option value="ready" selected>คอนกรีตผสมเสร็จ (&lt; 5,000 ลบ.ม.) — อ้างอิงราคาพาณิชย์จังหวัด + ค่าแรงเท</option>
-          <option value="mix">ผสมเองตามสัดส่วนมาตรฐาน ทล./ทช. (เผื่อปูน 1.05 / ทราย 1.20 / หิน 1.15 + ค่าแรงผสมเท)</option>
+          <option value="mix">ผสมเองตามสัดส่วนมาตรฐาน (เผื่อปูน 1.05 / ทราย 1.20 / หิน 1.15 + ค่าแรงผสมเท)</option>
         </select>
       </div>
       <div class="field">
@@ -4272,7 +4272,7 @@
     <div style="margin-top:22px;padding-top:16px;border-top:2px solid var(--border);">
       <div style="margin-bottom:8px;">
         <strong style="color:var(--primary);font-size:calc(var(--base-font) + 1px);">
-          🖤 รายละเอียดวิเคราะห์ค่างานผิวทางลาดยางต่อหน่วย (อ้างอิงสูตรมาตรฐาน ทช./ทล. &amp; หลักเกณฑ์ 2569)
+          🖤 รายละเอียดวิเคราะห์ค่างานผิวทางลาดยางต่อหน่วย (ตามหลักเกณฑ์ 2569)
         </strong>
       </div>
       <div id="asphaltDetailMeta" class="note-box" style="margin-bottom:10px;"></div>
@@ -4296,16 +4296,16 @@
     <div style="margin-top:22px;padding-top:16px;border-top:2px solid var(--border);">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
         <strong style="color:var(--primary);font-size:calc(var(--base-font) + 1px);">
-          🧱 รายละเอียดถอดแบบและวิเคราะห์ราคาบ่อพัก คสล. ตามแบบมาตรฐานกรมทางหลวง (DWG NO. DS-402 · Manhole Type "I")
+          🧱 รายละเอียดถอดแบบและวิเคราะห์ราคาบ่อพัก คสล. (Manhole Type "I")
         </strong>
         <div class="no-print" style="display:flex;align-items:center;gap:8px;">
           <label style="font-weight:700;">เลือกดูขนาดบ่อพัก:</label>
           <select id="mhDetailSelect" onchange="renderManholeDS402Detail()" style="padding:6px 10px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:calc(var(--base-font) - 1px);background:var(--input-bg);color:var(--text);">
             <option value="mh3040">ท่อ Ø 0.30–0.40 ม. (W=0.60 × L=1.00 ม.)</option>
-            <option value="mh60" selected>ท่อ Ø 0.60 ม. (W=0.80 × L=1.00 ม. · DS-402)</option>
-            <option value="mh80">ท่อ Ø 0.80 ม. (W=1.00 × L=1.00 ม. · DS-402)</option>
-            <option value="mh100">ท่อ Ø 1.00 ม. (W=1.20 × L=1.00 ม. · DS-402)</option>
-            <option value="mh120">ท่อ Ø 1.20 ม. (W=1.50 × L=1.00 ม. · DS-402)</option>
+            <option value="mh60" selected>ท่อ Ø 0.60 ม. (W=0.80 × L=1.00 ม.)</option>
+            <option value="mh80">ท่อ Ø 0.80 ม. (W=1.00 × L=1.00 ม.)</option>
+            <option value="mh100">ท่อ Ø 1.00 ม. (W=1.20 × L=1.00 ม.)</option>
+            <option value="mh120">ท่อ Ø 1.20 ม. (W=1.50 × L=1.00 ม.)</option>
           </select>
         </div>
       </div>
@@ -4315,7 +4315,7 @@
           <thead>
             <tr>
               <th style="width:48px;">ข้อ</th>
-              <th style="min-width:240px;">รายการงานย่อย (ต่อ 1 แห่ง · ตามแบบ DS-402)</th>
+              <th style="min-width:240px;">รายการงานย่อย (ต่อ 1 แห่ง)</th>
               <th style="min-width:260px;">สูตรและรายละเอียดการถอดปริมาณ</th>
               <th style="width:95px;">ปริมาณ</th>
               <th style="width:72px;">หน่วย</th>
@@ -4585,7 +4585,7 @@
             </div>
             <div class="field" style="margin-top:10px;">
               <label>มาตรฐานแบบอ้างอิง (แสดงหัวข้อรายการประกอบแบบ)</label>
-              <input type="text" id="a3StdRef" value="มาตรฐานกรมทางหลวงชนบท (มทช.) / กรมทางหลวง (ทล.)" oninput="renderA3Drawings()">
+              <input type="text" id="a3StdRef" value="มาตรฐานงานก่อสร้างทาง อปท." oninput="renderA3Drawings()">
             </div>
           </div>
         </details>
@@ -5134,7 +5134,7 @@ const ROAD_TYPE_META = {
   asphalt:  { label: 'ถนนลาดยาง (AC / ผิวทางลาดยางแบบบาง)', defaultProject: 'ก่อสร้างถนนลาดยางแอสฟัลท์ติกคอนกรีต' },
   earth:    { label: 'ถนนดิน / ถนนลูกรัง', defaultProject: 'ก่อสร้าง/ปรับปรุงถนนดินและถนนลูกรัง' },
   crushed:  { label: 'ถนนหินคลุก', defaultProject: 'ก่อสร้าง/ปรับปรุงถนนหินคลุก' },
-  drainage: { label: 'งานรางระบายน้ำ คสล. และท่อระบายน้ำ (แบบมาตรฐาน ทล.)', defaultProject: 'ก่อสร้างรางระบายน้ำคอนกรีตเสริมเหล็ก' }
+  drainage: { label: 'งานท่อระบายน้ำ คสล. และบ่อพัก', defaultProject: 'ก่อสร้างรางระบายน้ำคอนกรีตเสริมเหล็ก' }
 };
 
 function syncDrainageField(targetId, val) {
@@ -5315,14 +5315,14 @@ const DEFAULT_MATERIAL_TESTS = [
   { id: 't_comp',        cat: 'ดิน/ชั้นทาง',  name: 'ทดสอบความแน่นในสนาม (Field Density Test — Sand Cone Method)', unit: 'จุด',     qty: 2, rate: 450,  enabled: true,  note: 'อย่างน้อย 1 จุด/100 ม. หรือ 1 จุด/500 ตร.ม.' },
   { id: 't_proctor',     cat: 'ดิน/ชั้นทาง',  name: 'ทดสอบความแน่นสูงสุดในห้องปฏิบัติการ (Standard / Modified Proctor)', unit: 'ตัวอย่าง', qty: 1, rate: 1200, enabled: false, note: 'สำหรับดินถม/ลูกรัง/หินคลุก (ใช้หาค่า O.M.C. & MDD)' },
   { id: 't_cbr',         cat: 'ดิน/ชั้นทาง',  name: 'ทดสอบค่ากำลังรับน้ำหนักดิน (California Bearing Ratio — CBR)', unit: 'ตัวอย่าง', qty: 1, rate: 1500, enabled: false, note: 'ตรวจสอบ CBR รองพื้นทาง ≥ 25% / พื้นทาง ≥ 80%' },
-  { id: 't_sieve',       cat: 'ดิน/ชั้นทาง',  name: 'ทดสอบขนาดคละและขีดจำกัดความเหลว (Sieve Analysis & Atterberg Limits)', unit: 'ตัวอย่าง', qty: 1, rate: 900,  enabled: false, note: 'ตรวจสอบคุณภาพลูกรัง/หินคลุกตาม มทช.' },
+  { id: 't_sieve',       cat: 'ดิน/ชั้นทาง',  name: 'ทดสอบขนาดคละและขีดจำกัดความเหลว (Sieve Analysis & Atterberg Limits)', unit: 'ตัวอย่าง', qty: 1, rate: 900,  enabled: false, note: 'ตรวจสอบคุณภาพลูกรัง/หินคลุกตามมาตรฐาน' },
   { id: 't_la',          cat: 'ดิน/ชั้นทาง',  name: 'ทดสอบความสึกหรอของหินคลุก/หินย่อย (LA Abrasion Test)', unit: 'ตัวอย่าง', qty: 1, rate: 1000, enabled: false, note: 'ตรวจสอบค่าความสึกหรอ ≤ 40%' },
   // หมวดงานถนนคอนกรีตเสริมเหล็ก (คสล.)
   { id: 't_conc_cube',   cat: 'ถนน คสล.',     name: 'ทดสอบกำลังอัดแท่งคอนกรีตตัวอย่าง (Compressive Strength — ลูกบาศก์/ทรงกระบอก)', unit: 'ก้อน',    qty: 6, rate: 150,  enabled: true,  note: 'อย่างน้อย 1 ชุด (3 ก้อน) ต่อ 50–100 ลบ.ม. หรือต่อวันเท' },
   { id: 't_conc_core',   cat: 'ถนน คสล.',     name: 'เจาะเก็บและทดสอบแท่งคอนกรีตจากผิวจราจร (Concrete Core Drilling + ตรวจความหนา)', unit: 'จุด',     qty: 2, rate: 1500, enabled: true,  note: 'ตรวจรับงาน อปท./สตง. อย่างน้อย 1 จุด/100 ม. (ขั้นต่ำ 2 จุด)' },
   { id: 't_steel',       cat: 'ถนน คสล.',     name: 'ทดสอบแรงดึงและดัดโค้งเหล็กเสริม / ตะแกรงไวร์เมช (Tensile & Bend Test)', unit: 'ตัวอย่าง', qty: 1, rate: 600,  enabled: false, note: 'ตรวจสอบเหล็ก Dowel/Tie/Wire Mesh ตาม มอก.' },
   // หมวดงานถนนลาดยาง (AC / Cape Seal / DBST / SBST)
-  { id: 't_ac_ext',      cat: 'ถนนลาดยาง',    name: 'ทดสอบปริมาณยางแอสฟัลท์และขนาดคละ (Extraction & Gradation Test)', unit: 'ตัวอย่าง', qty: 1, rate: 1500, enabled: false, note: 'ตรวจสอบส่วนผสม Hot Mix AC ตาม มทช.230' },
+  { id: 't_ac_ext',      cat: 'ถนนลาดยาง',    name: 'ทดสอบปริมาณยางแอสฟัลท์และขนาดคละ (Extraction & Gradation Test)', unit: 'ตัวอย่าง', qty: 1, rate: 1500, enabled: false, note: 'ตรวจสอบส่วนผสม Hot Mix AC ตามมาตรฐาน' },
   { id: 't_ac_marshall', cat: 'ถนนลาดยาง',    name: 'ทดสอบความเสถียรแอสฟัลท์ติกคอนกรีต (Marshall Stability & Flow)', unit: 'ชุด',     qty: 1, rate: 1800, enabled: false, note: 'ตรวจสอบค่า Stability, Flow, Air Voids' },
   { id: 't_ac_core',     cat: 'ถนนลาดยาง',    name: 'เจาะเก็บและทดสอบความหนา-ความแน่นผิวลาดยาง (Asphalt Core Drilling & Density)', unit: 'จุด',     qty: 2, rate: 1200, enabled: false, note: 'ตรวจความหนาและ % Compaction ผิว AC (≥ 98%)' },
   { id: 't_asphalt_lab', cat: 'ถนนลาดยาง',    name: 'ทดสอบคุณสมบัติยางแอสฟัลท์ (Penetration / Viscosity / Emulsion)', unit: 'ตัวอย่าง', qty: 1, rate: 1500, enabled: false, note: 'ตรวจสอบยาง AC 60/70, CSS-1, CRS-2' },
@@ -5355,7 +5355,7 @@ function getMaterialTestsDesc() {
 function getMaterialTestsA3Clause() {
   const active = MATERIAL_TESTS.filter(t => t.enabled && (parseFloat(t.qty) || 0) > 0);
   if (active.length === 0) {
-    return 'ให้ดำเนินการทดสอบคุณภาพวัสดุและตรวจสอบความแน่นในสนามตามมาตรฐานกรมทางหลวงชนบท (มทช.) / กรมทางหลวง (ทล.) ก่อนส่งมอบงาน';
+    return 'ให้ดำเนินการทดสอบคุณภาพวัสดุและตรวจสอบความแน่นในสนามตามมาตรฐานงานก่อสร้างทาง อปท. ก่อนส่งมอบงาน';
   }
   return active.map(t => `${t.name} จำนวน ${t.qty} ${t.unit}`).join(', ') + ' (ส่งมอบรายงานผลทดสอบจากห้องปฏิบัติการที่เชื่อถือได้ประกอบการตรวจรับงาน)';
 }
@@ -5598,16 +5598,16 @@ function getDefaultBoq(roadType) {
     { id: 'pipe80',  name: 'งานท่อระบายน้ำ คสล. Ø 0.80 × 1.00 ม. ชั้น 3', unit: 'ม.', autoKey: 'pipe80', qtyOverride: null, customPrice: null, enabled: true },
     { id: 'pipe100', name: 'งานท่อระบายน้ำ คสล. Ø 1.00 × 1.00 ม. ชั้น 3', unit: 'ม.', autoKey: 'pipe100', qtyOverride: null, customPrice: null, enabled: true },
     { id: 'pipeSlab', name: 'งานแผ่นพื้นสำเร็จรูป คสล. หนา 0.05 ม. รองพื้นงานวางท่อ', unit: 'ตร.ม.', autoKey: 'pipeSlab', qtyOverride: null, customPrice: null, enabled: true },
-    { id: 'uditch',     name: 'งานรางระบายน้ำ คสล. รูปตัวยู (U-Ditch · ทล. DS-304)', unit: 'ม.', autoKey: 'uditch', qtyOverride: null, customPrice: null, enabled: true },
-    { id: 'vditch',     name: 'งานรางระบายน้ำ คสล. รูปตัววี (V-Ditch · ทล. DS-301)', unit: 'ม.', autoKey: 'vditch', qtyOverride: null, customPrice: null, enabled: true },
-    { id: 'trapDitch',  name: 'งานรางระบายน้ำ คสล. รูปสี่เหลี่ยมคางหมู (Trapezoidal Ditch · ทล. DS-302)', unit: 'ม.', autoKey: 'trapDitch', qtyOverride: null, customPrice: null, enabled: true },
-    { id: 'curbGutter', name: 'งานคันหินและรางน้ำตื้น คสล. (Curb & Gutter · ทล. DS-305)', unit: 'ม.', autoKey: 'curbGutter', qtyOverride: null, customPrice: null, enabled: true },
+    { id: 'uditch',     name: 'งานรางระบายน้ำ คสล. รูปตัวยู (U-Ditch)', unit: 'ม.', autoKey: 'uditch', qtyOverride: null, customPrice: null, enabled: true },
+    { id: 'vditch',     name: 'งานรางระบายน้ำ คสล. รูปตัววี (V-Ditch)', unit: 'ม.', autoKey: 'vditch', qtyOverride: null, customPrice: null, enabled: true },
+    { id: 'trapDitch',  name: 'งานรางระบายน้ำ คสล. รูปสี่เหลี่ยมคางหมู (Trapezoidal Ditch)', unit: 'ม.', autoKey: 'trapDitch', qtyOverride: null, customPrice: null, enabled: true },
+    { id: 'curbGutter', name: 'งานคันหินและรางน้ำตื้น คสล. (Curb & Gutter)', unit: 'ม.', autoKey: 'curbGutter', qtyOverride: null, customPrice: null, enabled: true },
     { id: 'mh3040',  name: 'งานบ่อพัก คสล. พร้อมฝาปิด (สำหรับท่อ Ø 0.30–0.40 ม.)', unit: 'แห่ง', autoKey: 'mh3040', qtyOverride: null, customPrice: null, enabled: true },
     { id: 'mh60',    name: 'งานบ่อพัก คสล. พร้อมฝาปิด (สำหรับท่อ Ø 0.60 ม.)', unit: 'แห่ง', autoKey: 'mh60', qtyOverride: null, customPrice: null, enabled: true },
     { id: 'mh80',    name: 'งานบ่อพัก คสล. พร้อมฝาปิด (สำหรับท่อ Ø 0.80 ม.)', unit: 'แห่ง', autoKey: 'mh80', qtyOverride: null, customPrice: null, enabled: true },
-    { id: 'mh100',   name: 'งานบ่อพัก คสล. พร้อมฝาปิด แบบ DS-402 (สำหรับท่อ Ø 1.00 ม.)', unit: 'แห่ง', autoKey: 'mh100', qtyOverride: null, customPrice: null, enabled: true },
-    { id: 'mh120',   name: 'งานบ่อพัก คสล. พร้อมฝาปิด แบบ DS-402 (สำหรับท่อ Ø 1.20 ม.)', unit: 'แห่ง', autoKey: 'mh120', qtyOverride: null, customPrice: null, enabled: true },
-    { id: 'test',    name: 'ค่างานทดสอบวัสดุ (กรมทางหลวงชนบท)', unit: 'งาน', autoKey: 'test', qtyOverride: 1, customPrice: null, enabled: true }
+    { id: 'mh100',   name: 'งานบ่อพัก คสล. พร้อมฝาปิด (สำหรับท่อ Ø 1.00 ม.)', unit: 'แห่ง', autoKey: 'mh100', qtyOverride: null, customPrice: null, enabled: true },
+    { id: 'mh120',   name: 'งานบ่อพัก คสล. พร้อมฝาปิด (สำหรับท่อ Ø 1.20 ม.)', unit: 'แห่ง', autoKey: 'mh120', qtyOverride: null, customPrice: null, enabled: true },
+    { id: 'test',    name: 'ค่างานทดสอบวัสดุ', unit: 'งาน', autoKey: 'test', qtyOverride: 1, customPrice: null, enabled: true }
   ];
   let baseRows = [];
   if (roadType === 'concrete') {
@@ -7023,7 +7023,7 @@ function recalcAll() {
       };
     }
     window.LAST_ASPHALT_DETAIL = asphaltBreakdown;
-    uc.acShoulderAC = { val: uc.acSurface.val, desc: 'ไหล่ทางลาดยางใช้อัตราค่างานต้นทุนเดียวกับผิวจราจรลาดยาง (ตามเกณฑ์ ทช./ทล.)' };
+    uc.acShoulderAC = { val: uc.acSurface.val, desc: 'ไหล่ทางลาดยางใช้อัตราค่างานต้นทุนเดียวกับผิวจราจรลาดยาง (ตามเกณฑ์งานทาง)' };
 
     // 5) งานเครื่องหมายจราจรและอุปกรณ์อำนวยความปลอดภัย (อ้างอิงชีต ราคาป้าย / ทช.)
     const mkPaintType = getStr('mkPaintType', 'thermo');
@@ -7031,7 +7031,7 @@ function recalcAll() {
     const mkPaintLabel = mkPaintType === 'spray' ? 'งานตีเส้นจราจรสีจราจรชนิดพ่น/ทา' : 'งานตีเส้นจราจรสีเทอร์โมพลาสติกสะท้อนแสง (หนา 3 มม.)';
     uc.marking = {
       val: mkUnitRate,
-      desc: mkPaintType === 'spray' ? 'สีจราจรชนิดพ่น/ทา รวมค่าแรง (136.00 บ./ตร.ม. อ้างอิงเกณฑ์ ทช.)' : `สีเทอร์โมพลาสติกสะท้อนแสง หนา 3 มม. รวมลูกแก้วและค่าแรง (${fmt(matMap.thermo.total)} บ./ตร.ม.)`,
+      desc: mkPaintType === 'spray' ? 'สีจราจรชนิดพ่น/ทา รวมค่าแรง (136.00 บ./ตร.ม.)' : `สีเทอร์โมพลาสติกสะท้อนแสง หนา 3 มม. รวมลูกแก้วและค่าแรง (${fmt(matMap.thermo.total)} บ./ตร.ม.)`,
       boqLabel: mkPaintLabel
     };
     uc.tfGuidePost  = { val: 475.00,   desc: 'หลักนำโค้ง คสล. พร้อมทาสีและติดแถบสะท้อนแสง (ราคาค่างานต้นทุนมาตรฐาน)' };
@@ -7095,11 +7095,11 @@ function recalcAll() {
     const udCoverSteelSqm = matMap.mhCoverSteel ? matMap.mhCoverSteel.total : 2850;
 
     const UD_SPECS_ALL = {
-      '0.30x0.40': { label: 'รางตัวยู U-Ditch 0.30 × 0.40 ม. (รบ-301/61 · DS-304)', wIn: 0.30, hIn: 0.40, tWall: 0.12, dig: 0.42, sand: 0.074, lean: 0.037, conc: 0.16, steel: 12, form: 1.15, cover: udCov30 },
-      '0.40x0.50': { label: 'รางตัวยู U-Ditch 0.40 × 0.50 ม. (รบ-301/61 · DS-304)', wIn: 0.40, hIn: 0.50, tWall: 0.12, dig: 0.58, sand: 0.084, lean: 0.042, conc: 0.21, steel: 15, form: 1.45, cover: udCov40 },
-      '0.50x0.60': { label: 'รางตัวยู U-Ditch 0.50 × 0.60 ม. (รบ-301/61 · DS-304)', wIn: 0.50, hIn: 0.60, tWall: 0.12, dig: 0.78, sand: 0.094, lean: 0.047, conc: 0.26, steel: 19, form: 1.75, cover: udCov50 },
-      '0.60x0.60': { label: 'รางตัวยู U-Ditch 0.60 × 0.60 ม. (รบ-301/61 · DS-304)', wIn: 0.60, hIn: 0.60, tWall: 0.15, dig: 0.94, sand: 0.110, lean: 0.055, conc: 0.33, steel: 24, form: 1.85, cover: udCov60 },
-      '0.80x0.80': { label: 'รางตัวยู U-Ditch 0.80 × 0.80 ม. (ทล. DS-304)', wIn: 0.80, hIn: 0.80, tWall: 0.15, dig: 1.32, sand: 0.055, lean: 0.055, conc: 0.45, steel: 34, form: 2.30, cover: udCov80 }
+      '0.30x0.40': { label: 'รางตัวยู U-Ditch 0.30 × 0.40 ม.', wIn: 0.30, hIn: 0.40, tWall: 0.12, dig: 0.42, sand: 0.074, lean: 0.037, conc: 0.16, steel: 12, form: 1.15, cover: udCov30 },
+      '0.40x0.50': { label: 'รางตัวยู U-Ditch 0.40 × 0.50 ม.', wIn: 0.40, hIn: 0.50, tWall: 0.12, dig: 0.58, sand: 0.084, lean: 0.042, conc: 0.21, steel: 15, form: 1.45, cover: udCov40 },
+      '0.50x0.60': { label: 'รางตัวยู U-Ditch 0.50 × 0.60 ม.', wIn: 0.50, hIn: 0.60, tWall: 0.12, dig: 0.78, sand: 0.094, lean: 0.047, conc: 0.26, steel: 19, form: 1.75, cover: udCov50 },
+      '0.60x0.60': { label: 'รางตัวยู U-Ditch 0.60 × 0.60 ม.', wIn: 0.60, hIn: 0.60, tWall: 0.15, dig: 0.94, sand: 0.110, lean: 0.055, conc: 0.33, steel: 24, form: 1.85, cover: udCov60 },
+      '0.80x0.80': { label: 'รางตัวยู U-Ditch 0.80 × 0.80 ม.', wIn: 0.80, hIn: 0.80, tWall: 0.15, dig: 1.32, sand: 0.055, lean: 0.055, conc: 0.45, steel: 34, form: 2.30, cover: udCov80 }
     };
     window.LAST_DRAIN_DITCH_DETAIL = {};
     Object.entries(UD_SPECS_ALL).forEach(([k, sp]) => {
@@ -7168,7 +7168,7 @@ function recalcAll() {
       desc: `ต่อ 1 ม.: 1) ขุดแต่งราง 0.25 ลบ.ม. (${fmt(vdDigC)}) | 2) ทรายรองพื้น 0.05 ลบ.ม. (${fmt(vdSandC)}) | 3) คอนกรีต+เท 0.11 ลบ.ม. (${fmt(vdConcC)}) | 4) เหล็กเสริม 5.5 กก. (${fmt(vdSteelC)}) | 5) แบบขอบข้าง 0.24 ตร.ม. (${fmt(vdFormC)})`
     };
 
-    // งานรางระบายน้ำ คสล. รูปสี่เหลี่ยมคางหมู (Trapezoidal Concrete Ditch · ทล. DS-302 · ท้อง 0.60 ม. ปาก 1.60 ม. ลึก 0.50 ม. ลาดข้าง 1:1 หนา 0.10 ม.)
+    // งานรางระบายน้ำ คสล. รูปสี่เหลี่ยมคางหมู (Trapezoidal Concrete Ditch · ท้อง 0.60 ม. ปาก 1.60 ม. ลึก 0.50 ม. ลาดข้าง 1:1 หนา 0.10 ม.)
     const tdDigC = round2(0.55 * op.pipeDig);
     const tdSandC = round2(0.08 * udSandRate);
     const tdConcC = round2(0.21 * udConcRate);
@@ -7176,7 +7176,7 @@ function recalcAll() {
     const tdFormC = round2(0.24 * formRateTot);
     const tdTot = round2(tdDigC + tdSandC + tdConcC + tdSteelC + tdFormC);
     window.LAST_DRAIN_DITCH_DETAIL['trap_ditch'] = {
-      title: 'รางระบายน้ำ คสล. รูปสี่เหลี่ยมคางหมู (Trapezoidal Ditch · ทล. DS-302)',
+      title: 'รางระบายน้ำ คสล. รูปสี่เหลี่ยมคางหมู (Trapezoidal Ditch)',
       meta: `ท้องรางกว้าง 0.60 ม. ปากกว้าง 1.60 ม. ลึก 0.50 ม. ลาดเอียงข้าง 1:1 ดาด คสล. หนา 0.10 ม. | คอนกรีต+เท ${fmt(udConcRate)} บ./ลบ.ม.`,
       total: tdTot,
       items: [
@@ -7189,10 +7189,10 @@ function recalcAll() {
     };
     uc.trapDitch = {
       val: tdTot,
-      desc: `ทล. DS-302 ต่อ 1 ม.: 1) ขุดแต่ง 0.55 ลบ.ม. (${fmt(tdDigC)}) | 2) ทรายรองพื้น 0.08 ลบ.ม. (${fmt(tdSandC)}) | 3) คอนกรีต+เท 0.21 ลบ.ม. (${fmt(tdConcC)}) | 4) เหล็กเสริม 9.5 กก. (${fmt(tdSteelC)}) | 5) แบบขอบข้าง 0.24 ตร.ม. (${fmt(tdFormC)})`
+      desc: `แบบมาตรฐาน ต่อ 1 ม.: 1) ขุดแต่ง 0.55 ลบ.ม. (${fmt(tdDigC)}) | 2) ทรายรองพื้น 0.08 ลบ.ม. (${fmt(tdSandC)}) | 3) คอนกรีต+เท 0.21 ลบ.ม. (${fmt(tdConcC)}) | 4) เหล็กเสริม 9.5 กก. (${fmt(tdSteelC)}) | 5) แบบขอบข้าง 0.24 ตร.ม. (${fmt(tdFormC)})`
     };
 
-    // งานคันหินและรางน้ำตื้น คสล. (Concrete Curb & Gutter · ทล. DS-305 · กว้างรวม 0.50 ม. คันหินสูง 0.15 ม. หนา 0.15 ม.)
+    // งานคันหินและรางน้ำตื้น คสล. (Concrete Curb & Gutter · กว้างรวม 0.50 ม. คันหินสูง 0.15 ม. หนา 0.15 ม.)
     const cgDigC = round2(0.12 * op.pipeDig);
     const cgSandC = round2(0.03 * udSandRate);
     const cgConcC = round2(0.095 * udConcRate);
@@ -7200,7 +7200,7 @@ function recalcAll() {
     const cgFormC = round2(0.55 * formRateTot);
     const cgTot = round2(cgDigC + cgSandC + cgConcC + cgSteelC + cgFormC);
     window.LAST_DRAIN_DITCH_DETAIL['curb_gutter'] = {
-      title: 'คันหินและรางน้ำตื้น คสล. (Concrete Curb & Gutter · ทล. DS-305)',
+      title: 'คันหินและรางน้ำตื้น คสล. (Concrete Curb & Gutter)',
       meta: `กว้างรวม 0.50 ม. (คันหินกว้าง 0.15 สูง 0.15 ม. + รางน้ำตื้นกว้าง 0.35 หนา 0.15 ม.) | คอนกรีต+เท ${fmt(udConcRate)} บ./ลบ.ม.`,
       total: cgTot,
       items: [
@@ -7213,7 +7213,7 @@ function recalcAll() {
     };
     uc.curbGutter = {
       val: cgTot,
-      desc: `ทล. DS-305 ต่อ 1 ม.: 1) ขุดแต่ง 0.12 ลบ.ม. (${fmt(cgDigC)}) | 2) ทรายรองพื้น 0.03 ลบ.ม. (${fmt(cgSandC)}) | 3) คอนกรีต+เท 0.095 ลบ.ม. (${fmt(cgConcC)}) | 4) เหล็กเสริม 4.2 กก. (${fmt(cgSteelC)}) | 5) ไม้แบบ 0.55 ตร.ม. (${fmt(cgFormC)})`
+      desc: `แบบมาตรฐาน ต่อ 1 ม.: 1) ขุดแต่ง 0.12 ลบ.ม. (${fmt(cgDigC)}) | 2) ทรายรองพื้น 0.03 ลบ.ม. (${fmt(cgSandC)}) | 3) คอนกรีต+เท 0.095 ลบ.ม. (${fmt(cgConcC)}) | 4) เหล็กเสริม 4.2 กก. (${fmt(cgSteelC)}) | 5) ไม้แบบ 0.55 ตร.ม. (${fmt(cgFormC)})`
     };
 
     // งานบดอัดคันทางเดิม (Subgrade Compaction)
@@ -7333,7 +7333,7 @@ function recalcAll() {
       window.LAST_MH_DS402[sp.id] = { sp, H, Wo, Lo, items, totalMH };
       uc[sp.id] = {
         val: totalMH,
-        desc: `แบบ ทล. DS-402 (ภายใน ${sp.W.toFixed(2)}×${sp.L_in.toFixed(2)}×ลึก ${H.toFixed(2)} ม.): 1) ขุดดิน ${digVol} ลบ.ม.(${fmt(digCost)}) | 2) ทรายรองพื้น ${sandVol} ลบ.ม.(${fmt(sandCost)}) | 3) คอนกรีตหยาบ ${leanVol} ลบ.ม.(${fmt(leanCost)}) | 4) คอนกรีต 210 Ksc ${concVol} ลบ.ม.(${fmt(concCost)}) | 5) ไม้แบบ ${formArea} ตร.ม.(${fmt(formCost)}) | 6) เหล็ก RB9 ${steelKg} กก.+ลวด(${fmt(steelCost+wireCost)}) | 7) ฝาบ่อพัก(${fmt(coverCost)})`
+        desc: `บ่อพัก คสล. (ภายใน ${sp.W.toFixed(2)}×${sp.L_in.toFixed(2)}×ลึก ${H.toFixed(2)} ม.): 1) ขุดดิน ${digVol} ลบ.ม.(${fmt(digCost)}) | 2) ทรายรองพื้น ${sandVol} ลบ.ม.(${fmt(sandCost)}) | 3) คอนกรีตหยาบ ${leanVol} ลบ.ม.(${fmt(leanCost)}) | 4) คอนกรีต 210 Ksc ${concVol} ลบ.ม.(${fmt(concCost)}) | 5) ไม้แบบ ${formArea} ตร.ม.(${fmt(formCost)}) | 6) เหล็ก RB9 ${steelKg} กก.+ลวด(${fmt(steelCost+wireCost)}) | 7) ฝาบ่อพัก(${fmt(coverCost)})`
       };
     });
     const _autoMtChk = document.getElementById('autoSyncMatTests');
@@ -7591,7 +7591,7 @@ function recalcAll() {
     } else dimSub += ` × หินคลุกหนา ${crBaseT.toFixed(2)} ม.`;
 
     if (CURRENT_ROAD_TYPE === 'drainage') {
-      document.getElementById('kpiAreaLabel').textContent = 'ความยาวงานราง/ท่อระบายน้ำรวม (ทล.)';
+      document.getElementById('kpiAreaLabel').textContent = 'ความยาวงานท่อระบายน้ำรวม';
       document.getElementById('kpiArea').textContent = fmt(drTotalLen) + ' ม.';
     } else {
       document.getElementById('kpiAreaLabel').textContent = 'พื้นที่ผิวจราจร (' + ROAD_TYPE_META[CURRENT_ROAD_TYPE].label + ')';
@@ -7716,12 +7716,12 @@ function renderQTO(type, q) {
     const _p30 = getNum('pipe30Len', 0), _p40 = getNum('pipe40Len', 0), _p60 = getNum('pipe60Len', 0), _p80 = getNum('pipe80Len', 0), _p100 = getNum('pipe100Len', 0);
     const _mhT = getNum('mh3040Qty', 0) + getNum('mh60Qty', 0) + getNum('mh80Qty', 0) + getNum('mh100Qty', 0) + getNum('mh120Qty', 0);
     let rNo = 1;
-    if (_uL > 0) rows.push([String(rNo++), `งานรางระบายน้ำ คสล. รูปตัวยู (U-Ditch ${getStr('uditchSize','0.30x0.40')} ม. · ทล. DS-304)`, `ความยาวรางตลอดแนว (${getStr('uditchCoverMode','precast')==='open'?'เปิดโล่ง':(getStr('uditchCoverMode','precast')==='steel'?'ฝาตะแกรงเหล็ก':'พร้อมฝา คสล.')})`, fmt(_uL), 'ม.']);
-    if (_vL > 0) rows.push([String(rNo++), 'งานรางระบายน้ำ คสล. รูปตัววี (V-Ditch · ทล. DS-301)', 'ปากกว้าง 1.00 ม. ลึก 0.40 ม. หนา 0.10 ม.', fmt(_vL), 'ม.']);
-    if (_tL > 0) rows.push([String(rNo++), 'งานรางระบายน้ำ คสล. รูปสี่เหลี่ยมคางหมู (Trapezoidal · ทล. DS-302)', 'ท้องกว้าง 0.60 ม. ปาก 1.60 ม. ลึก 0.50 ม. ลาดข้าง 1:1', fmt(_tL), 'ม.']);
-    if (_cL > 0) rows.push([String(rNo++), 'งานคันหินและรางน้ำตื้น คสล. (Curb & Gutter · ทล. DS-305)', 'กว้างรวม 0.50 ม. คันหินสูง 0.15 ม.', fmt(_cL), 'ม.']);
-    if (_p30+_p40+_p60+_p80+_p100 > 0) rows.push([String(rNo++), 'งานวางท่อระบายน้ำ คสล. ชั้น 3 (ทล. DS-101)', `รวมท่อ Ø 0.30–1.00 ม. (${_p30}+${_p40}+${_p60}+${_p80}+${_p100})`, fmt(_p30+_p40+_p60+_p80+_p100), 'ม.']);
-    if (_mhT > 0) rows.push([String(rNo++), 'งานบ่อพัก คสล. มาตรฐานกรมทางหลวง (DS-402)', 'รวมบ่อพักทุกขนาดในโครงการ', fmt(_mhT, 0), 'แห่ง']);
+    if (_uL > 0) rows.push([String(rNo++), `งานรางระบายน้ำ คสล. รูปตัวยู (U-Ditch ${getStr('uditchSize','0.30x0.40')} ม.)`, `ความยาวรางตลอดแนว (${getStr('uditchCoverMode','precast')==='open'?'เปิดโล่ง':(getStr('uditchCoverMode','precast')==='steel'?'ฝาตะแกรงเหล็ก':'พร้อมฝา คสล.')})`, fmt(_uL), 'ม.']);
+    if (_vL > 0) rows.push([String(rNo++), 'งานรางระบายน้ำ คสล. รูปตัววี (V-Ditch)', 'ปากกว้าง 1.00 ม. ลึก 0.40 ม. หนา 0.10 ม.', fmt(_vL), 'ม.']);
+    if (_tL > 0) rows.push([String(rNo++), 'งานรางระบายน้ำ คสล. รูปสี่เหลี่ยมคางหมู (Trapezoidal)', 'ท้องกว้าง 0.60 ม. ปาก 1.60 ม. ลึก 0.50 ม. ลาดข้าง 1:1', fmt(_tL), 'ม.']);
+    if (_cL > 0) rows.push([String(rNo++), 'งานคันหินและรางน้ำตื้น คสล. (Curb & Gutter)', 'กว้างรวม 0.50 ม. คันหินสูง 0.15 ม.', fmt(_cL), 'ม.']);
+    if (_p30+_p40+_p60+_p80+_p100 > 0) rows.push([String(rNo++), 'งานวางท่อระบายน้ำ คสล. ชั้น 3', `รวมท่อ Ø 0.30–1.00 ม. (${_p30}+${_p40}+${_p60}+${_p80}+${_p100})`, fmt(_p30+_p40+_p60+_p80+_p100), 'ม.']);
+    if (_mhT > 0) rows.push([String(rNo++), 'งานบ่อพัก คสล.', 'รวมบ่อพักทุกขนาดในโครงการ', fmt(_mhT, 0), 'แห่ง']);
     if (rows.length === 0) rows.push(['1', 'ยังไม่ได้กรอกปริมาณงานราง/ท่อระบายน้ำ', 'กรุณากรอกความยาวรางระบายน้ำหรือท่อ คสล. ในแท็บ 1', '0.00', 'ม.']);
   } else {
     rows = [
@@ -7822,15 +7822,15 @@ function renderUnitCost(uc) {
     ['งานท่อระบายน้ำ คสล. Ø 1.00 ม. ชั้น 3', uc.pipe100, 'ม.'],
     ['งานแผ่นพื้นสำเร็จรูป คสล. หนา 0.05 ม. รองพื้นงานวางท่อ', uc.pipeSlab, 'ตร.ม.'],
     ['งานรางระบายน้ำ คสล. รูปตัวยู (U-Ditch) พร้อมฝาปิด', uc.uditch, 'ม.'],
-    ['งานรางระบายน้ำ คสล. รูปตัววี (V-Ditch · ทล. DS-301)', uc.vditch, 'ม.'],
-    ['งานรางระบายน้ำ คสล. รูปสี่เหลี่ยมคางหมู (Trapezoidal Ditch · ทล. DS-302)', uc.trapDitch, 'ม.'],
-    ['งานคันหินและรางน้ำตื้น คสล. (Curb & Gutter · ทล. DS-305)', uc.curbGutter, 'ม.'],
+    ['งานรางระบายน้ำ คสล. รูปตัววี (V-Ditch)', uc.vditch, 'ม.'],
+    ['งานรางระบายน้ำ คสล. รูปสี่เหลี่ยมคางหมู (Trapezoidal Ditch)', uc.trapDitch, 'ม.'],
+    ['งานคันหินและรางน้ำตื้น คสล. (Curb & Gutter)', uc.curbGutter, 'ม.'],
     ['งานบ่อพัก คสล. พร้อมฝาปิด (ท่อ Ø 0.30–0.40 ม.)', uc.mh3040, 'แห่ง'],
     ['งานบ่อพัก คสล. พร้อมฝาปิด (ท่อ Ø 0.60 ม.)', uc.mh60, 'แห่ง'],
     ['งานบ่อพัก คสล. พร้อมฝาปิด (ท่อ Ø 0.80 ม.)', uc.mh80, 'แห่ง'],
-    ['งานบ่อพัก คสล. พร้อมฝาปิด แบบ DS-402 (ท่อ Ø 1.00 ม.)', uc.mh100, 'แห่ง'],
-    ['งานบ่อพัก คสล. พร้อมฝาปิด แบบ DS-402 (ท่อ Ø 1.20 ม.)', uc.mh120, 'แห่ง'],
-    ['ค่างานทดสอบวัสดุ (มาตรฐาน อปท./ทช./ทล.)', uc.test, 'งาน']
+    ['งานบ่อพัก คสล. พร้อมฝาปิด (ท่อ Ø 1.00 ม.)', uc.mh100, 'แห่ง'],
+    ['งานบ่อพัก คสล. พร้อมฝาปิด (ท่อ Ø 1.20 ม.)', uc.mh120, 'แห่ง'],
+    ['ค่างานทดสอบวัสดุ (มาตรฐาน อปท.)', uc.test, 'งาน']
   ];
   lastUcList = list;
   document.getElementById('ucTbody').innerHTML = list.map((x, i) => `
@@ -7913,7 +7913,7 @@ function renderManholeDS402Detail() {
   `).join('');
   rowsHtml += `
     <tr class="total-row">
-      <td colspan="6" class="num">รวมค่างานต้นทุนบ่อพัก คสล. แบบ DS-402 (${d.sp.pipe}) ต่อ 1 แห่ง</td>
+      <td colspan="6" class="num">รวมค่างานต้นทุนบ่อพัก คสล. (${d.sp.pipe}) ต่อ 1 แห่ง</td>
       <td class="num" style="font-size:18px;">${fmt(d.totalMH)}</td>
     </tr>`;
   tb.innerHTML = rowsHtml;
@@ -10769,15 +10769,15 @@ function getRoadDesignCriteriaApt(st) {
   }
   if (cls === 'apt_main') {
     return {
-      stdName: 'แบบมาตรฐานงานก่อสร้างทาง อปท. / กรมทางหลวงชนบท (มทช.) — ประเภทถนนสายหลักเชื่อมตำบล',
+      stdName: 'แบบมาตรฐานงานก่อสร้างทาง อปท. — ประเภทถนนสายหลักเชื่อมตำบล',
       loadTxt: 'รองรับรถบรรทุก 6–10 ล้อ ตามพิกัด พ.ร.บ.ทางหลวง น้ำหนักรวมไม่เกิน 21–25 ตัน (เพลาเดี่ยวมาตรฐาน 8.2 ตัน · AASHTO H20)',
       geomTxt: `ความเร็วออกแบบ 40–60 กม./ชม. · ความลาดเอียงหลังเต่า ${crown} · ${thickTxt}`,
-      auditClause: 'ออกแบบตามมาตรฐาน อปท./มทช. สำหรับถนนสายหลักเชื่อมตำบล ห้ามรถบรรทุกน้ำหนักเกินพิกัดกฎหมาย (25 ตัน) วิ่งผ่าน'
+      auditClause: 'ออกแบบตามมาตรฐาน อปท. สำหรับถนนสายหลักเชื่อมตำบล ห้ามรถบรรทุกน้ำหนักเกินพิกัดกฎหมาย (25 ตัน) วิ่งผ่าน'
     };
   }
   if (cls === 'apt_heavy') {
     return {
-      stdName: 'แบบมาตรฐานกรมทางหลวง (ทล.) / กรมทางหลวงชนบท (มทช.) — ประเภทถนนขนส่งหนัก/อุตสาหกรรม',
+      stdName: 'แบบมาตรฐานงานก่อสร้างทาง — ประเภทถนนขนส่งหนัก/อุตสาหกรรม',
       loadTxt: 'รองรับรถบรรทุกหนักมาตรฐาน AASHTO H20-44 / HS20-44 (น้ำหนักรถบรรทุกตามกฎหมาย ≤ 25 ตัน / รถพ่วง ≤ 50.5 ตัน)',
       geomTxt: `ความเร็วออกแบบ 50–60 กม./ชม. · ความลาดเอียงหลังเต่า ${crown} · ${thickTxt}`,
       auditClause: 'ออกแบบรองรับงานขนส่งหนักตามพิกัดกฎหมาย ห้ามบรรทุกน้ำหนักเกินพิกัดที่ พ.ร.บ.ทางหลวงกำหนด'
@@ -11034,7 +11034,7 @@ function buildCrossSectionSVG(scaleDenom, useMmUnits, customIdPrefix) {
     const cSpec = CONC_SPECS[getStr('concGrade', 'c3')] || CONC_SPECS.c3;
     const hasLong = getStr('hasLongJoint', 'มี') === 'มี';
     const sgT = getNum('subgradeCompT', 0.15);
-    titleText = `รูปตัดแสดงโครงสร้างถนนคอนกรีตเสริมเหล็กและคุณสมบัติวัสดุ (แบบมาตรฐาน ทถ.-2-202 · มาตราส่วน 1 : ${scaleDenom})`;
+    titleText = `รูปตัดแสดงโครงสร้างถนนคอนกรีตเสริมเหล็กและคุณสมบัติวัสดุ (มาตราส่วน 1 : ${scaleDenom})`;
 
     const slopeRun = Math.max(16, totalH * 1.15);
     toeLeftX = xShL - slopeRun;
@@ -11222,7 +11222,7 @@ function buildCrossSectionSVG(scaleDenom, useMmUnits, customIdPrefix) {
 
     let dropX = cx - 34;
     const coatTxt = st.acCoatType === 'tack' ? `TACK COAT ${(st.acCoatMatKey||'CRS-2').toUpperCase()}` : `PRIME COAT ${(st.acCoatMatKey||'CSS-1').toUpperCase()}`;
-    calloutEntries.push({ x: dropX, y: topY + acMm * 0.5, text: `ผิวจราจร${st.acSurfaceType === 'AC' ? 'แอสฟัลท์ติกคอนกรีต (AC) หนา ' + (st.acThickCm||5).toFixed(1) + ' ซม. (มทช.230)' : 'ลาดยางแบบ ' + st.acSurfaceType} + ${coatTxt} (${(st.acCoatRate||1).toFixed(2)} ลิตร/ตร.ม.)` });
+    calloutEntries.push({ x: dropX, y: topY + acMm * 0.5, text: `ผิวจราจร${st.acSurfaceType === 'AC' ? 'แอสฟัลท์ติกคอนกรีต (AC) หนา ' + (st.acThickCm||5).toFixed(1) + ' ซม.' : 'ลาดยางแบบ ' + st.acSurfaceType} + ${coatTxt} (${(st.acCoatRate||1).toFixed(2)} ลิตร/ตร.ม.)` });
 
     if (bMm > 0) {
       layersSvg += `<polygon points="${xShL - 3.5},${curY} ${xShR + 3.5},${curY} ${xShR + 6.5},${curY + bMm} ${xShL - 6.5},${curY + bMm}" fill="url(#${pfx}_cad_base)" stroke="#000" stroke-width="0.5"/>`;
@@ -12648,7 +12648,7 @@ function buildDrainageDetailsSVGs(st) {
 
     <!-- Technical Specifications Box (Lower Right) -->
     <rect x="114" y="73" width="69" height="42" fill="#ffffff" stroke="#000" stroke-width="0.45"/>
-    <text x="148.5" y="78" text-anchor="middle" font-size="3.7" font-weight="700" fill="#000">รายละเอียดมาตรฐาน ทล. DS-402</text>
+    <text x="148.5" y="78" text-anchor="middle" font-size="3.7" font-weight="700" fill="#000">รายละเอียดบ่อพัก คสล.</text>
     <line x1="114" y1="79.5" x2="183" y2="79.5" stroke="#000" stroke-width="0.25"/>
     <text x="116.5" y="84.5" font-size="3.35" fill="#000">• ฝาบ่อ: ${mhCoverTxt}</text>
     <text x="116.5" y="90.0" font-size="3.35" fill="#000">• คอนกรีตโครงสร้าง 210 Ksc (ผนัง/พื้น 0.15 ม.)</text>
@@ -12658,7 +12658,7 @@ function buildDrainageDetailsSVGs(st) {
     <text x="116.5" y="112.0" font-size="3.35" fill="#000">• เหล็กฉากขอบฝาทาสีกันสนิม 2+สีน้ำมัน 1 ชั้น</text>
   </svg>`;
 
-  // ==================== 3A) U-DITCH STANDARD CROSS-SECTION (DOH DWG NO. DS-304) ====================
+  // ==================== 3A) U-DITCH STANDARD CROSS-SECTION (DOH DWG NO.) ====================
   const udSize = getStr('uditchSize', '0.30x0.40');
   const udParts = udSize.split('x');
   const uW = parseFloat(udParts[0]) || 0.30;
@@ -12740,7 +12740,7 @@ function buildDrainageDetailsSVGs(st) {
     ${udRebarDots}
     ${udCoverSvg}
 
-    <!-- เส้นบอกระยะมาตรฐาน CAD (รบ-301/61) -->
+    <!-- เส้นบอกระยะมาตรฐาน CAD -->
     ${cadDimH(47, 113, 10, `กว้างนอก ${uWo.toFixed(2)} ม.`, yWallTop, 3.45)}
     ${cadDimH(53.5, 106.5, 17, `ฝา ${uCovW.toFixed(2)} ม.`, yWallTop, 3.25)}
     ${cadDimH(58, 102, 24, `กว้างใน (W) ${uW.toFixed(2)} ม.`, yRebBot, 3.3)}
@@ -12763,9 +12763,10 @@ function buildDrainageDetailsSVGs(st) {
 
     <line x1="119" y1="93.5" x2="126" y2="95" stroke="#000" stroke-width="0.35"/><line x1="126" y1="95" x2="182" y2="95" stroke="#000" stroke-width="0.35"/>
     <text x="127" y="93.6" font-size="3.3" font-weight="700" fill="#000">ทรายหยาบบดอัดแน่นรองพื้น 0.10 ม.</text>
-    <text x="127" y="98.0" font-size="2.95" fill="#334155">ยื่นข้างละ 0.10 ม. (ตามแบบ รบ-301/61)</text>
+    <text x="127" y="98.0" font-size="2.95" fill="#334155">ยื่นข้างละ 0.10 ม.</text>
   </svg>`;
 
+  const vLenPr1 = pr1QtyById('vditch');
   const vditchSvg = `<svg viewBox="0 0 186 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;font-family:'TH Sarabun New','Sarabun',sans-serif;">
     ${getCadHatchDefs('vd')}
     <polygon points="10,40 36,40 76,84 116,40 132,40 132,96 10,96" fill="url(#vd_cad_earth)" opacity="0.28"/>
@@ -12785,7 +12786,7 @@ function buildDrainageDetailsSVGs(st) {
 
     <line x1="108" y1="45" x2="128" y2="30" stroke="#000" stroke-width="0.35"/><line x1="128" y1="30" x2="180" y2="30" stroke="#000" stroke-width="0.35"/>
     <text x="129" y="28.6" font-size="3.45" font-weight="700" fill="#000">คอนกรีต ค2 (240 Ksc)</text>
-    <text x="129" y="33.1" font-size="3.15" fill="#334155">ผนัง คสล. หนา 0.10 ม. (DS-301)</text>
+    <text x="129" y="33.1" font-size="3.15" fill="#334155">ผนัง คสล. หนา 0.10 ม.</text>
 
     <line x1="96" y1="60" x2="128" y2="54" stroke="#000" stroke-width="0.35"/><line x1="128" y1="54" x2="180" y2="54" stroke="#000" stroke-width="0.35"/>
     <text x="129" y="52.6" font-size="3.45" font-weight="700" fill="#000">เสริมเหล็ก RB9 @ 0.20 ม.</text>
@@ -12794,11 +12795,11 @@ function buildDrainageDetailsSVGs(st) {
     <line x1="88" y1="76" x2="128" y2="78" stroke="#000" stroke-width="0.35"/><line x1="128" y1="78" x2="180" y2="78" stroke="#000" stroke-width="0.35"/>
     <text x="129" y="76.6" font-size="3.4" font-weight="700" fill="#000">ทรายหยาบรองพื้นบดอัด 0.05 ม.</text>
 
-    <text x="93" y="111.5" text-anchor="middle" font-size="4.2" font-weight="700" text-decoration="underline" fill="#000">รูปตัดรางระบายน้ำ คสล. รูปตัววี (V-Ditch · ทล. DS-301)${vLenPr1 > 0 ? ' ยาว ' + fmt(vLenPr1, 0) + ' ม.' : ''}</text>
-    <text x="93" y="116.8" text-anchor="middle" font-size="3.25" fill="#334155">แบบมาตรฐานกรมทางหลวง DS-301 | เว้นรอยต่อควบคุม (Contraction Joint) ทุก 3.00–4.00 ม.</text>
+    <text x="93" y="111.5" text-anchor="middle" font-size="4.2" font-weight="700" text-decoration="underline" fill="#000">รูปตัดรางระบายน้ำ คสล. รูปตัววี (V-Ditch)${vLenPr1 > 0 ? ' ยาว ' + fmt(vLenPr1, 0) + ' ม.' : ''}</text>
+    <text x="93" y="116.8" text-anchor="middle" font-size="3.25" fill="#334155">รายละเอียดงานราง คสล. | เว้นรอยต่อควบคุม (Contraction Joint) ทุก 3.00–4.00 ม.</text>
   </svg>`;
 
-  // ==================== 3C) TRAPEZOIDAL DITCH STANDARD CROSS-SECTION (DOH DWG NO. DS-302) ====================
+  // ==================== 3C) TRAPEZOIDAL DITCH STANDARD CROSS-SECTION (DOH DWG NO.) ====================
   const trapLenPr1 = pr1QtyById('trapDitch');
   const trapSvg = `<svg viewBox="0 0 186 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;font-family:'TH Sarabun New','Sarabun',sans-serif;">
     ${getCadHatchDefs('tr')}
@@ -12822,16 +12823,16 @@ function buildDrainageDetailsSVGs(st) {
 
     <line x1="108" y1="62" x2="130" y2="56" stroke="#000" stroke-width="0.35"/><line x1="130" y1="56" x2="180" y2="56" stroke="#000" stroke-width="0.35"/>
     <text x="131" y="54.6" font-size="3.4" font-weight="700" fill="#000">เหล็ก RB9 @ 0.20 ม.</text>
-    <text x="131" y="59.1" font-size="3.1" fill="#334155">เสริมทั้ง 2 ทิศทาง (DS-302)</text>
+    <text x="131" y="59.1" font-size="3.1" fill="#334155">เสริมทั้ง 2 ทิศทาง</text>
 
     <line x1="100" y1="84" x2="130" y2="80" stroke="#000" stroke-width="0.35"/><line x1="130" y1="80" x2="180" y2="80" stroke="#000" stroke-width="0.35"/>
     <text x="131" y="78.6" font-size="3.35" font-weight="700" fill="#000">ทรายหยาบรองพื้น 0.05 ม.</text>
 
-    <text x="93" y="111.5" text-anchor="middle" font-size="4.2" font-weight="700" text-decoration="underline" fill="#000">รูปตัดรางระบายน้ำ คสล. รูปสี่เหลี่ยมคางหมู (ทล. DS-302)${trapLenPr1 > 0 ? ' ยาว ' + fmt(trapLenPr1, 0) + ' ม.' : ''}</text>
-    <text x="93" y="116.8" text-anchor="middle" font-size="3.25" fill="#334155">แบบมาตรฐานกรมทางหลวง DS-302 | บ่มคอนกรีตอย่างน้อย 7 วัน และเว้นรอยต่อขยายทุก 10.00 ม.</text>
+    <text x="93" y="111.5" text-anchor="middle" font-size="4.2" font-weight="700" text-decoration="underline" fill="#000">รูปตัดรางระบายน้ำ คสล. รูปสี่เหลี่ยมคางหมู${trapLenPr1 > 0 ? ' ยาว ' + fmt(trapLenPr1, 0) + ' ม.' : ''}</text>
+    <text x="93" y="116.8" text-anchor="middle" font-size="3.25" fill="#334155">รายละเอียดงานราง คสล. | บ่มคอนกรีตอย่างน้อย 7 วัน และเว้นรอยต่อขยายทุก 10.00 ม.</text>
   </svg>`;
 
-  // ==================== 3D) CURB & GUTTER STANDARD CROSS-SECTION (DOH DWG NO. DS-305) ====================
+  // ==================== 3D) CURB & GUTTER STANDARD CROSS-SECTION (DOH DWG NO.) ====================
   const cgLenPr1 = pr1QtyById('curbGutter');
   const curbSvg = `<svg viewBox="0 0 186 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;font-family:'TH Sarabun New','Sarabun',sans-serif;">
     ${getCadHatchDefs('cg')}
@@ -12852,7 +12853,7 @@ function buildDrainageDetailsSVGs(st) {
 
     <line x1="56" y1="39" x2="128" y2="28" stroke="#000" stroke-width="0.35"/><line x1="128" y1="28" x2="180" y2="28" stroke="#000" stroke-width="0.35"/>
     <text x="129" y="26.6" font-size="3.45" font-weight="700" fill="#000">คันหินและรางน้ำตื้น คสล.</text>
-    <text x="129" y="31.1" font-size="3.15" fill="#334155">คอนกรีต ค2 (240 Ksc) · ทล. DS-305</text>
+    <text x="129" y="31.1" font-size="3.15" fill="#334155">คอนกรีต ค2 (240 Ksc)</text>
 
     <line x1="82" y1="56" x2="128" y2="48" stroke="#000" stroke-width="0.35"/><line x1="128" y1="48" x2="180" y2="48" stroke="#000" stroke-width="0.35"/>
     <text x="129" y="46.6" font-size="3.4" font-weight="700" fill="#000">รางน้ำตื้นลาดเอียง 1 : 12</text>
@@ -12861,8 +12862,8 @@ function buildDrainageDetailsSVGs(st) {
     <line x1="105" y1="81.5" x2="128" y2="76" stroke="#000" stroke-width="0.35"/><line x1="128" y1="76" x2="180" y2="76" stroke="#000" stroke-width="0.35"/>
     <text x="129" y="74.6" font-size="3.4" font-weight="700" fill="#000">ทรายหยาบรองพื้นบดอัด 0.05 ม.</text>
 
-    <text x="93" y="111.5" text-anchor="middle" font-size="4.2" font-weight="700" text-decoration="underline" fill="#000">รูปตัดคันหินและรางน้ำตื้น คสล. (Curb &amp; Gutter · ทล. DS-305)${cgLenPr1 > 0 ? ' ยาว ' + fmt(cgLenPr1, 0) + ' ม.' : ''}</text>
-    <text x="93" y="116.8" text-anchor="middle" font-size="3.25" fill="#334155">แบบมาตรฐานกรมทางหลวง DS-305 | ทาสีขาว-ดำ หรือขาว-แดง ตามข้อกำหนดจราจร</text>
+    <text x="93" y="111.5" text-anchor="middle" font-size="4.2" font-weight="700" text-decoration="underline" fill="#000">รูปตัดคันหินและรางน้ำตื้น คสล. (Curb &amp; Gutter)${cgLenPr1 > 0 ? ' ยาว ' + fmt(cgLenPr1, 0) + ' ม.' : ''}</text>
+    <text x="93" y="116.8" text-anchor="middle" font-size="3.25" fill="#334155">รายละเอียดคันหินและรางน้ำตื้น | ทาสีขาว-ดำ หรือขาว-แดง ตามข้อกำหนดจราจร</text>
   </svg>`;
 
   // ==================== 4) R.C. BOX CULVERT WITH 45° HAUNCHES & DOUBLE-LAYER REBAR ====================
@@ -12963,7 +12964,7 @@ function buildDrainageDetailsSVGs(st) {
 }
 
 
-// ==================== CAD STANDARD SHEET: รางระบายน้ำ ค.ส.ล. ย่านชุมชน (แบบเลขที่ รบ-301/61) ====================
+// ==================== CAD STANDARD SHEET: รางระบายน้ำ ค.ส.ล. ย่านชุมชน ====================
 function buildRb301MiniSVGs(pfx) {
   const p = pfx || 'rb';
   const udSize = getStr('uditchSize', '0.30x0.40');
@@ -13249,7 +13250,7 @@ function buildRb301CadSheetHtml(sheetNo, totalSheets) {
   return `<div class="a3-sheet-wrap" data-sheet-no="${sheetNo}"><div class="a3-sheet" data-sheet="${sheetNo}" id="a3Sheet${sheetNo}">
     <div class="a3-outer-frame">
       <div class="a3-content" style="gap:1.8mm;padding:2.5mm 3.5mm;">
-        <div class="a3-sheet-box-title" style="font-size:13pt;margin-bottom:0.5mm;">แบบมาตรฐาน รางระบายน้ำ ค.ส.ล. ย่านชุมชน (แบบเลขที่ รบ-301/61 · กรมทางหลวงชนบท / ทล. DS-304)</div>
+        <div class="a3-sheet-box-title" style="font-size:13pt;margin-bottom:0.5mm;">แบบมาตรฐาน รางระบายน้ำ ค.ส.ล. ย่านชุมชน</div>
 
         <div style="display:grid;grid-template-columns:1fr 1.08fr 1.08fr 1.18fr;gap:2mm;height:96mm;">
           <div class="a3-cad-panel" style="padding:1mm;display:flex;align-items:center;justify-content:center;">${m.planCatchBasinSvg}</div>
@@ -13275,7 +13276,7 @@ function buildRb301CadSheetHtml(sheetNo, totalSheets) {
             </div>
           </div>
           <div class="a3-cad-panel" style="padding:1.8mm 2.4mm;overflow:hidden;">
-            <div style="font-size:9.8pt;font-weight:700;text-decoration:underline;margin-bottom:0.8mm;">รายการประกอบแบบ (รบ-301/61)</div>
+            <div style="font-size:9.8pt;font-weight:700;text-decoration:underline;margin-bottom:0.8mm;">รายการประกอบแบบ</div>
             <ol style="margin:0;padding-left:3.8mm;font-size:8.3pt;line-height:1.22;color:#000;">
               <li>มิติต่างๆ มีหน่วยเป็นเมตร นอกจากจะระบุเป็นอย่างอื่น</li>
               <li>คอนกรีตใช้ประเภท ค.2 (กำลังอัด 240 กก./ตร.ซม. รูปลูกบาศก์)</li>
@@ -13292,7 +13293,7 @@ function buildRb301CadSheetHtml(sheetNo, totalSheets) {
         </div>
 
         <div class="a3-cad-panel" style="flex:1;min-height:0;padding:1.5mm 2.5mm;display:flex;flex-direction:column;justify-content:center;">
-          <div style="font-size:9.6pt;font-weight:700;text-decoration:underline;margin-bottom:0.8mm;">ตารางแสดงรายละเอียดรางระบายน้ำ ค.ส.ล. (แบบมาตรฐาน รบ-301/61 — แถบไฮไลต์แสดงช่วงใกล้เคียงขนาดที่เลือกใช้: ${m.uW.toFixed(2)}×${m.uH.toFixed(2)} ม.)</div>
+          <div style="font-size:9.6pt;font-weight:700;text-decoration:underline;margin-bottom:0.8mm;">ตารางแสดงรายละเอียดรางระบายน้ำ ค.ส.ล. (แถบไฮไลต์แสดงช่วงใกล้เคียงขนาดที่เลือกใช้: ${m.uW.toFixed(2)}×${m.uH.toFixed(2)} ม.)</div>
           <table class="a3-mini-tbl" style="font-size:8.6pt;">
             <thead>
               <tr>
@@ -13317,7 +13318,7 @@ function buildRb301CadSheetHtml(sheetNo, totalSheets) {
           </table>
         </div>
       </div>
-      ${buildA3TitleBlock(sheetNo, totalSheets, 'แบบมาตรฐาน รางระบายน้ำ ค.ส.ล. ย่านชุมชน (รบ-301/61)')}
+      ${buildA3TitleBlock(sheetNo, totalSheets, 'แบบมาตรฐาน รางระบายน้ำ ค.ส.ล. ย่านชุมชน')}
     </div>
   </div></div>`;
 }
@@ -13333,7 +13334,7 @@ function renderA3Drawings() {
   const loc = getStr('location', '');
   const drawNo = getStr('drawingNo', '1/2570');
   const budYr = getStr('budgetYear', '2570');
-  const stdRef = getStr('a3StdRef', 'มาตรฐานกรมทางหลวงชนบท (มทช.) / กรมทางหลวง (ทล.)');
+  const stdRef = getStr('a3StdRef', 'มาตรฐานงานก่อสร้างทาง อปท.');
   const startLabel = getStr('a3StartLabel', 'จุดเริ่มต้นโครงการ');
   const endLabel = getStr('a3EndLabel', 'จุดสิ้นสุดโครงการ');
   const scaleDenom = parseInt(getStr('a3ScaleSel', '50'), 10) || 50;
@@ -13355,22 +13356,22 @@ function renderA3Drawings() {
   const includeDrainSheet = (drainMode === 'always') || (drainMode === 'auto' && hasDrainageOrBridge);
 
   const activeDrainLabels = [];
-  if (hasUditchInPr1) activeDrainLabels.push('รางตัวยู DS-304');
-  if (hasVditchInPr1) activeDrainLabels.push('รางตัววี DS-301');
-  if (hasTrapInPr1)   activeDrainLabels.push('รางคางหมู DS-302');
-  if (hasCurbInPr1)   activeDrainLabels.push('คันหิน+รางน้ำตื้น DS-305');
-  if (hasPipeInPr1)   activeDrainLabels.push('ท่อ คสล. DS-101');
-  if (hasMhInPr1)     activeDrainLabels.push('บ่อพัก DS-402');
+  if (hasUditchInPr1) activeDrainLabels.push('รางตัวยู');
+  if (hasVditchInPr1) activeDrainLabels.push('รางตัววี');
+  if (hasTrapInPr1)   activeDrainLabels.push('รางคางหมู');
+  if (hasCurbInPr1)   activeDrainLabels.push('คันหิน+รางน้ำตื้น');
+  if (hasPipeInPr1)   activeDrainLabels.push('ท่อ คสล.');
+  if (hasMhInPr1)     activeDrainLabels.push('บ่อพัก คสล.');
   if (hasBoxInPr1)    activeDrainLabels.push('ท่อลอดเหลี่ยม');
   const drainTitleText = activeDrainLabels.length > 0
-    ? 'แบบขยายมาตรฐานกรมทางหลวง: ' + activeDrainLabels.join(' · ')
-    : 'แบบขยายงานระบายน้ำมาตรฐานกรมทางหลวง (DS-101 / DS-301..305 / DS-402)';
+    ? 'แบบขยายงานระบายน้ำ: ' + activeDrainLabels.join(' · ')
+    : 'แบบขยายงานระบายน้ำ (ท่อ คสล. / บ่อพัก คสล.)';
 
   const sheetDefs = [
     { no: 1, short: 'ปกแบบงานก่อสร้าง', title: 'ปกแบบงานก่อสร้าง และสารบัญแบบแปลน' },
     { no: 2, short: 'แผนที่สังเขป', title: 'แผนที่สังเขปจุดที่ตั้งโครงการ และผังแนวสายทาง' },
-    { no: 3, short: CURRENT_ROAD_TYPE === 'drainage' ? 'รูปตัดขวางรางระบายน้ำ' : `รูปตัดขวาง (1:${scaleDenom})`, title: CURRENT_ROAD_TYPE === 'drainage' ? 'รูปตัดขวางรางระบายน้ำ คสล. มาตรฐาน ทล. แปลนแนวราง และรายการประกอบแบบ' : `รูปตัดขวางถนน (มาตราส่วน 1:${scaleDenom}) แปลน และรายการประกอบแบบ` },
-    { no: 4, short: CURRENT_ROAD_TYPE === 'drainage' ? 'ข้อกำหนดงานรางระบายน้ำ' : 'แบบขยายรายละเอียด', title: CURRENT_ROAD_TYPE === 'concrete' ? 'แบบขยายรอยต่อคอนกรีต 3 แบบ และแบบขยายไม้กวาดลากผิว คสล.' : (CURRENT_ROAD_TYPE === 'asphalt' ? 'ตารางโครงสร้างชั้นทางลาดยาง และข้อกำหนดเครื่องหมายจราจร' : (CURRENT_ROAD_TYPE === 'drainage' ? 'ตารางรายการงานรางระบายน้ำ คสล. มาตรฐาน ทล. และเกณฑ์ควบคุมคุณภาพ' : 'ตารางข้อกำหนดวัสดุชั้นทาง และเกณฑ์การทดสอบบดอัด')) }
+    { no: 3, short: CURRENT_ROAD_TYPE === 'drainage' ? 'รูปตัดขวางรางระบายน้ำ' : `รูปตัดขวาง (1:${scaleDenom})`, title: CURRENT_ROAD_TYPE === 'drainage' ? 'รูปตัดขวางงานระบายน้ำ คสล. แปลนแนวราง และรายการประกอบแบบ' : `รูปตัดขวางถนน (มาตราส่วน 1:${scaleDenom}) แปลน และรายการประกอบแบบ` },
+    { no: 4, short: CURRENT_ROAD_TYPE === 'drainage' ? 'ข้อกำหนดงานรางระบายน้ำ' : 'แบบขยายรายละเอียด', title: CURRENT_ROAD_TYPE === 'concrete' ? 'แบบขยายรอยต่อคอนกรีต 3 แบบ และแบบขยายไม้กวาดลากผิว คสล.' : (CURRENT_ROAD_TYPE === 'asphalt' ? 'ตารางโครงสร้างชั้นทางลาดยาง และข้อกำหนดเครื่องหมายจราจร' : (CURRENT_ROAD_TYPE === 'drainage' ? 'ตารางรายการงานระบายน้ำ คสล. และเกณฑ์ควบคุมคุณภาพ' : 'ตารางข้อกำหนดวัสดุชั้นทาง และเกณฑ์การทดสอบบดอัด')) }
   ];
   const mkDet = window.LAST_MARKING_DETAIL || {};
   const includeMarkingSheet = (CURRENT_ROAD_TYPE === 'concrete' || CURRENT_ROAD_TYPE === 'asphalt') && ((mkDet.totalArea || 0) > 0);
@@ -13379,10 +13380,10 @@ function renderA3Drawings() {
   }
   const includeRb301Sheet = false; // ตัดงานรางระบายน้ำออก คงไว้เฉพาะงานท่อและบ่อพัก
   if (includeRb301Sheet) {
-    sheetDefs.push({ no: sheetDefs.length + 1, short: 'แบบ รบ-301/61 (CAD)', title: 'แบบมาตรฐาน รางระบายน้ำ ค.ส.ล. ย่านชุมชน (แบบเลขที่ รบ-301/61 · บ่อรับน้ำ ฝาตะแกรง ฝา คสล. ตารางเหล็ก)' });
+    sheetDefs.push({ no: sheetDefs.length + 1, short: 'แบบขยายงานระบายน้ำ (CAD)', title: 'แบบมาตรฐาน รางระบายน้ำ ค.ส.ล. ย่านชุมชน' });
   }
   if (includeDrainSheet) {
-    sheetDefs.push({ no: sheetDefs.length + 1, short: 'ขยายงานระบายน้ำ ทล.', title: drainTitleText });
+    sheetDefs.push({ no: sheetDefs.length + 1, short: 'ขยายงานระบายน้ำ', title: drainTitleText });
   }
   sheetDefs.push({ no: sheetDefs.length + 1, short: 'ป้ายโครงการ 1.2×2.4 ม.', title: 'แบบแผ่นป้ายแสดงรายละเอียดโครงการ (ขนาด 1.20 × 2.40 ม. · มาตราส่วน 1:10)' });
   sheetDefs.push({ no: sheetDefs.length + 1, short: 'ภาคผนวก ๒ และ ๓', title: 'ตารางแผนการใช้พัสดุและเหล็กที่ผลิตภายในประเทศ (ภาคผนวก ๒ และ ภาคผนวก ๓)' });
@@ -13560,7 +13561,7 @@ function renderA3Drawings() {
   if (getNum('uditchLen', 0) > 0) _drainParts3.push(`รางระบายน้ำ คสล. ตัวยู (${getStr('uditchSize','0.30x0.40')} ม.) ยาว ${fmt(getNum('uditchLen',0),0)} ม.`);
   if (getNum('vditchLen', 0) > 0) _drainParts3.push(`รางระบายน้ำ คสล. ตัววี ยาว ${fmt(getNum('vditchLen',0),0)} ม.`);
   const _mhTot3 = getNum('mh3040Qty',0)+getNum('mh60Qty',0)+getNum('mh80Qty',0)+getNum('mh100Qty',0)+getNum('mh120Qty',0);
-  if (_mhTot3 > 0) _drainParts3.push(`บ่อพัก คสล. (DS-402) รวม ${_mhTot3} แห่ง`);
+  if (_mhTot3 > 0) _drainParts3.push(`บ่อพัก คสล. รวม ${_mhTot3} แห่ง`);
   if ((st.bcQty || 0) > 0) _drainParts3.push(`ท่อลอดเหลี่ยม คสล. ${st.bcQty} แห่ง`);
   const _drainLi3 = _drainParts3.length > 0 ? `<li><strong>งานระบายน้ำและโครงสร้าง:</strong> ${_drainParts3.join(', ')}</li>` : '';
   const _demoLi3 = _demoArea3 > 0 ? `<li><strong>งานรื้อผิวทาง คสล. เดิม:</strong> รื้อถอนผิวทางคอนกรีตเดิมพื้นที่ ${fmt(_demoArea3)} ตร.ม. หนา ${getNum('demoConcT',0.15).toFixed(2)} ม. และขนเศษวัสดุออกจากพื้นที่</li>` : '';
@@ -13585,7 +13586,7 @@ function renderA3Drawings() {
     fullSpecHtml3 = `
       <div class="a3-sheet-box-title">รายการประกอบแบบก่อสร้างถนน คสล. (${stdRef})</div>
       <ol class="a3-spec-list" style="font-size:10.6pt;line-height:1.19;">
-        <li>การก่อสร้างถนน คสล. ให้เป็นไปตามมาตรฐานกรมทางหลวงชนบท (มทช.) / กรมทางหลวง (ทล.) เฉพาะส่วนที่เกี่ยวข้อง</li>
+        <li>การก่อสร้างถนน คสล. ให้เป็นไปตามมาตรฐานงานก่อสร้างทาง อปท. เฉพาะส่วนที่เกี่ยวข้อง</li>
         ${_demoLi3}
         <li><strong>คอนกรีตและกำลังอัด:</strong> ชนิด ${cSpec.label} หนา ${(st.T||0.15).toFixed(2)} ม. ค่ายุบตัว (Slump) ≤ 10 ซม. โดย${strengthClause}</li>
         <li><strong>เหล็กเสริม:</strong> ใช้ ${steelFull}${isWM ? ' (มอก.737-2549, Minimum Yield Strength ≥ 5,500 กก./ตร.ซม., ทาบต่อ ≥ 1 ช่วงตะแกรง + 5 ซม.)' : ''} วางต่ำกว่าผิวบน 5 ซม.</li>
@@ -13617,8 +13618,8 @@ function renderA3Drawings() {
       <ol class="a3-spec-list" style="font-size:10.8pt;line-height:1.21;">
         ${_demoLi3}
         ${!_gradeNone3 ? `<li><strong>เตรียมคันทาง/พื้นผิวเดิม:</strong> ${_gp3.specText} กวาดฝุ่น เศษดิน และหินหลุดลอยออก แล้วเป่าลมทำความสะอาด</li>` : ''}
-        <li><strong>งาน ${st.acCoatType==='tack'?'TACK COAT (มทช.227)':'PRIME COAT (มทช.225)'}:</strong> ใช้ยาง ${(st.acCoatMatKey||'CSS-1').toUpperCase()} อัตรา ${(st.acCoatRate||1.0).toFixed(2)} ลิตร/ตร.ม.</li>
-        <li><strong>ผิวจราจรลาดยาง:</strong> ${st.acSurfaceType==='AC' ? 'แอสฟัลท์ติกคอนกรีต (มทช.230-2562) AC 60/70 หนา '+(st.acThickCm||5).toFixed(1)+' ซม.' : 'ผิวทางลาดยางแบบ '+st.acSurfaceType} บดทับแน่นตามมาตรฐาน</li>
+        <li><strong>งาน ${st.acCoatType==='tack'?'TACK COAT':'PRIME COAT'}:</strong> ใช้ยาง ${(st.acCoatMatKey||'CSS-1').toUpperCase()} อัตรา ${(st.acCoatRate||1.0).toFixed(2)} ลิตร/ตร.ม.</li>
+        <li><strong>ผิวจราจรลาดยาง:</strong> ${st.acSurfaceType==='AC' ? 'แอสฟัลท์ติกคอนกรีต AC 60/70 หนา '+(st.acThickCm||5).toFixed(1)+' ซม.' : 'ผิวทางลาดยางแบบ '+st.acSurfaceType} บดทับแน่นตามมาตรฐาน</li>
         <li><strong>โครงสร้างชั้นทาง:</strong> ${aLayerParts.length > 0 ? aLayerParts.join(', ') + ' บดอัดแน่น ≥ 95% Mod. Proctor' : 'ปูเสริมผิวบนพื้นทางเดิม'}</li>
         ${_effShW3 > 0 ? `<li><strong>งานไหล่ทาง:</strong> ไหล่ทาง${_shMat3}กว้างข้างละ ${_effShW3.toFixed(2)} ม.</li>` : ((st.acShoulderSqm||0) > 0 ? `<li><strong>งานไหล่ทางลาดยาง AC:</strong> พื้นที่ ${fmt(st.acShoulderSqm)} ตร.ม.</li>` : '')}
         ${(st.acMarkingArea || 0) > 0 ? `<li><strong>งานตีเส้นจราจร (มอก.542):</strong> สีเทอร์โมพลาสติกหนา ≥ 3 มม. เส้นแบ่งกลางกว้าง ${(mk?mk.mkLineW:0.10).toFixed(2)} ม. (${mk?mk.mkCenterLabel:'-'}) ขอบทาง ${(mk?mk.mkEdgeSides:2)} ข้าง (รวม ${fmt(st.acMarkingArea)} ตร.ม.)</li>` : ''}
@@ -13751,11 +13752,11 @@ function renderA3Drawings() {
         _acSafetyRows.push(`<tr><td><strong>เส้นหยุด (Stop Line)</strong></td><td>สีขาวทึบ กว้าง 0.30 ม. จำนวน ${_mkStop4} จุด</td></tr>`);
       }
     }
-    if (_tfGuide4 > 0)  _acSafetyRows.push(`<tr><td><strong>หลักนำโค้ง คสล. (${_tfGuide4} หลัก)</strong></td><td>ทาสีขาว-ดำ พร้อมติดแผ่นสะท้อนแสง 2 ด้าน ตามแบบ ทช.</td></tr>`);
+    if (_tfGuide4 > 0)  _acSafetyRows.push(`<tr><td><strong>หลักนำโค้ง คสล. (${_tfGuide4} หลัก)</strong></td><td>ทาสีขาว-ดำ พร้อมติดแผ่นสะท้อนแสง 2 ด้าน ตามแบบมาตรฐาน</td></tr>`);
     if (_tfStud4 > 0)   _acSafetyRows.push(`<tr><td><strong>ปุ่มสะท้อนแสง 2 หน้า (${_tfStud4} ชุด)</strong></td><td>ติดตั้งด้วยกาวอีพ็อกซี่ตามแนวเส้นแบ่งกลางและทางโค้ง</td></tr>`);
     if (_tfSign4 > 0)   _acSafetyRows.push(`<tr><td><strong>ป้ายจราจรมาตรฐาน (${_tfSign4} ชุด)</strong></td><td>แผ่นสะท้อนแสง High Intensity เสาเหล็กอาบสังกะสีฐานราก คสล.</td></tr>`);
-    if (_tfGuard4 > 0)  _acSafetyRows.push(`<tr><td><strong>ราวกันอันตราย Guard Rail (${_tfGuard4} ม.)</strong></td><td>แผ่นเหล็กลูกฟูกอาบสังกะสีพร้อมเสาและเป้าสะท้อนแสงตามแบบ ทช.</td></tr>`);
-    if (_tfRumble4 > 0) _acSafetyRows.push(`<tr><td><strong>แถบชะลอความเร็ว (${_tfRumble4} แห่ง)</strong></td><td>สีเทอร์โมพลาสติกนูน (Rumble Strips) ตามมาตรฐานกรมทางหลวงชนบท</td></tr>`);
+    if (_tfGuard4 > 0)  _acSafetyRows.push(`<tr><td><strong>ราวกันอันตราย Guard Rail (${_tfGuard4} ม.)</strong></td><td>แผ่นเหล็กลูกฟูกอาบสังกะสีพร้อมเสาและเป้าสะท้อนแสงตามแบบมาตรฐาน</td></tr>`);
+    if (_tfRumble4 > 0) _acSafetyRows.push(`<tr><td><strong>แถบชะลอความเร็ว (${_tfRumble4} แห่ง)</strong></td><td>สีเทอร์โมพลาสติกนูน (Rumble Strips) ตามมาตรฐานงานทาง</td></tr>`);
     if (_tfCross4 > 0)  _acSafetyRows.push(`<tr><td><strong>งานทางม้าลาย (${_tfCross4} แห่ง)</strong></td><td>สีเทอร์โมพลาสติกสะท้อนแสงตามมาตรฐานความปลอดภัย</td></tr>`);
     if (_tfFlash4 > 0)  _acSafetyRows.push(`<tr><td><strong>ไฟกะพริบเตือนโซลาร์เซลล์ (${_tfFlash4} ชุด)</strong></td><td>เสาเหล็กอาบสังกะสีพร้อมชุดแผงโซลาร์เซลล์และโคมไฟ LED</td></tr>`);
     if (_acSafetyRows.length === 0) {
@@ -13770,8 +13771,8 @@ function renderA3Drawings() {
             <table class="a3-mini-tbl">
               <thead><tr><th style="width:32%;">ชั้นโครงสร้าง</th><th style="width:24%;">ความหนา / อัตรา</th><th style="width:44%;">มาตรฐานข้อกำหนด</th></tr></thead>
               <tbody>
-                <tr><td><strong>ผิวจราจร (${st.acSurfaceType})</strong></td><td class="center">${st.acSurfaceType==='AC'?(st.acThickCm||5).toFixed(1)+' ซม.':'ตามแบบ'}</td><td>มทช.230-2562 / ยาง AC 60-70</td></tr>
-                <tr><td><strong>${st.acCoatType==='tack'?'Tack Coat':'Prime Coat'}</strong></td><td class="center">${(st.acCoatRate||1).toFixed(2)} ลิตร/ตร.ม.</td><td>ยาง ${(st.acCoatMatKey||'CSS-1').toUpperCase()} (${st.acCoatType==='tack'?'มทช.227':'มทช.225'})</td></tr>
+                <tr><td><strong>ผิวจราจร (${st.acSurfaceType})</strong></td><td class="center">${st.acSurfaceType==='AC'?(st.acThickCm||5).toFixed(1)+' ซม.':'ตามแบบ'}</td><td>ยาง AC 60-70</td></tr>
+                <tr><td><strong>${st.acCoatType==='tack'?'Tack Coat':'Prime Coat'}</strong></td><td class="center">${(st.acCoatRate||1).toFixed(2)} ลิตร/ตร.ม.</td><td>ยาง ${(st.acCoatMatKey||'CSS-1').toUpperCase()}</td></tr>
                 ${(!_baseNone3 && st.acBaseT > 0) ? `<tr><td><strong>พื้นทางหินคลุก (Base)</strong></td><td class="center">${st.acBaseT.toFixed(2)} ม.</td><td>CBR ≥ 80%, ≥ 95% Modified Proctor</td></tr>` : ''}
                 ${(st.acSoilCemT > 0) ? `<tr><td><strong>พื้นทางผสมซีเมนต์ 5%</strong></td><td class="center">${st.acSoilCemT.toFixed(2)} ม.</td><td>UCS 7 วัน ≥ 17.5 ksc</td></tr>` : ''}
                 ${(!_subNone3 && st.acSubbaseT > 0) ? `<tr><td><strong>รองพื้นทางลูกรัง (Subbase)</strong></td><td class="center">${st.acSubbaseT.toFixed(2)} ม.</td><td>CBR ≥ 25%, ≥ 95% Modified Proctor</td></tr>` : ''}
@@ -13818,19 +13819,19 @@ function renderA3Drawings() {
       const _cSp4 = getUditchCoverSpec(_uW4);
       const _cMode4 = getStr('uditchCoverMode', 'precast');
       const _cDesc4 = _cMode4 === 'precast' ? `ฝา คสล. หนา ${_cSp4.thickM.toFixed(2)} ม. เสริม ${_cSp4.rebar} (${_cSp4.loadLabel})` : (_cMode4 === 'steel' ? 'ฝาตะแกรงเหล็ก' : 'รางเปิดโล่ง');
-      _drRows4.push(`<tr><td><strong>รางระบายน้ำ คสล. รูปตัวยู (U-Ditch)</strong></td><td class="center">ทล. DS-304</td><td class="center">${getStr('uditchSize','0.30x0.40')} ม.</td><td class="center">${fmt(_qOf('uditch'), 0)} ม.</td><td>คอนกรีต ค2 (240 Ksc), ${_cDesc4}, ทรายรอง 0.05 ม.</td></tr>`);
+      _drRows4.push(`<tr><td><strong>รางระบายน้ำ คสล. รูปตัวยู (U-Ditch)</strong></td><td class="center">แบบมาตรฐาน</td><td class="center">${getStr('uditchSize','0.30x0.40')} ม.</td><td class="center">${fmt(_qOf('uditch'), 0)} ม.</td><td>คอนกรีต ค2 (240 Ksc), ${_cDesc4}, ทรายรอง 0.05 ม.</td></tr>`);
     }
-    if (_qOf('vditch') > 0) _drRows4.push(`<tr><td><strong>รางระบายน้ำ คสล. รูปตัววี (V-Ditch)</strong></td><td class="center">ทล. DS-301</td><td class="center">ปาก 1.00×ลึก 0.40 ม.</td><td class="center">${fmt(_qOf('vditch'), 0)} ม.</td><td>คอนกรีต ค2 (240 Ksc) หนา 0.10 ม., เหล็ก RB9 @0.20 ม.</td></tr>`);
-    if (_qOf('trapDitch') > 0) _drRows4.push(`<tr><td><strong>รางระบายน้ำ คสล. รูปคางหมู (Trapezoidal)</strong></td><td class="center">ทล. DS-302</td><td class="center">ท้อง 0.60×ลึก 0.50 ม.</td><td class="center">${fmt(_qOf('trapDitch'), 0)} ม.</td><td>คอนกรีต ค2 (240 Ksc) หนา 0.10 ม., ลาดข้าง 1:1</td></tr>`);
-    if (_qOf('curbGutter') > 0) _drRows4.push(`<tr><td><strong>คันหินและรางน้ำตื้น คสล. (Curb &amp; Gutter)</strong></td><td class="center">ทล. DS-305</td><td class="center">กว้าง 0.50 ม.</td><td class="center">${fmt(_qOf('curbGutter'), 0)} ม.</td><td>คอนกรีต ค2 (240 Ksc), ลาดราง 1:12, ทรายรอง 0.05 ม.</td></tr>`);
+    if (_qOf('vditch') > 0) _drRows4.push(`<tr><td><strong>รางระบายน้ำ คสล. รูปตัววี (V-Ditch)</strong></td><td class="center">แบบมาตรฐาน</td><td class="center">ปาก 1.00×ลึก 0.40 ม.</td><td class="center">${fmt(_qOf('vditch'), 0)} ม.</td><td>คอนกรีต ค2 (240 Ksc) หนา 0.10 ม., เหล็ก RB9 @0.20 ม.</td></tr>`);
+    if (_qOf('trapDitch') > 0) _drRows4.push(`<tr><td><strong>รางระบายน้ำ คสล. รูปคางหมู (Trapezoidal)</strong></td><td class="center">แบบมาตรฐาน</td><td class="center">ท้อง 0.60×ลึก 0.50 ม.</td><td class="center">${fmt(_qOf('trapDitch'), 0)} ม.</td><td>คอนกรีต ค2 (240 Ksc) หนา 0.10 ม., ลาดข้าง 1:1</td></tr>`);
+    if (_qOf('curbGutter') > 0) _drRows4.push(`<tr><td><strong>คันหินและรางน้ำตื้น คสล. (Curb &amp; Gutter)</strong></td><td class="center">แบบมาตรฐาน</td><td class="center">กว้าง 0.50 ม.</td><td class="center">${fmt(_qOf('curbGutter'), 0)} ม.</td><td>คอนกรีต ค2 (240 Ksc), ลาดราง 1:12, ทรายรอง 0.05 ม.</td></tr>`);
     ['30','40','60','80','100'].forEach(d => {
       const q = _qOf('pipe' + d);
-      if (q > 0) _drRows4.push(`<tr><td><strong>ท่อระบายน้ำ คสล. มอก.128 ชั้น 3</strong></td><td class="center">ทล. DS-101</td><td class="center">Ø ${(parseInt(d,10)/100).toFixed(2)} ม.</td><td class="center">${fmt(q, 0)} ม.</td><td>ปากลิ้นราง ยาแนว 1:2, ทรายรอง 0.05 ม.</td></tr>`);
+      if (q > 0) _drRows4.push(`<tr><td><strong>ท่อระบายน้ำ คสล. มอก.128 ชั้น 3</strong></td><td class="center">มอก.128</td><td class="center">Ø ${(parseInt(d,10)/100).toFixed(2)} ม.</td><td class="center">${fmt(q, 0)} ม.</td><td>ปากลิ้นราง ยาแนว 1:2, ทรายรอง 0.05 ม.</td></tr>`);
     });
     if (_qOf('pipeSlab') > 0) _drRows4.push(`<tr><td><strong>แผ่นพื้นสำเร็จรูป คสล. รองใต้ท่อ</strong></td><td class="center">มอก.828</td><td class="center">หนา 0.05 ม.</td><td class="center">${fmt(_qOf('pipeSlab'), 2)} ตร.ม.</td><td>วางบนทรายหยาบบดอัดแน่น ≥ 0.05 ม.</td></tr>`);
     [['mh3040','Ø 0.30–0.40 ม.'],['mh60','Ø 0.60 ม.'],['mh80','Ø 0.80 ม.'],['mh100','Ø 1.00 ม.'],['mh120','Ø 1.20 ม.']].forEach(([k, lbl]) => {
       const q = _qOf(k);
-      if (q > 0) _drRows4.push(`<tr><td><strong>บ่อพัก คสล. พร้อมฝาปิด (${lbl})</strong></td><td class="center">ทล. DS-402</td><td class="center">ผนัง 0.15 ม.</td><td class="center">${fmt(q, 0)} แห่ง</td><td>คอนกรีต 210–240 Ksc, เหล็ก RB9 @0.15 ม.</td></tr>`);
+      if (q > 0) _drRows4.push(`<tr><td><strong>บ่อพัก คสล. พร้อมฝาปิด (${lbl})</strong></td><td class="center">แบบมาตรฐาน</td><td class="center">ผนัง 0.15 ม.</td><td class="center">${fmt(q, 0)} แห่ง</td><td>คอนกรีต 210–240 Ksc, เหล็ก RB9 @0.15 ม.</td></tr>`);
     });
     if (_drRows4.length === 0) _drRows4.push(`<tr class="a3-blank-row"><td></td><td></td><td></td><td></td><td></td></tr>`);
     sheet4Inner = `
@@ -13847,10 +13848,10 @@ function renderA3Drawings() {
         </div>
         <div class="a3-detail-cell" style="align-items:stretch;">
           <div>
-            <div class="a3-sheet-box-title">2. ข้อกำหนดการก่อสร้างและตรวจรับงานรางระบายน้ำมาตรฐานกรมทางหลวง</div>
+            <div class="a3-sheet-box-title">2. ข้อกำหนดการก่อสร้างและตรวจรับงานระบายน้ำ</div>
             <ol class="a3-spec-list" style="font-size:13pt;line-height:1.48;">
               <li>งานขุดร่องวางรางระบายน้ำต้องปรับระดับท้องร่องให้ได้ความลาดชัน (Slope) ไหลระบายน้ำได้สะดวก ไม่ขังน้ำ และบดอัดก้นร่องให้แน่น</li>
-              <li>รองพื้นด้วยทรายหยาบบดอัดแน่นหนาไม่น้อยกว่า 0.05 ม. (และคอนกรีตหยาบ 1:3:5 หนา 0.05 ม. สำหรับรางตัวยู DS-304)</li>
+              <li>รองพื้นด้วยทรายหยาบบดอัดแน่นหนาไม่น้อยกว่า 0.05 ม. (และคอนกรีตหยาบ 1:3:5 หนา 0.05 ม. สำหรับรางตัวยู)</li>
               <li>คอนกรีตโครงสร้างรางระบายน้ำใช้กำลังอัดประลัยไม่น้อยกว่า 240 กก./ตร.ซม. (รูปลูกบาศก์ 28 วัน) และบ่มคอนกรีตอย่างน้อย 7 วัน</li>
               <li>เว้นรอยต่อขยาย (Expansion Joint) ทุก 10.00 ม. พร้อมยาแนวกันซึม และกลบดินคืนด้านข้างรางบดอัดเป็นชั้นหนาไม่เกิน 0.20 ม.</li>
             </ol>
@@ -13859,7 +13860,7 @@ function renderA3Drawings() {
               const _cSp4b = getUditchCoverSpec(_uW4b);
               return `<div style="margin-top:3mm;border:0.4mm solid #000;padding:2.2mm 3mm;background:#f8fafc;font-size:12pt;line-height:1.35;">
                 <div style="font-weight:700;text-decoration:underline;margin-bottom:0.8mm;">ข้อกำหนดการออกแบบและพิกัดรับน้ำหนักบรรทุก (Design Basis &amp; Load Criteria):</div>
-                <div>• <strong>เกณฑ์การออกแบบ:</strong> วิธีกำลัง (SDM) ตามมาตรฐาน วสท. 1008-38 / ACI 318 และแบบมาตรฐานกรมทางหลวง (ทล. หมวด DS)</div>
+                <div>• <strong>เกณฑ์การออกแบบ:</strong> วิธีกำลัง (SDM) ตามมาตรฐาน วสท. 1008-38 / ACI 318 และแบบมาตรฐานงานก่อสร้าง</div>
                 <div>• <strong>กำลังวัสดุออกแบบ:</strong> คอนกรีต ค2 (f'c ≥ 240 กก./ตร.ซม. รูปลูกบาศก์ / 210 กก./ตร.ซม. ทรงกระบอก), เหล็กฝา ${_cSp4b.fy}, ระยะหุ้มคอนกรีต ≥ ${_cSp4b.coverCm}</div>
                 <div>• <strong>พิกัดน้ำหนักบรรทุกที่ออกแบบ:</strong> ${_cSp4b.designLoadFull}</div>
                 <div>• <strong>ขอบเขตการใช้งาน (หมายเหตุตรวจสอบ):</strong> ${_cSp4b.auditClause}</div>
@@ -13940,7 +13941,7 @@ function renderA3Drawings() {
     const mkPaintLbl = mkDet.mkPaintType === 'spray' ? 'สีจราจรชนิดพ่น/ทา' : 'สีเทอร์โมพลาสติกสะท้อนแสง (มอก.542-2549)';
     const mkSpecList = `
       <ol class="a3-spec-list" style="font-size:11.6pt;line-height:1.28;">
-        <li><strong>มาตรฐานสีตีเส้นจราจร อปท.:</strong> ใช้${mkPaintLbl} ผสมลูกแก้วสะท้อนแสง (Glass Beads) ตามมาตรฐาน มอก.542 และ มทช.232 ความหนาฟิล์มสีแห้งไม่น้อยกว่า 3.0 มม.</li>
+        <li><strong>มาตรฐานสีตีเส้นจราจร อปท.:</strong> ใช้${mkPaintLbl} ผสมลูกแก้วสะท้อนแสง (Glass Beads) ตามมาตรฐาน มอก.542 ความหนาฟิล์มสีแห้งไม่น้อยกว่า 3.0 มม.</li>
         <li><strong>การเตรียมผิวก่อนตีเส้น:</strong> กวาดและเป่าลมทำความสะอาดผิวทางให้ปราศจากฝุ่น คราบน้ำมัน และความชื้น ${CURRENT_ROAD_TYPE === 'concrete' ? 'สำหรับผิวถนน คสล. ต้องทาน้ำยารองพื้น (Primer) ก่อนตีเส้นทุกครั้งเพื่อการยึดเกาะ' : 'ตรวจสอบผิวลาดยางให้แห้งสนิทก่อนดำเนินการ'}</li>
         <li><strong>เส้นขอบทางสีขาวทึบ (Edge Line):</strong> กว้าง ${(mkDet.mkLineW||0.10).toFixed(2)} ม. จำนวน ${mkDet.mkEdgeSides||0} ข้าง ตลอดแนวความยาว ${fmt(st.L)} ม. (รวมพื้นที่ ${fmt(mkDet.mkEdgeArea||0)} ตร.ม.)</li>
         <li><strong>เส้นแบ่งทิศทางจราจรสีเหลือง (Centerline):</strong> ${mkDet.mkCenterLabel||'-'} กว้าง ${(mkDet.mkLineW||0.10).toFixed(2)} ม. (รวมพื้นที่ ${fmt(mkDet.mkCenterArea||0)} ตร.ม.)</li>
@@ -13957,7 +13958,7 @@ function renderA3Drawings() {
           </div>
           <div style="display:grid;grid-template-columns:1.12fr 0.88fr;gap:3.5mm;flex:0.85;min-height:0;">
             <div class="a3-cad-panel" style="overflow:hidden;">
-              <div class="a3-sheet-box-title">รายการประกอบแบบงานตีเส้นจราจร (มาตรฐาน อปท. / ทช.)</div>
+              <div class="a3-sheet-box-title">รายการประกอบแบบงานตีเส้นจราจร (มาตรฐาน อปท.)</div>
               ${mkSpecList}
             </div>
             <div class="a3-cad-panel" style="display:flex;flex-direction:column;justify-content:space-between;">
@@ -13995,30 +13996,30 @@ function renderA3Drawings() {
     const drainItems = [];
     const drainNotes = [];
     if (hasUditchInPr1) {
-      drainItems.push({ svg: dr.uditchSvg, cap: `แบบขยายรางระบายน้ำ คสล. รูปตัวยู (U-Ditch · ทล. DS-304) ขนาด ${getStr('uditchSize','0.30x0.40')} ม.` });
+      drainItems.push({ svg: dr.uditchSvg, cap: `แบบขยายรางระบายน้ำ คสล. รูปตัวยู (U-Ditch) ขนาด ${getStr('uditchSize','0.30x0.40')} ม.` });
       const _uW5 = parseFloat((getStr('uditchSize','0.30x0.40').split('x')[0])) || 0.30;
       const _cSp5 = getUditchCoverSpec(_uW5);
-      drainNotes.push(`รางตัวยู คสล. (ทล. DS-304) คอนกรีต ค2 (240 Ksc) รองพื้นคอนกรีตหยาบ 0.05 ม. + ทรายหยาบ 0.05 ม. บ่มคอนกรีต ≥ 7 วัน | พิกัดออกแบบฝาราง (${_cSp5.loadLabel}): หนา ${_cSp5.thickM.toFixed(2)} ม. เสริม ${_cSp5.rebar} — ${_cSp5.designLoadFull} (${_cSp5.auditClause})`);
+      drainNotes.push(`รางตัวยู คสล. คอนกรีต ค2 (240 Ksc) รองพื้นคอนกรีตหยาบ 0.05 ม. + ทรายหยาบ 0.05 ม. บ่มคอนกรีต ≥ 7 วัน | พิกัดออกแบบฝาราง (${_cSp5.loadLabel}): หนา ${_cSp5.thickM.toFixed(2)} ม. เสริม ${_cSp5.rebar} — ${_cSp5.designLoadFull} (${_cSp5.auditClause})`);
     }
     if (hasVditchInPr1) {
-      drainItems.push({ svg: dr.vditchSvg, cap: 'แบบขยายรางระบายน้ำ คสล. รูปตัววี (V-Ditch · ทล. DS-301)' });
-      drainNotes.push('รางตัววี คสล. (ทล. DS-301) ปากกว้าง 1.00 ม. ลึก 0.40 ม. หนา 0.10 ม. คอนกรีต ค2 (240 Ksc) เหล็ก RB9 @0.20 ม.');
+      drainItems.push({ svg: dr.vditchSvg, cap: 'แบบขยายรางระบายน้ำ คสล. รูปตัววี (V-Ditch)' });
+      drainNotes.push('รางตัววี คสล. ปากกว้าง 1.00 ม. ลึก 0.40 ม. หนา 0.10 ม. คอนกรีต ค2 (240 Ksc) เหล็ก RB9 @0.20 ม.');
     }
     if (hasTrapInPr1) {
-      drainItems.push({ svg: dr.trapSvg, cap: 'แบบขยายรางระบายน้ำ คสล. รูปสี่เหลี่ยมคางหมู (Trapezoidal · ทล. DS-302)' });
-      drainNotes.push('รางคางหมู คสล. (ทล. DS-302) ท้อง 0.60 ม. ลึก 0.50 ม. ลาดข้าง 1:1 หนา 0.10 ม. คอนกรีต ค2 (240 Ksc)');
+      drainItems.push({ svg: dr.trapSvg, cap: 'แบบขยายรางระบายน้ำ คสล. รูปสี่เหลี่ยมคางหมู (Trapezoidal)' });
+      drainNotes.push('รางคางหมู คสล. ท้อง 0.60 ม. ลึก 0.50 ม. ลาดข้าง 1:1 หนา 0.10 ม. คอนกรีต ค2 (240 Ksc)');
     }
     if (hasCurbInPr1) {
-      drainItems.push({ svg: dr.curbSvg, cap: 'แบบขยายคันหินและรางน้ำตื้น คสล. (Curb & Gutter · ทล. DS-305)' });
-      drainNotes.push('คันหินและรางน้ำตื้น คสล. (ทล. DS-305) กว้างรวม 0.50 ม. คอนกรีต ค2 (240 Ksc) รองพื้นทราย 0.05 ม.');
+      drainItems.push({ svg: dr.curbSvg, cap: 'แบบขยายคันหินและรางน้ำตื้น คสล. (Curb & Gutter)' });
+      drainNotes.push('คันหินและรางน้ำตื้น คสล. กว้างรวม 0.50 ม. คอนกรีต ค2 (240 Ksc) รองพื้นทราย 0.05 ม.');
     }
     if (hasPipeInPr1 || (drainItems.length === 0 && !hasMhInPr1 && !hasBoxInPr1)) {
-      drainItems.push({ svg: dr.pipeSvg, cap: 'รูปตัดตามขวาง แสดงการวางท่อระบายน้ำ คสล. มอก.128 ชั้น 3 (ทล. DS-101 · แผ่นพื้นสำเร็จรูปใต้ท่อ)' });
+      drainItems.push({ svg: dr.pipeSvg, cap: 'รูปตัดตามขวาง แสดงการวางท่อระบายน้ำ คสล. มอก.128 ชั้น 3 (แผ่นพื้นสำเร็จรูปใต้ท่อ)' });
       drainNotes.push('ท่อ คสล. ปากลิ้นราง มอก.128 ชั้น 3 วางบนแผ่นพื้นสำเร็จรูป 0.05 ม. + ทรายหยาบ ≥ 0.05 ม. ยาแนว 1:2 ถมบดอัดชั้นละ ≤ 0.20 ม.');
     }
     if (hasMhInPr1) {
-      drainItems.push({ svg: dr.mhSvg, cap: 'แบบขยายบ่อพัก คสล. มาตรฐานกรมทางหลวง (DWG NO. DS-402)' });
-      drainNotes.push('บ่อพัก คสล. แบบ ทล. DS-402 คอนกรีต 210–240 Ksc ผนังหนา 0.15 ม. เหล็ก RB9 @0.15 ม. ทรายรอง 0.10 ม.');
+      drainItems.push({ svg: dr.mhSvg, cap: 'แบบขยายบ่อพัก คสล.' });
+      drainNotes.push('บ่อพัก คสล. คอนกรีต 210–240 Ksc ผนังหนา 0.15 ม. เหล็ก RB9 @0.15 ม. ทรายรอง 0.10 ม.');
     }
     if (hasBoxInPr1) {
       drainItems.push({ svg: dr.bcSvg, cap: 'แบบขยายท่อลอดเหลี่ยม คสล. (BOX CULVERT)' });
@@ -15019,7 +15020,7 @@ function drawDrainageSheetDXF(dxf, area) {
   const halfW = area.w / 2 - 2;
   const cells = [
     { x: area.x,             y: area.y, w: halfW, h: area.h, title: '1. รูปตัดขวางการวางท่อระบายน้ำ คสล. ชั้น 3 (RC PIPE BEDDING)' },
-    { x: area.x + halfW + 4, y: area.y, w: halfW, h: area.h, title: '2. แบบขยายบ่อพัก คสล. มาตรฐาน DS-402 / รางระบายน้ำ คสล.' }
+    { x: area.x + halfW + 4, y: area.y, w: halfW, h: area.h, title: '2. แบบขยายบ่อพัก คสล.' }
   ];
   cells.forEach(c => {
     dxf.addRect(c.x, c.y, c.w, c.h, 'A-FRAME');
@@ -15065,7 +15066,7 @@ function drawDrainageSheetDXF(dxf, area) {
   // Pipe opening inside manhole
   dxf.addCircle(mx2, mhY + wallT + 22, 16, 'C-DRAIN', 4);
   dxf.addLine(mx2, mhY + mhH + 16, mx2, mhY - 10, 'C-DIM', 'CENTER');
-  dxf.addDimH(mhX + wallT, mhX + mhW - wallT, mhY + mhH + 7, mhY + mhH + 18, 'กว้างภายใน W (ตามขนาดท่อ DS-402)', 2.4);
+  dxf.addDimH(mhX + wallT, mhX + mhW - wallT, mhY + mhH + 7, mhY + mhH + 18, 'กว้างภายใน W (ตามขนาดท่อ)', 2.4);
   dxf.addDimV(mhX + mhW, mhX + mhW + 12, mhY + wallT, mhY + mhH, 'ความลึกภายใน H', 2.4);
   dxf.addCallout(mx2 + 12, mhY + mhH + 3.5, mx2 + 34, mhY + mhH + 10, mx2 + 44, 'ฝาบ่อพัก คสล. หนา 0.10 ม.', 2.3);
   dxf.addCallout(mx2, mhY + 4, mx2 + 34, mhY - 12, mx2 + 44, 'พื้นบ่อ คสล. หนา 0.15 ม. + เหล็ก DB12 @0.15', 2.2);
@@ -15159,7 +15160,7 @@ function exportRoadDrawingDXF(mode) {
     { type: 'detail', short: 'แบบขยายรายละเอียด', title: CURRENT_ROAD_TYPE === 'concrete' ? 'แบบขยายรอยต่อคอนกรีต 3 แบบ และเหล็กเสริม' : 'รายละเอียดโครงสร้างชั้นทางและข้อกำหนด' }
   ];
   if (hasDrain && getStr('a3DrainSheetMode', 'auto') !== 'hide') {
-    sheets.push({ type: 'drain', short: 'แบบขยายงานระบายน้ำ', title: 'แบบขยายการวางท่อระบายน้ำ คสล. และบ่อพักมาตรฐาน DS-402' });
+    sheets.push({ type: 'drain', short: 'แบบขยายงานระบายน้ำ', title: 'แบบขยายการวางท่อระบายน้ำ คสล. และบ่อพัก คสล.' });
   }
   sheets.push({ type: 'sign', short: 'ป้ายโครงการ 1.2×2.4 ม.', title: 'แบบแผ่นป้ายแสดงรายละเอียดโครงการ (1.20 × 2.40 ม.)' });
 
@@ -15228,10 +15229,10 @@ function exportRoadDrawingDXF(mode) {
         const specLines = [
           `1. ประเภทงาน: ${ROAD_TYPE_META[CURRENT_ROAD_TYPE].label}`,
           `2. ปริมาณงานหลัก: ${qtyText}`,
-          `3. มาตรฐานอ้างอิง: ${getStr('a3StdRef', 'มาตรฐานกรมทางหลวงชนบท (มทช.) / กรมทางหลวง (ทล.)')}`,
+          `3. มาตรฐานอ้างอิง: ${getStr('a3StdRef', 'มาตรฐานงานก่อสร้างทาง อปท.')}`,
           `4. การบดอัดชั้นทาง: ดินคันทาง ≥ 95% Standard Proctor, รองพื้นทาง/พื้นทาง ≥ 95% Modified Proctor`,
           `5. การทดสอบวัสดุ: ${getMaterialTestsA3Clause().slice(0, 95)}`,
-          `6. ความปลอดภัยระหว่างก่อสร้าง: ติดตั้งป้ายเตือน กรวยยาง และไฟสัญญาณตามมาตรฐาน มทช.`
+          `6. ความปลอดภัยระหว่างก่อสร้าง: ติดตั้งป้ายเตือน กรวยยาง และไฟสัญญาณตามมาตรฐานความปลอดภัย`
         ];
         specLines.forEach((ln, i) => dxf.addText(area.x + 12, area.y + area.h - 30 - i * 14, 3.2, ln, 'C-TEXT', 0, 2));
       }
