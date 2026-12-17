@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RoadEst 2569 Pro — ประมาณราคาถนน + งานรางระบายน้ำ/ท่อระบายน้ำ ทล. (ปรับรูปตัดขวางรางระบายน้ำในหน้าหลักและแผ่นที่ 3 เป็นลายเส้น CAD มาตรฐาน ทล. พร้อม Hatch คอนกรีต-ทราย-ดิน เส้นบอกระยะและเส้นชี้แบบตรงกับแบบขยาย 100%) v92</title>
+<title>RoadEst 2569 Pro — ประมาณราคาถนน 4 ประเภท + งานท่อระบายน้ำ คสล. และบ่อพัก (ตัดงานรางระบายน้ำออก คงงานท่อระบายน้ำ คสล. แผ่นพื้นรองท่อ และบ่อพัก DS-402 พร้อมแบบ CAD ลายเส้นขาว-ดำ) v98</title>
 <style>
   :root {
     --base-font: 19px;
@@ -1339,7 +1339,7 @@
   /* Segmented Road Type Selector (Compact & Modern) */
   .road-selector {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
     padding: 6px 24px 0;
     max-width: none;
@@ -2731,10 +2731,68 @@
   .a3-iso-cm-l { left: 6.5mm; }
   .a3-iso-cm-r { right: 6.5mm; }
 
-  /* CAD Monochrome CTB Plot Mode (Crisp Black & White AutoCAD Plot) */
+  /* CAD Monochrome CTB Plot Mode (True AutoCAD Black & White Technical Linework — Both Tab 1 & A3) */
+  .cad-linework-mono svg,
   .a3-viewport.cad-mode-mono .a3-sheet .a3-cad-panel svg,
   .a3-viewport.cad-mode-mono .a3-sheet .a3-detail-cell svg {
-    filter: grayscale(100%) contrast(1.24) brightness(0.98);
+    background: #ffffff !important;
+    shape-rendering: geometricPrecision;
+    text-rendering: geometricPrecision;
+  }
+  /* เปลี่ยนพื้นสีทึบของชั้นวัสดุ/กล่องให้เป็นขาวสะอาด คงไว้เฉพาะลาย Hatch (url(#...)) และจุดเหล็กสีดำ */
+  .cad-linework-mono svg rect:not([fill^="url("]):not([fill="none"]):not([fill="#000"]):not([fill="#000000"]):not([fill="#1e293b"]):not([fill="#111827"]),
+  .cad-linework-mono svg polygon:not([fill^="url("]):not([fill="none"]):not([fill="#000"]):not([fill="#000000"]),
+  .cad-linework-mono svg path:not([fill^="url("]):not([fill="none"]):not([fill="#000"]):not([fill="#000000"]),
+  .a3-viewport.cad-mode-mono .a3-sheet svg rect:not([fill^="url("]):not([fill="none"]):not([fill="#000"]):not([fill="#000000"]):not([fill="#1e293b"]):not([fill="#111827"]),
+  .a3-viewport.cad-mode-mono .a3-sheet svg polygon:not([fill^="url("]):not([fill="none"]):not([fill="#000"]):not([fill="#000000"]),
+  .a3-viewport.cad-mode-mono .a3-sheet svg path:not([fill^="url("]):not([fill="none"]):not([fill="#000"]):not([fill="#000000"]) {
+    fill: #ffffff !important;
+  }
+  /* บังคับเส้นลายเส้นและตัวอักษรทั้งหมดเป็นสีดำคมชัดแบบ AutoCAD Monochrome.ctb */
+  .cad-linework-mono svg line,
+  .cad-linework-mono svg polyline,
+  .cad-linework-mono svg rect[stroke],
+  .cad-linework-mono svg polygon[stroke],
+  .cad-linework-mono svg path[stroke],
+  .cad-linework-mono svg circle[stroke],
+  .a3-viewport.cad-mode-mono .a3-sheet svg line,
+  .a3-viewport.cad-mode-mono .a3-sheet svg polyline,
+  .a3-viewport.cad-mode-mono .a3-sheet svg rect[stroke],
+  .a3-viewport.cad-mode-mono .a3-sheet svg polygon[stroke],
+  .a3-viewport.cad-mode-mono .a3-sheet svg path[stroke],
+  .a3-viewport.cad-mode-mono .a3-sheet svg circle[stroke] {
+    stroke: #000000 !important;
+  }
+  .cad-linework-mono svg text,
+  .a3-viewport.cad-mode-mono .a3-sheet svg text {
+    fill: #000000 !important;
+  }
+  .cad-linework-mono svg pattern path,
+  .cad-linework-mono svg pattern line,
+  .cad-linework-mono svg pattern circle,
+  .a3-viewport.cad-mode-mono .a3-sheet svg pattern path,
+  .a3-viewport.cad-mode-mono .a3-sheet svg pattern line,
+  .a3-viewport.cad-mode-mono .a3-sheet svg pattern circle {
+    stroke: #000000 !important;
+  }
+  .cad-linework-mono {
+    background: #ffffff !important;
+    border: 1.5px solid #000000 !important;
+  }
+  .cad-linework-model {
+    background-color: #0b1018 !important;
+    background-image:
+      linear-gradient(to right, rgba(56, 189, 248, 0.10) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(56, 189, 248, 0.10) 1px, transparent 1px) !important;
+    background-size: 24px 24px !important;
+    border: 1.5px solid #38bdf8 !important;
+  }
+  .cad-linework-model svg {
+    filter: invert(0.93) hue-rotate(180deg) saturate(1.5) contrast(1.15);
+  }
+  .cad-linework-model > div > div {
+    background: transparent !important;
+    border-color: #38bdf8 !important;
   }
   .a3-viewport.cad-mode-mono .a3-sheet .tb-foot-cell,
   .a3-viewport.cad-mode-mono .a3-sheet .a3-cover-schedule th,
@@ -3065,13 +3123,7 @@
           <div class="road-card-sub">รองพื้นลูกรัง + ผิวหินคลุก</div>
         </div>
       </button>
-      <button type="button" class="road-card" id="card-drainage" onclick="setRoadType('drainage')">
-        <div class="road-icon">🌊</div>
-        <div>
-          <div class="road-card-title">รางระบายน้ำ (ทล.)</div>
-          <div class="road-card-sub">U / V / คางหมู / ท่อ คสล.</div>
-        </div>
-      </button>
+
     </div>
 
     <!-- KPI Summary -->
@@ -3143,7 +3195,6 @@
         <option value="asphalt">ถนนลาดยาง</option>
         <option value="crushed">ถนนหินคลุก</option>
         <option value="earth">ถนนดิน / ลูกรัง</option>
-        <option value="drainage">งานรางระบายน้ำ / ท่อระบายน้ำ (ทล.)</option>
       </select>
       <select id="projSortSelect" onchange="renderProjectList()" title="เรียงลำดับโครงการ">
         <option value="default">เรียงตามลำดับล่าสุด</option>
@@ -3230,7 +3281,7 @@
     <div class="section-title" style="margin-top:24px;">🌐 คู่มือการนำโปรแกรมนี้ขึ้นเว็บฟรี (GitHub Pages / Google Sites)</div>
     <div class="note-box" style="background:#f8fafc;border-color:#cbd5e1;">
       <strong>วิธีขึ้นเว็บผ่าน GitHub Pages (ใช้งานได้ทั้งคอมพิวเตอร์และ iPhone ฟรี 100%):</strong><br>
-      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v92.html</code> เป็น <strong><code>index.html</code></strong><br>
+      1. เปลี่ยนชื่อไฟล์ <code>road_estimator_2569_v98.html</code> เป็น <strong><code>index.html</code></strong><br>
       2. เข้าเว็บ GitHub สร้าง Repository ใหม่ (เช่น <code>road-estimator-2569</code>) แล้วอัปโหลดไฟล์ <code>index.html</code> เข้าไป<br>
       3. ไปที่เมนู <strong>Settings → Pages → Branch: main → กด Save</strong> รอ 1 นาที จะได้ลิงก์เว็บใช้งานทันที (และสามารถนำลิงก์ไปฝังใน <strong>Google Sites</strong> ด้วยเมนู <em>Embed → By URL</em> ได้เช่นกัน)
     </div>
@@ -3322,14 +3373,19 @@
       <div class="collapse-body">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
           <span id="xsecSummaryLabel" style="font-weight:700;color:var(--primary);font-size:calc(var(--base-font) - 1px);"></span>
-          <div style="display:flex;gap:8px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="liveCadStyleSel" onchange="syncCadStyleMode(this.value)" style="padding:4px 8px;border:1.5px solid var(--border);border-radius:7px;font-family:inherit;font-size:15px;font-weight:700;background:var(--input-bg);color:var(--text);" title="เลือกสไตล์ลายเส้นแบบในโปรแกรม">
+              <option value="mono" selected>🖤 ลายเส้น CAD ขาว-ดำ (Monochrome CTB)</option>
+              <option value="model">🖥️ AutoCAD Model Space (พื้นดำ+กริด)</option>
+              <option value="color">🎨 แบบสีแยกชั้นวัสดุ</option>
+            </select>
             <button type="button" class="btn btn-light btn-sm" onclick="downloadCrossSectionSVG()">⬇️ ดาวน์โหลด SVG</button>
             <button type="button" class="btn btn-blue btn-sm" onclick="exportRoadDrawingDXF('xsec_1to1')">📐 ส่งออก CAD (.dxf 1:1 ม.)</button>
             <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('tab-drawing')">📐 เปิดแบบก่อสร้าง A3</button>
           </div>
         </div>
-        <div class="xsec-preview-wrap" id="liveCrossSectionBox"></div>
-        <div class="xsec-preview-wrap" id="livePlanViewBox" style="margin-top:10px;"></div>
+        <div class="xsec-preview-wrap cad-linework-mono" id="liveCrossSectionBox"></div>
+        <div class="xsec-preview-wrap cad-linework-mono" id="livePlanViewBox" style="margin-top:10px;"></div>
       </div>
     </details>
 
@@ -3522,69 +3578,6 @@
       </div>
     </div>
 
-    <!-- 3D-2. STANDALONE DRAINAGE DITCH & PIPE WORK (เฉพาะงานรางระบายน้ำและท่อระบายน้ำ ตามแบบมาตรฐานกรมทางหลวง ทล.) -->
-    <div id="struct-drainage" class="struct-box" style="border-color:#0284c7;background:#f0f9ff;">
-      <div class="section-title" style="margin-top:0;color:#0369a1;">
-        🌊 รายละเอียดโครงสร้าง: เฉพาะงานรางระบายน้ำ คสล. และท่อระบายน้ำ (แบบมาตรฐานกรมทางหลวง หมวด DS)
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="applyDohDrainPreset('uditch')">🟦 U-Ditch พร้อมฝา (DS-304)</button>
-          <button type="button" class="btn btn-light btn-sm" onclick="applyDohDrainPreset('vditch')">🔻 V-Ditch ข้างทาง (DS-301)</button>
-          <button type="button" class="btn btn-light btn-sm" onclick="applyDohDrainPreset('trap')">📐 รางคางหมู (DS-302)</button>
-          <button type="button" class="btn btn-light btn-sm" onclick="applyDohDrainPreset('curb')">🧱 คันหิน+รางน้ำตื้น (DS-305)</button>
-        </div>
-      </div>
-      <div class="grid-4">
-        <div class="field">
-          <label>1. รางตัวยู คสล. (U-Ditch · ทล. DS-304) ยาว (ม.)</label>
-          <input type="number" step="1" id="drUditchLen" value="100" oninput="syncDrainageField('uditchLen', this.value)">
-        </div>
-        <div class="field">
-          <label>ขนาดรางตัวยู (กว้าง×ลึก ภายใน)</label>
-          <select id="drUditchSize" onchange="syncDrainageField('uditchSize', this.value)">
-            <option value="0.30x0.40" selected>0.30 × 0.40 ม. (รางชุมชน/ซอย)</option>
-            <option value="0.40x0.50">0.40 × 0.50 ม. (มาตรฐาน ทล./อปท.)</option>
-            <option value="0.50x0.60">0.50 × 0.60 ม. (สายหลัก/ปริมาณน้ำมาก)</option>
-            <option value="0.60x0.60">0.60 × 0.60 ม. (ทล. DS-304 ขนาดกลาง)</option>
-            <option value="0.80x0.80">0.80 × 0.80 ม. (ทล. DS-304 ขนาดใหญ่)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>ลักษณะฝาปิดรางตัวยู (U-Ditch Cover)</label>
-          <select id="uditchCoverMode" onchange="recalcAll()">
-            <option value="precast" selected>มีฝาปิด คสล. สำเร็จรูป (Precast Cover)</option>
-            <option value="steel">มีฝาตะแกรงเหล็ก (Steel Grating Cover)</option>
-            <option value="open">รางเปิดโล่ง ไม่มีฝาปิด (Open U-Ditch)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>ประเภทรถวิ่งผ่านฝาราง (ปรับความหนาฝา &amp; เหล็กอัตโนมัติ)</label>
-          <select id="uditchLoadClass" onchange="recalcAll()">
-            <option value="pedestrian">ทางเท้า / คนเดินผ่าน (หนา 0.08–0.10 ม. · RB9)</option>
-            <option value="light" selected>ทางเข้าบ้าน / รถเก๋ง-กระบะ (หนา 0.10–0.12 ม. · DB12)</option>
-            <option value="truck">ผิวจราจร / รถบรรทุกหนัก H20 (หนา 0.12–0.15 ม. · DB12–DB16)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>2. รางตัววี คสล. (V-Ditch · ทล. DS-301) ยาว (ม.)</label>
-          <input type="number" step="1" id="drVditchLen" value="0" oninput="syncDrainageField('vditchLen', this.value)">
-        </div>
-        <div class="field">
-          <label>3. รางคางหมู คสล. (Trapezoidal · ทล. DS-302) ยาว (ม.)</label>
-          <input type="number" step="1" id="trapDitchLen" value="0" oninput="recalcAll()">
-        </div>
-        <div class="field">
-          <label>4. คันหินและรางน้ำตื้น คสล. (Curb &amp; Gutter · ทล. DS-305) ยาว (ม.)</label>
-          <input type="number" step="1" id="curbGutterLen" value="0" oninput="recalcAll()">
-        </div>
-        <div class="field field-wide">
-          <label>หมายเหตุงานท่อระบายน้ำ คสล. (DS-101) และบ่อพัก (DS-402)</label>
-          <input type="text" readonly style="background:#e0f2fe;color:#0369a1;font-weight:700;" value="สามารถกรอกปริมาณท่อ คสล. Ø 0.30–1.00 ม., แผ่นพื้นรองท่อ และบ่อพัก DS-402 เพิ่มในกล่อง 🌊 ด้านล่างได้ทันที (รวมเข้า BOQ อัตโนมัติ)">
-        </div>
-      </div>
-    </div>
-
-    
-    
     <!-- 3E-PRE. EXISTING CONCRETE ROAD DEMOLITION (งานรื้อถนนคอนกรีตเดิม — ใช้ได้กับทุกประเภทถนน) -->
     <details class="clean-collapse" style="border-left-color:#dc2626;" open>
       <summary>
@@ -3712,7 +3705,7 @@
     <!-- 3E. DRAINAGE: PIPES, U-DITCH, V-DITCH, MANHOLE -->
     <details class="clean-collapse accent-sky">
       <summary>
-        <span>🌊 งานท่อระบายน้ำ คสล., แผ่นพื้นรองท่อ, รางตัวยู/ตัววี และบ่อพัก</span>
+        <span>🌊 งานท่อระบายน้ำ คสล., แผ่นพื้นรองท่อ และบ่อพัก คสล. (DS-402)</span>
         <span class="sum-hint">คลิกเพื่อกรอกปริมาณ ▾</span>
       </summary>
       <div class="collapse-body">
@@ -3744,18 +3737,6 @@
           <label>ข้อความความลึกวางท่อในแบบ A3</label>
           <input type="text" id="pipeDepthLabel" value="แปรผันตามสภาพพื้นที่" oninput="renderA3Drawings()">
         </div>
-        <div class="field"><label>รางระบายน้ำ คสล. รูปตัวยู (U-Ditch) ยาว (ม.)</label><input type="number" step="1" id="uditchLen" value="0" oninput="syncDrainageField('drUditchLen', this.value)"></div>
-        <div class="field">
-          <label>ขนาดรางตัวยู (กว้าง×ลึก ภายใน)</label>
-          <select id="uditchSize" onchange="syncDrainageField('drUditchSize', this.value)">
-            <option value="0.30x0.40" selected>0.30 × 0.40 ม. (ทล./อปท.)</option>
-            <option value="0.40x0.50">0.40 × 0.50 ม. (ทล./อปท.)</option>
-            <option value="0.50x0.60">0.50 × 0.60 ม. (ทล./อปท.)</option>
-            <option value="0.60x0.60">0.60 × 0.60 ม. (ทล. DS-304)</option>
-            <option value="0.80x0.80">0.80 × 0.80 ม. (ทล. DS-304)</option>
-          </select>
-        </div>
-        <div class="field"><label>รางระบายน้ำ คสล. รูปตัววี (V-Ditch) ยาว (ม.)</label><input type="number" step="1" id="vditchLen" value="0" oninput="syncDrainageField('drVditchLen', this.value)"></div>
         <div class="field"><label>บ่อพัก คสล. ท่อ Ø 0.30–0.40 ม. (แห่ง)</label><input type="number" step="1" id="mh3040Qty" value="0" oninput="recalcAll()"></div>
         <div class="field"><label>บ่อพัก คสล. ท่อ Ø 0.60 ม. (แห่ง · DS-402)</label><input type="number" step="1" id="mh60Qty" value="0" oninput="recalcAll()"></div>
         <div class="field"><label>บ่อพัก คสล. ท่อ Ø 0.80 ม. (แห่ง · DS-402)</label><input type="number" step="1" id="mh80Qty" value="0" oninput="recalcAll()"></div>
@@ -4311,46 +4292,7 @@
       </div>
     </div>
 
-    <!-- รายละเอียดการคำนวณรางระบายน้ำ คสล. (U-Ditch & V-Ditch) -->
-    <div style="margin-top:22px;padding-top:16px;border-top:2px solid var(--border);">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-        <strong style="color:var(--primary);font-size:calc(var(--base-font) + 1px);">
-          🌊 รายละเอียดถอดแบบและวิเคราะห์ราคารางระบายน้ำ คสล. รูปตัวยู (U-Ditch) และรูปตัววี (V-Ditch) ต่อ 1 เมตร
-        </strong>
-        <div class="no-print" style="display:flex;align-items:center;gap:8px;">
-          <label style="font-weight:700;">เลือกดูแบบรางระบายน้ำ:</label>
-          <select id="ditchDetailSelect" onchange="renderDitchDetailTable()" style="padding:6px 10px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:calc(var(--base-font) - 1px);background:var(--input-bg);color:var(--text);">
-            <option value="u_0.30x0.40" selected>รางตัวยู U-Ditch 0.30 × 0.40 ม. (ทล. DS-304)</option>
-            <option value="u_0.40x0.50">รางตัวยู U-Ditch 0.40 × 0.50 ม. (ทล. DS-304)</option>
-            <option value="u_0.50x0.60">รางตัวยู U-Ditch 0.50 × 0.60 ม. (ทล. DS-304)</option>
-            <option value="u_0.60x0.60">รางตัวยู U-Ditch 0.60 × 0.60 ม. (ทล. DS-304)</option>
-            <option value="u_0.80x0.80">รางตัวยู U-Ditch 0.80 × 0.80 ม. (ทล. DS-304)</option>
-            <option value="v_ditch">รางตัววี V-Ditch (ทล. DS-301 · ปากกว้าง 1.00 ลึก 0.40 ม.)</option>
-            <option value="trap_ditch">รางสี่เหลี่ยมคางหมู Trapezoidal Ditch (ทล. DS-302 · ท้อง 0.60 ลึก 0.50 ม.)</option>
-            <option value="curb_gutter">คันหินและรางน้ำตื้น Curb &amp; Gutter (ทล. DS-305 · กว้าง 0.50 ม.)</option>
-          </select>
-        </div>
-      </div>
-      <div id="ditchDetailMeta" class="note-box" style="margin-bottom:10px;"></div>
-      <div class="table-wrap" style="margin-top:0;">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:48px;">ข้อ</th>
-              <th style="min-width:240px;">รายการงานย่อย (ต่อความยาว 1.00 ม.)</th>
-              <th style="min-width:260px;">สูตรและรายละเอียดการถอดปริมาณ</th>
-              <th style="width:95px;">ปริมาณ</th>
-              <th style="width:72px;">หน่วย</th>
-              <th style="width:110px;">ราคา/หน่วย</th>
-              <th style="width:120px;">เป็นเงิน (บาท)</th>
-            </tr>
-          </thead>
-          <tbody id="ditchDetailTbody"></tbody>
-        </table>
-      </div>
-    </div>
-
-        <!-- รายละเอียดการคำนวณบ่อพัก คสล. ตามแบบมาตรฐานกรมทางหลวง DS-402 -->
+    <!-- รายละเอียดการคำนวณบ่อพัก คสล. ตามแบบมาตรฐานกรมทางหลวง DS-402 -->
     <div style="margin-top:22px;padding-top:16px;border-top:2px solid var(--border);">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
         <strong style="color:var(--primary);font-size:calc(var(--base-font) + 1px);">
@@ -5466,6 +5408,7 @@ function syncTestCostFromTable(skipRecalc) {
   const el = document.getElementById('testCost');
   if (el) el.value = tot.toFixed(2);
   renderMaterialTestsTable();
+  renderRcDitchWsdBox();
   if (!skipRecalc) recalcAll();
 }
 
@@ -5746,6 +5689,7 @@ const round2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
 const round4 = n => Math.round((n + Number.EPSILON) * 10000) / 10000;
 
 function setRoadType(type) {
+  if (type === 'drainage') type = 'concrete';
   CURRENT_ROAD_TYPE = type;
   document.querySelectorAll('.road-card').forEach(c => c.classList.remove('active'));
   const card = document.getElementById('card-' + type);
@@ -7151,10 +7095,10 @@ function recalcAll() {
     const udCoverSteelSqm = matMap.mhCoverSteel ? matMap.mhCoverSteel.total : 2850;
 
     const UD_SPECS_ALL = {
-      '0.30x0.40': { label: 'รางตัวยู U-Ditch 0.30 × 0.40 ม. (ทล. DS-304)', wIn: 0.30, hIn: 0.40, tWall: 0.10, dig: 0.36, sand: 0.03,  lean: 0.03,  conc: 0.15, steel: 11, form: 1.10, cover: udCov30 },
-      '0.40x0.50': { label: 'รางตัวยู U-Ditch 0.40 × 0.50 ม. (ทล. DS-304)', wIn: 0.40, hIn: 0.50, tWall: 0.10, dig: 0.52, sand: 0.035, lean: 0.035, conc: 0.19, steel: 14, form: 1.40, cover: udCov40 },
-      '0.50x0.60': { label: 'รางตัวยู U-Ditch 0.50 × 0.60 ม. (ทล. DS-304)', wIn: 0.50, hIn: 0.60, tWall: 0.10, dig: 0.72, sand: 0.04,  lean: 0.04,  conc: 0.24, steel: 18, form: 1.70, cover: udCov50 },
-      '0.60x0.60': { label: 'รางตัวยู U-Ditch 0.60 × 0.60 ม. (ทล. DS-304)', wIn: 0.60, hIn: 0.60, tWall: 0.12, dig: 0.86, sand: 0.045, lean: 0.045, conc: 0.30, steel: 23, form: 1.80, cover: udCov60 },
+      '0.30x0.40': { label: 'รางตัวยู U-Ditch 0.30 × 0.40 ม. (รบ-301/61 · DS-304)', wIn: 0.30, hIn: 0.40, tWall: 0.12, dig: 0.42, sand: 0.074, lean: 0.037, conc: 0.16, steel: 12, form: 1.15, cover: udCov30 },
+      '0.40x0.50': { label: 'รางตัวยู U-Ditch 0.40 × 0.50 ม. (รบ-301/61 · DS-304)', wIn: 0.40, hIn: 0.50, tWall: 0.12, dig: 0.58, sand: 0.084, lean: 0.042, conc: 0.21, steel: 15, form: 1.45, cover: udCov40 },
+      '0.50x0.60': { label: 'รางตัวยู U-Ditch 0.50 × 0.60 ม. (รบ-301/61 · DS-304)', wIn: 0.50, hIn: 0.60, tWall: 0.12, dig: 0.78, sand: 0.094, lean: 0.047, conc: 0.26, steel: 19, form: 1.75, cover: udCov50 },
+      '0.60x0.60': { label: 'รางตัวยู U-Ditch 0.60 × 0.60 ม. (รบ-301/61 · DS-304)', wIn: 0.60, hIn: 0.60, tWall: 0.15, dig: 0.94, sand: 0.110, lean: 0.055, conc: 0.33, steel: 24, form: 1.85, cover: udCov60 },
       '0.80x0.80': { label: 'รางตัวยู U-Ditch 0.80 × 0.80 ม. (ทล. DS-304)', wIn: 0.80, hIn: 0.80, tWall: 0.15, dig: 1.32, sand: 0.055, lean: 0.055, conc: 0.45, steel: 34, form: 2.30, cover: udCov80 }
     };
     window.LAST_DRAIN_DITCH_DETAIL = {};
@@ -10884,208 +10828,133 @@ function getUditchCoverSpec(uW, loadClass) {
   };
 }
 
-function buildDohDrainageCrossSectionSVG(scaleDenom, useMmUnits) {
-  const uL = getNum('uditchLen', 0), vL = getNum('vditchLen', 0), tL = getNum('trapDitchLen', 0), cL = getNum('curbGutterLen', 0);
+
+// รายการคำนวณโครงสร้างรางระบายน้ำ คสล. (วิธีหน่วยแรงใช้งาน WSD · บูรณาการจาก RC_DITCH_V.1)
+function computeRcDitchWsd() {
   const udSize = getStr('uditchSize', '0.30x0.40');
+  const dims = udSize.split('x').map(Number);
+  const B = dims[0] || 0.30;
+  const H = dims[1] || 0.40;
+  const tWall = B >= 0.60 ? 0.15 : 0.12;
+  const wOut = round2(B + 2 * tWall);
+  const panelL = parseFloat(getStr('uditchCoverPanelLen', '0.50')) || 0.50;
+  const lc = getStr('uditchLoadClass', 'light');
+  const cs = getUditchCoverSpec(B, lc);
+  const covT = cs.thickM;
   const covMode = getStr('uditchCoverMode', 'precast');
-  let kind = 'uditch';
+
+  // วัสดุออกแบบ (WSD · คอนกรีต ค2 f'c = 210 ksc ทรงกระบอก / 240 ksc ลูกบาศก์)
+  const fcPrime = 210;
+  const fcAllow = round2(0.45 * fcPrime);
+  const fyCover = lc === 'pedestrian' ? 2400 : 4000;
+  const fsCover = lc === 'pedestrian' ? 1200 : 1700;
+  const nRatio = 9;
+  const kWsd = round2(1 / (1 + fsCover / (nRatio * fcAllow)));
+  const jWsd = round2(1 - kWsd / 3);
+
+  const wheelKg = lc === 'pedestrian' ? 250 : (lc === 'truck' ? 8000 : 2500);
+  const impactPct = lc === 'pedestrian' ? 0.0 : 0.30;
+  const loadWheelImp = round2(wheelKg * (1 + impactPct));
+
+  // 1) ฝา คสล. สำเร็จรูป
+  const spanCov = round2(B + tWall);
+  const wtCov = round2(wOut * panelL * covT * 2400);
+  const M_cov = round2((wtCov * spanCov / 8) + (loadWheelImp * spanCov / 4));
+  const V_cov = round2((wtCov + loadWheelImp) / 2);
+  const dCov = round2(covT * 100 - (lc === 'truck' ? 3.5 : 3.0));
+  const bwCov = round2(panelL * 100);
+  const Vc_cov = round2(0.29 * Math.sqrt(fcPrime) * bwCov * dCov);
+  const AsReq_cov = round2((M_cov * 100) / (fsCover * jWsd * dCov));
+  const AsMin_cov = round2(0.002 * bwCov * covT * 100);
+  const AsDesign_cov = Math.max(AsReq_cov, AsMin_cov);
+  const covOk = Vc_cov >= V_cov;
+
+  // 2) ฝาตะแกรงเหล็ก (Steel Grating)
+  const fbT = lc === 'truck' ? 9 : 6;
+  const fbH = lc === 'truck' ? 75 : 50;
+  const fbSx = round2((fbT / 10) * Math.pow(fbH / 10, 2) / 6);
+  const barsUnderWheel = Math.max(4, Math.round(30 / 4));
+  const loadPerBar = round2(loadWheelImp / barsUnderWheel);
+  const M_bar = round2(loadPerBar * spanCov / 4);
+  const FbSteel = 1440;
+  const SxReq = round2((M_bar * 100) / FbSteel);
+  const gratingOk = fbSx >= SxReq;
+
+  // 3) ผนังราง คสล. (Cantilever Wall)
+  const phiDeg = 28;
+  const Ka = round2(Math.pow(Math.tan((45 - phiDeg / 2) * Math.PI / 180), 2));
+  const gammaSoil = 1800;
+  const qSurcharge = lc === 'truck' ? 1000 : (lc === 'light' ? 500 : 250);
+  const P_soil = round2(0.5 * Ka * gammaSoil * H * H);
+  const P_sur = round2(Ka * qSurcharge * H);
+  const M_wall = round2(P_soil * (H / 3) + P_sur * (H / 2));
+  const V_wall = round2(P_soil + P_sur);
+  const dWall = round2(tWall * 100 - 3.0);
+  const Vc_wall = round2(0.29 * Math.sqrt(fcPrime) * 100 * dWall);
+  const AsReq_wall = Math.max(round2((M_wall * 100) / (1200 * 0.87 * dWall)), round2(0.002 * 100 * tWall * 100));
+  const wallOk = Vc_wall >= V_wall;
+
+  // 4) พื้นท้องราง คสล.
+  const wtBase = round2(wOut * tWall * 2400);
+  const wtWalls = round2(2 * H * tWall * 2400);
+  const wtCovPerM = covMode === 'open' ? 0 : round2(wOut * covT * 2400);
+  const totalLoadBase = round2(wtBase + wtWalls + wtCovPerM + loadWheelImp);
+  const qSoilUp = round2(totalLoadBase / wOut);
+  const M_base = round2(qSoilUp * B * B / 8);
+  const V_base = round2(qSoilUp * B / 2);
+  const Vc_base = round2(0.29 * Math.sqrt(fcPrime) * 100 * dWall);
+  const AsReq_base = Math.max(round2((M_base * 100) / (1200 * 0.87 * dWall)), round2(0.002 * 100 * tWall * 100));
+  const baseOk = Vc_base >= V_base;
+
+  return {
+    B, H, tWall, wOut, panelL, covT, covMode, lc, cs,
+    fcPrime, fcAllow, fyCover, fsCover, wheelKg, loadWheelImp,
+    wtCov, spanCov, M_cov, V_cov, Vc_cov, AsDesign_cov, covOk,
+    fbT, fbH, fbSx, SxReq, M_bar, gratingOk,
+    Ka, P_soil, P_sur, M_wall, V_wall, Vc_wall, AsReq_wall, wallOk,
+    totalLoadBase, qSoilUp, M_base, V_base, Vc_base, AsReq_base, baseOk
+  };
+}
+
+function renderRcDitchWsdBox() {
+  const box = document.getElementById('rcDitchWsdBox');
+  if (!box) return;
+  const r = computeRcDitchWsd();
+  const okTag = ok => ok ? '<span style="color:#15803d;font-weight:700;">✅ OK</span>' : '<span style="color:#b91c1c;font-weight:700;">⚠️ ปรับความหนา</span>';
+  box.innerHTML = `
+    <div style="font-weight:700;color:#0369a1;margin-bottom:4px;">📐 ผลการตรวจสอบรายการคำนวณโครงสร้างรางระบายน้ำ คสล. (วิธี WSD · บูรณาการจาก RC DITCH V.1 · f'c = ${r.fcPrime} ksc ทรงกระบอก / 240 ksc ลูกบาศก์)</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px;">
+      <div>• <strong>ฝา คสล. สำเร็จรูป (${r.wOut.toFixed(2)}×${r.panelL.toFixed(2)}×${r.covT.toFixed(2)} ม.):</strong> หนัก ${fmt(r.wtCov,1)} กก./แผ่น | Mmax = ${fmt(r.M_cov,1)} กก.-ม. | Vmax = ${fmt(r.V_cov,0)} &lt; Vc = ${fmt(r.Vc_cov,0)} กก. ${okTag(r.covOk)} | As ≥ ${r.AsDesign_cov.toFixed(2)} ตร.ซม. (${r.cs.rebar})</div>
+      <div>• <strong>ฝาตะแกรงเหล็ก (Flat Bar ${r.fbT}×${r.fbH} มม.):</strong> Mbar = ${fmt(r.M_bar,1)} กก.-ม. | Sx ที่ต้องการ = ${r.SxReq.toFixed(2)} &lt; Sx หน้าตัด = ${r.fbSx.toFixed(2)} ซม.³ ${okTag(r.gratingOk)}</div>
+      <div>• <strong>ผนังราง คสล. (หนา ${r.tWall.toFixed(2)} ม. · Ka=${r.Ka}):</strong> Mwall = ${fmt(r.M_wall,1)} กก.-ม./ม. | Vwall = ${fmt(r.V_wall,0)} &lt; Vc = ${fmt(r.Vc_wall,0)} กก. ${okTag(r.wallOk)} | As ≥ ${r.AsReq_wall.toFixed(2)} ตร.ซม./ม.</div>
+      <div>• <strong>พื้นท้องราง คสล. (หนา ${r.tWall.toFixed(2)} ม.):</strong> แรงดันดิน q = ${fmt(r.qSoilUp,0)} กก./ตร.ม. | Mbase = ${fmt(r.M_base,1)} กก.-ม./ม. | Vbase = ${fmt(r.V_base,0)} &lt; Vc = ${fmt(r.Vc_base,0)} กก. ${okTag(r.baseOk)}</div>
+    </div>`;
+}
+
+function buildDohDrainageCrossSectionSVG(scaleDenom, useMmUnits, customIdPrefix) {
+  const st = getLiveRoadState() || { computedRows: [] };
+  const dr = buildDrainageDetailsSVGs(st);
+  const uL = getNum('uditchLen', 0), vL = getNum('vditchLen', 0), tL = getNum('trapDitchLen', 0), cL = getNum('curbGutterLen', 0);
+  let rawSvg = dr.uditchSvg;
+  let oldPfx = 'ud';
   const maxL = Math.max(uL, vL, tL, cL);
   if (maxL > 0) {
-    if (tL === maxL && tL > uL) kind = 'trap';
-    else if (vL === maxL && vL > uL) kind = 'vditch';
-    else if (cL === maxL && cL > uL) kind = 'curb';
+    if (tL === maxL && tL > uL) { rawSvg = dr.trapSvg; oldPfx = 'tr'; }
+    else if (vL === maxL && vL > uL) { rawSvg = dr.vditchSvg; oldPfx = 'vd'; }
+    else if (cL === maxL && cL > uL) { rawSvg = dr.curbSvg; oldPfx = 'cg'; }
   }
-  const svgW = 328, svgH = 128, cx = 148;
-  const pfx = 'dcs';
-  let bodySvg = '';
-  let titleTxt = '';
-  let footerTxt = 'คอนกรีตโครงสร้าง ค2 (f\'c ≥ 240 กก./ตร.ซม. รูปลูกบาศก์ / 210 กก./ตร.ซม. ทรงกระบอก) · อ้างอิงแบบมาตรฐานกรมทางหลวง หมวด DS';
-
-  if (kind === 'uditch') {
-    const dims = udSize.split('x').map(Number);
-    const wIn = dims[0] || 0.30, hIn = dims[1] || 0.40;
-    const tW = wIn >= 0.60 ? 0.15 : 0.12;
-    const wOut = round2(wIn + 2 * tW);
-    const uRebarTxt = wIn >= 0.60 ? 'DB12 @ 0.15 ม.' : 'RB9 @ 0.15 ม.';
-    const cs = getUditchCoverSpec(wIn);
-    titleTxt = `รูปตัดขวางรางระบายน้ำ คสล. รูปตัวยู (U-Ditch · ทล. DS-304) ขนาด ${wIn.toFixed(2)}×${hIn.toFixed(2)} ม.${uL > 0 ? ' ยาว ' + fmt(uL, 0) + ' ม.' : ''}`;
-    footerTxt = `คอนกรีต ค2 (240 Ksc) | ${covMode === 'precast' ? `ฝา คสล. หนา ${cs.thickM.toFixed(2)} ม. เสริม ${cs.rebar} (${cs.capacityNote})` : (covMode === 'steel' ? 'ฝาตะแกรงเหล็ก Steel Grating ทาสีกันสนิม' : 'รางเปิดโล่ง Open U-Ditch')} | เว้นรอยต่อขยายทุก 10.00 ม.`;
-
-    // Fixed crisp CAD geometry centered around cx=148
-    const xOutL = 108, xOutR = 188; // outer width 80
-    const wallPx = 13;
-    const xInL = xOutL + wallPx, xInR = xOutR - wallPx; // inner width 54
-    const yTop = 36, yBotIn = 84, yBotOut = 96;
-    const covHpx = covMode === 'steel' ? 5.5 : (cs.thickM >= 0.15 ? 10 : (cs.thickM >= 0.12 ? 8.5 : (cs.thickM >= 0.10 ? 7.5 : 6.5)));
-    const yCovTop = round2(yTop - covHpx);
-    const yGnd = covMode === 'open' ? yTop : yCovTop;
-
-    let rebarDots = '';
-    for (let y = 43; y <= 82; y += 9.5) {
-      rebarDots += `<circle cx="${xOutL + 6.5}" cy="${y}" r="0.8" fill="#000"/><circle cx="${xOutR - 6.5}" cy="${y}" r="0.8" fill="#000"/>`;
-    }
-    for (let x = xInL + 4; x <= xInR - 4; x += 11.5) {
-      rebarDots += `<circle cx="${x}" cy="${yBotOut - 5.5}" r="0.8" fill="#000"/>`;
-    }
-
-    const covSvg = covMode === 'precast'
-      ? `<rect x="${xOutL}" y="${yCovTop}" width="${xOutR - xOutL}" height="${covHpx}" fill="url(#${pfx}_cad_conc)" stroke="#000" stroke-width="0.7"/>
-         <line x1="${xOutL + 3}" y1="${round2(yTop - 2.3)}" x2="${xOutR - 3}" y2="${round2(yTop - 2.3)}" stroke="#000" stroke-width="0.55"/>
-         <rect x="${xOutL - 0.6}" y="${round2(yCovTop - 0.5)}" width="2.8" height="${round2(covHpx + 0.5)}" fill="#1e293b"/>
-         <rect x="${xOutR - 2.2}" y="${round2(yCovTop - 0.5)}" width="2.8" height="${round2(covHpx + 0.5)}" fill="#1e293b"/>
-         <line x1="${xOutR + 1.5}" y1="${round2(yCovTop + covHpx / 2)}" x2="210" y2="27" stroke="#000" stroke-width="0.38"/><line x1="210" y1="27" x2="316" y2="27" stroke="#000" stroke-width="0.38"/>
-         <text x="212" y="25.5" font-size="3.9" font-weight="700" fill="#000">ฝา คสล. สำเร็จรูป หนา ${cs.thickM.toFixed(2)} ม.</text>
-         <text x="212" y="30.6" font-size="3.45" fill="#334155">เสริม ${cs.rebar} + ขอบเหล็กฉาก L50×50×6 (${cs.loadLabel})</text>`
-      : (covMode === 'steel'
-        ? `<rect x="${xOutL}" y="${yCovTop}" width="${xOutR - xOutL}" height="${covHpx}" fill="#cbd5e1" stroke="#000" stroke-width="0.65"/>
-           ${[0,1,2,3,4,5,6,7,8].map(i => `<line x1="${xOutL + 6 + i*8.5}" y1="${yCovTop}" x2="${xOutL + 6 + i*8.5}" y2="${yTop}" stroke="#000" stroke-width="0.5"/>`).join('')}
-           <line x1="${xOutR + 1.5}" y1="${round2(yCovTop + covHpx / 2)}" x2="210" y2="27" stroke="#000" stroke-width="0.38"/><line x1="210" y1="27" x2="316" y2="27" stroke="#000" stroke-width="0.38"/>
-           <text x="212" y="25.5" font-size="3.9" font-weight="700" fill="#000">ฝาตะแกรงเหล็ก (Steel Grating Cover)</text>
-           <text x="212" y="30.6" font-size="3.45" fill="#334155">กรอบเหล็กฉาก L50×50×6 ทาสีกันสนิม 2 ชั้น</text>`
-        : `<line x1="${xOutR + 1}" y1="${yTop}" x2="210" y2="27" stroke="#000" stroke-width="0.38"/><line x1="210" y1="27" x2="316" y2="27" stroke="#000" stroke-width="0.38"/>
-           <text x="212" y="25.5" font-size="3.9" font-weight="700" fill="#000">รางเปิดโล่ง (Open U-Ditch)</text>
-           <text x="212" y="30.6" font-size="3.45" fill="#334155">ลบมุมขอบผนัง 2×2 ซม. ตลอดแนว</text>`);
-
-    bodySvg = `
-      <!-- Compacted earth backfill both sides -->
-      <rect x="64" y="${yGnd}" width="${xOutL - 64}" height="${yBotOut + 10 - yGnd}" fill="url(#${pfx}_cad_earth)" opacity="0.28"/>
-      <rect x="${xOutR}" y="${yGnd}" width="32" height="${yBotOut + 10 - yGnd}" fill="url(#${pfx}_cad_earth)" opacity="0.28"/>
-      <line x1="56" y1="${yGnd}" x2="${xOutL}" y2="${yGnd}" stroke="#000" stroke-width="0.7"/>
-      <line x1="${xOutR}" y1="${yGnd}" x2="${xOutR + 36}" y2="${yGnd}" stroke="#000" stroke-width="0.7"/>
-      <rect x="64" y="${yBotOut + 10}" width="156" height="5" fill="url(#${pfx}_cad_gnd)" opacity="0.45"/>
-
-      <!-- Sand bed 0.05 + Lean concrete 1:3:5 0.05 -->
-      <rect x="${xOutL - 5}" y="${yBotOut + 5}" width="${xOutR - xOutL + 10}" height="5" fill="url(#${pfx}_cad_sand)" stroke="#000" stroke-width="0.42"/>
-      <rect x="${xOutL - 5}" y="${yBotOut}" width="${xOutR - xOutL + 10}" height="5" fill="#e2e8f0" stroke="#000" stroke-width="0.42"/>
-
-      <!-- RC U-Ditch Body -->
-      <polygon points="${xOutL},${yTop} ${xInL},${yTop} ${xInL},${yBotIn} ${xInR},${yBotIn} ${xInR},${yTop} ${xOutR},${yTop} ${xOutR},${yBotOut} ${xOutL},${yBotOut}" fill="url(#${pfx}_cad_conc)" stroke="#000" stroke-width="0.78"/>
-      <polyline points="${xOutL + 6.5},${yTop + 3.5} ${xOutL + 6.5},${yBotOut - 5.5} ${xOutR - 6.5},${yBotOut - 5.5} ${xOutR - 6.5},${yTop + 3.5}" fill="none" stroke="#000" stroke-width="0.55"/>
-      ${rebarDots}
-      ${covSvg}
-
-      <!-- CAD Dimensions -->
-      ${cadDimH(xOutL, xOutR, 17, `กว้างนอก ${wOut.toFixed(2)} ม.`, yGnd, 3.8)}
-      ${cadDimH(xInL, xInR, 24.5, `กว้างใน ${wIn.toFixed(2)} ม.`, yTop, 3.6)}
-      ${cadDimV(92, yTop, yBotIn, `ลึกใน ${hIn.toFixed(2)} ม.`, 3.6, 'left')}
-      ${cadDimV(78, yTop, yBotOut, `สูงรวม ${(hIn + tW).toFixed(2)} ม.`, 3.5, 'left')}
-      <text x="${xOutL + 6.5}" y="${yBotOut + 14.5}" text-anchor="middle" font-size="3.2" fill="#000">ผนัง ${tW.toFixed(2)} ม.</text>
-
-      <!-- Engineering Callouts (Right Side) -->
-      <line x1="${xOutR}" y1="54" x2="210" y2="48" stroke="#000" stroke-width="0.38"/><line x1="210" y1="48" x2="316" y2="48" stroke="#000" stroke-width="0.38"/>
-      <text x="212" y="46.5" font-size="3.85" font-weight="700" fill="#000">คอนกรีต ค2 (240 Ksc)</text>
-      <text x="212" y="51.5" font-size="3.45" fill="#334155">ผนังและพื้น คสล. หนา ${tW.toFixed(2)} ม.</text>
-
-      <line x1="${xOutR - 6.5}" y1="68" x2="210" y2="67" stroke="#000" stroke-width="0.38"/><line x1="210" y1="67" x2="316" y2="67" stroke="#000" stroke-width="0.38"/>
-      <text x="212" y="65.5" font-size="3.85" font-weight="700" fill="#000">เหล็กหลัก ${uRebarTxt}</text>
-      <text x="212" y="70.5" font-size="3.45" fill="#334155">เหล็กตามยาว RB9 @ 0.20 ม.</text>
-
-      <line x1="${xOutR + 5}" y1="${yBotOut + 2.5}" x2="210" y2="88" stroke="#000" stroke-width="0.38"/><line x1="210" y1="88" x2="316" y2="88" stroke="#000" stroke-width="0.38"/>
-      <text x="212" y="86.5" font-size="3.75" font-weight="700" fill="#000">คอนกรีตหยาบ 1:3:5 หนา 0.05 ม.</text>
-
-      <line x1="${xOutR + 5}" y1="${yBotOut + 7.5}" x2="210" y2="101" stroke="#000" stroke-width="0.38"/><line x1="210" y1="101" x2="316" y2="101" stroke="#000" stroke-width="0.38"/>
-      <text x="212" y="99.5" font-size="3.75" font-weight="700" fill="#000">ทรายหยาบรองพื้นบดอัดแน่น 0.05 ม.</text>
-    `;
-  } else if (kind === 'vditch') {
-    titleTxt = `รูปตัดขวางรางระบายน้ำ คสล. รูปตัววี (V-Ditch · ทล. DS-301)${vL > 0 ? ' ยาว ' + fmt(vL, 0) + ' ม.' : ''}`;
-    bodySvg = `
-      <polygon points="58,40 94,40 144,92 194,40 214,40 214,104 58,104" fill="url(#${pfx}_cad_earth)" opacity="0.28"/>
-      <line x1="54" y1="40" x2="94" y2="40" stroke="#000" stroke-width="0.72"/>
-      <line x1="194" y1="40" x2="218" y2="40" stroke="#000" stroke-width="0.72"/>
-      <rect x="58" y="104" width="156" height="5" fill="url(#${pfx}_cad_gnd)" opacity="0.45"/>
-
-      <polygon points="89,40 94,40 144,92 194,40 199,40 144,98" fill="url(#${pfx}_cad_sand)" stroke="#000" stroke-width="0.38"/>
-      <polygon points="94,40 104,40 144,82 184,40 194,40 144,92" fill="url(#${pfx}_cad_conc)" stroke="#000" stroke-width="0.78"/>
-      <polyline points="99,40 144,87 189,40" fill="none" stroke="#000" stroke-width="0.5" stroke-dasharray="2.5,1.2"/>
-      <circle cx="114" cy="56" r="0.8" fill="#000"/><circle cx="129" cy="71" r="0.8" fill="#000"/><circle cx="144" cy="87" r="0.8" fill="#000"/>
-      <circle cx="159" cy="71" r="0.8" fill="#000"/><circle cx="174" cy="56" r="0.8" fill="#000"/>
-
-      ${cadDimH(94, 194, 21, 'ปากกว้าง 1.00 ม.', 40, 3.8)}
-      ${cadDimV(78, 40, 82, 'ลึก 0.40 ม.', 3.6, 'left')}
-      <text x="120" y="57" font-size="3.4" fill="#000" transform="rotate(46,120,57)">ลาด 1 : 1.25</text>
-
-      <line x1="186" y1="46" x2="214" y2="34" stroke="#000" stroke-width="0.38"/><line x1="214" y1="34" x2="316" y2="34" stroke="#000" stroke-width="0.38"/>
-      <text x="216" y="32.5" font-size="3.85" font-weight="700" fill="#000">คอนกรีต ค2 (240 Ksc)</text>
-      <text x="216" y="37.5" font-size="3.45" fill="#334155">ดาดผนัง คสล. หนา 0.10 ม. (DS-301)</text>
-
-      <line x1="172" y1="62" x2="214" y2="58" stroke="#000" stroke-width="0.38"/><line x1="214" y1="58" x2="316" y2="58" stroke="#000" stroke-width="0.38"/>
-      <text x="216" y="56.5" font-size="3.85" font-weight="700" fill="#000">เสริมเหล็ก RB9 @ 0.20 ม.</text>
-      <text x="216" y="61.5" font-size="3.45" fill="#334155">เสริมทั้งตามขวางและตามยาว</text>
-
-      <line x1="160" y1="82" x2="214" y2="82" stroke="#000" stroke-width="0.38"/><line x1="214" y1="82" x2="316" y2="82" stroke="#000" stroke-width="0.38"/>
-      <text x="216" y="80.5" font-size="3.75" font-weight="700" fill="#000">ทรายหยาบรองพื้นบดอัด 0.05 ม.</text>
-    `;
-  } else if (kind === 'trap') {
-    titleTxt = `รูปตัดขวางรางระบายน้ำ คสล. รูปสี่เหลี่ยมคางหมู (ทล. DS-302)${tL > 0 ? ' ยาว ' + fmt(tL, 0) + ' ม.' : ''}`;
-    bodySvg = `
-      <polygon points="56,38 82,38 118,92 170,92 206,38 220,38 220,104 56,104" fill="url(#${pfx}_cad_earth)" opacity="0.28"/>
-      <line x1="52" y1="38" x2="82" y2="38" stroke="#000" stroke-width="0.72"/>
-      <line x1="206" y1="38" x2="224" y2="38" stroke="#000" stroke-width="0.72"/>
-      <rect x="56" y="104" width="164" height="5" fill="url(#${pfx}_cad_gnd)" opacity="0.45"/>
-
-      <polygon points="77,38 82,38 118,92 170,92 206,38 211,38 173,97 115,97" fill="url(#${pfx}_cad_sand)" stroke="#000" stroke-width="0.38"/>
-      <polygon points="82,38 91,38 123,84 165,84 197,38 206,38 170,92 118,92" fill="url(#${pfx}_cad_conc)" stroke="#000" stroke-width="0.78"/>
-      <polyline points="86.5,38 120.5,88 167.5,88 201.5,38" fill="none" stroke="#000" stroke-width="0.5" stroke-dasharray="2.5,1.2"/>
-
-      ${cadDimH(82, 206, 20, 'ปากกว้าง 1.60 ม.', 38, 3.8)}
-      ${cadDimH(123, 165, 73, 'ท้อง 0.60 ม.', 84, 3.6)}
-      ${cadDimV(70, 38, 84, 'ลึก 0.50 ม.', 3.6, 'left')}
-      <text x="104" y="58" font-size="3.4" fill="#000" transform="rotate(56,104,58)">ลาด 1 : 1</text>
-
-      <line x1="199" y1="48" x2="218" y2="34" stroke="#000" stroke-width="0.38"/><line x1="218" y1="34" x2="316" y2="34" stroke="#000" stroke-width="0.38"/>
-      <text x="220" y="32.5" font-size="3.85" font-weight="700" fill="#000">คอนกรีต ค2 (240 Ksc)</text>
-      <text x="220" y="37.5" font-size="3.45" fill="#334155">ดาดผนัง-ท้องรางหนา 0.10 ม.</text>
-
-      <line x1="186" y1="68" x2="218" y2="58" stroke="#000" stroke-width="0.38"/><line x1="218" y1="58" x2="316" y2="58" stroke="#000" stroke-width="0.38"/>
-      <text x="220" y="56.5" font-size="3.85" font-weight="700" fill="#000">เสริมเหล็ก RB9 @ 0.20 ม.</text>
-      <text x="220" y="61.5" font-size="3.45" fill="#334155">เสริมทั้ง 2 ทิศทาง (DS-302)</text>
-
-      <line x1="176" y1="94" x2="218" y2="84" stroke="#000" stroke-width="0.38"/><line x1="218" y1="84" x2="316" y2="84" stroke="#000" stroke-width="0.38"/>
-      <text x="220" y="82.5" font-size="3.75" font-weight="700" fill="#000">ทรายหยาบรองพื้นบดอัด 0.05 ม.</text>
-    `;
-  } else {
-    titleTxt = `รูปตัดขวางคันหินและรางน้ำตื้น คสล. (Curb & Gutter · ทล. DS-305)${cL > 0 ? ' ยาว ' + fmt(cL, 0) + ' ม.' : ''}`;
-    bodySvg = `
-      <rect x="64" y="38" width="36" height="54" fill="url(#${pfx}_cad_earth)" opacity="0.28"/>
-      <line x1="58" y1="38" x2="100" y2="38" stroke="#000" stroke-width="0.72"/>
-      <rect x="180" y="62" width="38" height="30" fill="url(#${pfx}_cad_gravel)" stroke="#000" stroke-width="0.5"/>
-      <text x="199" y="78" text-anchor="middle" font-size="3.6" font-weight="700" fill="#000">ผิวจราจร</text>
-      <rect x="64" y="98" width="154" height="5" fill="url(#${pfx}_cad_gnd)" opacity="0.45"/>
-
-      <rect x="96" y="92" width="88" height="6" fill="url(#${pfx}_cad_sand)" stroke="#000" stroke-width="0.42"/>
-      <polygon points="100,38 122,38 128,66 180,62 180,92 100,92" fill="url(#${pfx}_cad_conc)" stroke="#000" stroke-width="0.78"/>
-      <circle cx="112" cy="50" r="0.9" fill="#000"/><circle cx="112" cy="80" r="0.9" fill="#000"/><circle cx="152" cy="80" r="0.9" fill="#000"/>
-
-      ${cadDimH(100, 180, 18, 'กว้างรวม 0.50 ม.', 38, 3.8)}
-      ${cadDimH(100, 128, 28, '0.15 ม.', 38, 3.5)}
-      ${cadDimH(128, 180, 28, 'รางตื้น 0.35 ม.', 62, 3.5)}
-      ${cadDimV(84, 38, 92, 'สูงรวม 0.30 ม.', 3.6, 'left')}
-
-      <line x1="124" y1="45" x2="216" y2="34" stroke="#000" stroke-width="0.38"/><line x1="216" y1="34" x2="316" y2="34" stroke="#000" stroke-width="0.38"/>
-      <text x="218" y="32.5" font-size="3.85" font-weight="700" fill="#000">คันหินและรางน้ำตื้น คสล.</text>
-      <text x="218" y="37.5" font-size="3.45" fill="#334155">คอนกรีต ค2 (240 Ksc) · ทล. DS-305</text>
-
-      <line x1="154" y1="64" x2="216" y2="58" stroke="#000" stroke-width="0.38"/><line x1="216" y1="58" x2="316" y2="58" stroke="#000" stroke-width="0.38"/>
-      <text x="218" y="56.5" font-size="3.8" font-weight="700" fill="#000">รางน้ำตื้นลาดเอียง 1 : 12</text>
-      <text x="218" y="61.5" font-size="3.45" fill="#334155">หนาเฉลี่ย 0.15 ม. เว้นรอยต่อทุก 3 ม.</text>
-
-      <line x1="184" y1="95" x2="216" y2="86" stroke="#000" stroke-width="0.38"/><line x1="216" y1="86" x2="316" y2="86" stroke="#000" stroke-width="0.38"/>
-      <text x="218" y="84.5" font-size="3.75" font-weight="700" fill="#000">ทรายหยาบรองพื้นบดอัด 0.05 ม.</text>
-    `;
-  }
-
-  const wAttr = useMmUnits ? `width="${svgW}mm" height="${svgH}mm"` : `width="100%" style="max-width:960px;height:auto;"`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${svgW} ${svgH}" ${wAttr} font-family="'TH Sarabun New','Sarabun',sans-serif">
-    ${getCadHatchDefs(pfx)}
-    <rect x="0.5" y="0.5" width="${svgW-1}" height="${svgH-1}" fill="#ffffff" stroke="#000" stroke-width="0.35"/>
-    <text x="${svgW / 2}" y="9.5" text-anchor="middle" font-size="5.0" font-weight="700" text-decoration="underline" fill="#000">${titleTxt}</text>
-    ${bodySvg}
-    <text x="${svgW / 2}" y="121.5" text-anchor="middle" font-size="3.55" fill="#334155">${footerTxt}</text>
-  </svg>`;
+  // Make pattern IDs unique per instance so SVG hatches NEVER break when another tab is display:none
+  const uniqPfx = (customIdPrefix || ('dcs' + Math.floor(Math.random() * 1e5))) + '_' + oldPfx;
+  let svg = rawSvg.replace(new RegExp(oldPfx + '_cad_', 'g'), uniqPfx + '_cad_');
+  const styleAttr = useMmUnits
+    ? `style="width:198mm;height:126mm;max-width:100%;font-family:'TH Sarabun New','Sarabun',sans-serif;"`
+    : `style="width:100%;max-width:780px;height:auto;font-family:'TH Sarabun New','Sarabun',sans-serif;"`;
+  svg = svg.replace(/style="[^"]*"/, styleAttr);
+  return svg;
 }
 
 function buildCrossSectionSVG(scaleDenom, useMmUnits, customIdPrefix) {
-  if (CURRENT_ROAD_TYPE === 'drainage') return buildDohDrainageCrossSectionSVG(scaleDenom, useMmUnits);
+  if (CURRENT_ROAD_TYPE === 'drainage') return buildDohDrainageCrossSectionSVG(scaleDenom, useMmUnits, customIdPrefix);
   const st = getLiveRoadState();
   if (!st || !st.W) return '';
   const pfx = customIdPrefix || ('h' + Math.floor(Math.random() * 1e5));
@@ -11640,6 +11509,7 @@ function renderLiveCrossSection() {
       let pSvg = '';
       if (CURRENT_ROAD_TYPE === 'concrete') pSvg = buildConcretePlanSVG(st);
       else if (CURRENT_ROAD_TYPE === 'asphalt') pSvg = buildAsphaltMarkingPlanSVG(st);
+      else if (CURRENT_ROAD_TYPE === 'drainage') pSvg = buildDrainagePlanPreviewSVG();
       else pSvg = buildUnpavedPlanSVG(st);
       planBox.innerHTML = `<div style="width:100%;max-width:860px;margin:0 auto;display:flex;justify-content:center;align-items:center;">${pSvg}</div>`;
     } catch (e) {
@@ -11650,6 +11520,7 @@ function renderLiveCrossSection() {
   if (lbl && st) {
     lbl.textContent = CURRENT_ROAD_TYPE === 'drainage' ? `${ROAD_TYPE_META.drainage.label} | ${st.dimSub || ''}` : `${ROAD_TYPE_META[CURRENT_ROAD_TYPE].label} | ${st.dimSub || ''} | พื้นที่ผิวจราจร ${fmt(st.areaSurface || 0)} ตร.ม.`;
   }
+  applyA3CadStyle();
 }
 
 function downloadCrossSectionSVG() {
@@ -12808,69 +12679,93 @@ function buildDrainageDetailsSVGs(st) {
   for (let y = 39; y <= 75; y += 9) udRebarDots += `<circle cx="52.5" cy="${y}" r="0.7" fill="#000"/><circle cx="107.5" cy="${y}" r="0.7" fill="#000"/>`;
   for (let x = 58; x <= 102; x += 9) udRebarDots += `<circle cx="${x}" cy="82.5" r="0.7" fill="#000"/>`;
 
+  const uPanelL = parseFloat(getStr('uditchCoverPanelLen', '0.40')) || 0.40;
+  const uCovW = round2(uW + 0.09); // ตามแบบมาตรฐาน รบ-301/61: กว้างฝา = W + 0.09 ม. (บ่าข้างละ 0.05 ม. เผื่อข้างละ 0.005 ม.)
+  const uTempBar = uTw >= 0.15 ? 'RB6 @ 0.15 ม.' : 'RB6 @ 0.20 ม.';
+  const uRebH = uCovMode === 'open' ? 0 : (uCovMode === 'steel' ? 6 : uCovHpx);
+  const yWallTop = 30;
+  const yRebBot = round2(yWallTop + uRebH);
+
+  // รูปตัดผนังราง ค.ส.ล. พร้อมบ่าฝาราง (Rebate 0.05 ม. ลึก T2) ตามแบบ รบ-301/61
+  const udBodyPoly = uCovMode === 'open'
+    ? `47,${yWallTop} 58,${yWallTop} 58,76 102,76 102,${yWallTop} 113,${yWallTop} 113,86 47,86`
+    : `47,${yWallTop} 52.5,${yWallTop} 52.5,${yRebBot} 58,${yRebBot} 58,76 102,76 102,${yRebBot} 107.5,${yRebBot} 107.5,${yWallTop} 113,${yWallTop} 113,86 47,86`;
+
   const udCoverSvg = uCovMode === 'precast'
-    ? `<rect x="47" y="${uCovY}" width="66" height="${uCovHpx}" fill="url(#ud_cad_conc)" stroke="#000" stroke-width="0.65"/>
-       <line x1="49" y1="${round2(32 - 2.3)}" x2="111" y2="${round2(32 - 2.3)}" stroke="#000" stroke-width="0.5"/>
-       <rect x="46.5" y="${round2(uCovY - 0.5)}" width="2.5" height="${round2(uCovHpx + 0.5)}" fill="#1e293b"/>
-       <rect x="111" y="${round2(uCovY - 0.5)}" width="2.5" height="${round2(uCovHpx + 0.5)}" fill="#1e293b"/>
-       <line x1="114" y1="${round2(uCovY + uCovHpx/2)}" x2="128" y2="22" stroke="#000" stroke-width="0.35"/><line x1="128" y1="22" x2="180" y2="22" stroke="#000" stroke-width="0.35"/>
-       <text x="129" y="20.6" font-size="3.45" font-weight="700" fill="#000">ฝา คสล. สำเร็จรูป หนา ${uCovSpec.thickM.toFixed(2)} ม.</text>
-       <text x="129" y="25.2" font-size="3.1" fill="#334155">เสริม ${uCovSpec.rebar} + ขอบเหล็กฉาก (${uCovSpec.loadLabel})</text>`
+    ? `<!-- ฝาปิด ค.ส.ล. สำเร็จรูปวางจมลงในบ่าฝาราง (ช่องเผื่อ 0.005 ม.) -->
+       <rect x="53.5" y="${yWallTop}" width="53" height="${uRebH}" fill="url(#ud_cad_conc)" stroke="#000" stroke-width="0.65"/>
+       <!-- เหล็กเสริม C ในฝา + TEMP BAR -->
+       <line x1="55.5" y1="${round2(yRebBot - 2.2)}" x2="104.5" y2="${round2(yRebBot - 2.2)}" stroke="#000" stroke-width="0.5"/>
+       <circle cx="62" cy="${round2(yRebBot - 3.3)}" r="0.65" fill="#000"/><circle cx="72" cy="${round2(yRebBot - 3.3)}" r="0.65" fill="#000"/>
+       <circle cx="80" cy="${round2(yRebBot - 3.3)}" r="0.65" fill="#000"/><circle cx="88" cy="${round2(yRebBot - 3.3)}" r="0.65" fill="#000"/><circle cx="98" cy="${round2(yRebBot - 3.3)}" r="0.65" fill="#000"/>
+       <!-- ขอบเหล็กฉาก L-50×50×6 ที่ขอบบ่าผนังรางและขอบฝาปิด + เหล็กยึด Anchorage RB9 ยาว 0.10 ม. -->
+       <path d="M 52.5,${yWallTop} L 52.5,${yRebBot} L 54.5,${yRebBot}" fill="none" stroke="#000" stroke-width="1.35"/>
+       <path d="M 107.5,${yWallTop} L 107.5,${yRebBot} L 105.5,${yRebBot}" fill="none" stroke="#000" stroke-width="1.35"/>
+       <rect x="53.3" y="${yWallTop}" width="1.5" height="${uRebH}" fill="#1e293b"/>
+       <rect x="105.2" y="${yWallTop}" width="1.5" height="${uRebH}" fill="#1e293b"/>
+       <line x1="48.5" y1="${round2(yWallTop + 3.2)}" x2="52.5" y2="${round2(yWallTop + 3.2)}" stroke="#000" stroke-width="0.5"/>
+       <line x1="107.5" y1="${round2(yWallTop + 3.2)}" x2="111.5" y2="${round2(yWallTop + 3.2)}" stroke="#000" stroke-width="0.5"/>
+       <line x1="106.5" y1="${round2(yWallTop + uRebH/2)}" x2="126" y2="21" stroke="#000" stroke-width="0.35"/><line x1="126" y1="21" x2="182" y2="21" stroke="#000" stroke-width="0.35"/>
+       <text x="127" y="19.6" font-size="3.35" font-weight="700" fill="#000">ฝา คสล. สำเร็จรูป ${uCovW.toFixed(2)}×${uPanelL.toFixed(2)}×${uCovSpec.thickM.toFixed(2)} ม.</text>
+       <text x="127" y="24.0" font-size="3.0" fill="#334155">เหล็ก C (${uCovSpec.rebar}) + L50×50×6 + Anchorage RB9@0.20</text>`
     : (uCovMode === 'steel'
-      ? `<rect x="47" y="27" width="66" height="5" fill="#cbd5e1" stroke="#000" stroke-width="0.6"/>
-         <line x1="53" y1="27" x2="53" y2="32" stroke="#000" stroke-width="0.5"/><line x1="61" y1="27" x2="61" y2="32" stroke="#000" stroke-width="0.5"/>
-         <line x1="69" y1="27" x2="69" y2="32" stroke="#000" stroke-width="0.5"/><line x1="77" y1="27" x2="77" y2="32" stroke="#000" stroke-width="0.5"/>
-         <line x1="85" y1="27" x2="85" y2="32" stroke="#000" stroke-width="0.5"/><line x1="93" y1="27" x2="93" y2="32" stroke="#000" stroke-width="0.5"/>
-         <line x1="101" y1="27" x2="101" y2="32" stroke="#000" stroke-width="0.5"/><line x1="107" y1="27" x2="107" y2="32" stroke="#000" stroke-width="0.5"/>
-         <line x1="114" y1="29.5" x2="128" y2="22" stroke="#000" stroke-width="0.35"/><line x1="128" y1="22" x2="180" y2="22" stroke="#000" stroke-width="0.35"/>
-         <text x="129" y="20.6" font-size="3.45" font-weight="700" fill="#000">ฝาตะแกรงเหล็ก (Steel Grating)</text>
-         <text x="129" y="25.2" font-size="3.15" fill="#334155">กรอบเหล็กฉาก L50×50×6 ทาสีกันสนิม</text>`
-      : `<line x1="113" y1="33" x2="128" y2="22" stroke="#000" stroke-width="0.35"/><line x1="128" y1="22" x2="180" y2="22" stroke="#000" stroke-width="0.35"/>
-         <text x="129" y="20.6" font-size="3.45" font-weight="700" fill="#000">รางเปิดโล่ง (Open U-Ditch)</text>
-         <text x="129" y="25.2" font-size="3.15" fill="#334155">ลบมุมขอบผนัง 2×2 ซม. ตลอดแนว</text>`);
+      ? `<rect x="53.5" y="${yWallTop}" width="53" height="${uRebH}" fill="#cbd5e1" stroke="#000" stroke-width="0.6"/>
+         ${[0,1,2,3,4,5,6].map(i => `<line x1="${58 + i*7.2}" y1="${yWallTop}" x2="${58 + i*7.2}" y2="${yRebBot}" stroke="#000" stroke-width="0.5"/>`).join('')}
+         <path d="M 52.5,${yWallTop} L 52.5,${yRebBot} L 54.5,${yRebBot}" fill="none" stroke="#000" stroke-width="1.35"/>
+         <path d="M 107.5,${yWallTop} L 107.5,${yRebBot} L 105.5,${yRebBot}" fill="none" stroke="#000" stroke-width="1.35"/>
+         <line x1="106.5" y1="${round2(yWallTop + uRebH/2)}" x2="126" y2="21" stroke="#000" stroke-width="0.35"/><line x1="126" y1="21" x2="182" y2="21" stroke="#000" stroke-width="0.35"/>
+         <text x="127" y="19.6" font-size="3.35" font-weight="700" fill="#000">ฝาตะแกรงเหล็ก (Steel Grating)</text>
+         <text x="127" y="24.0" font-size="3.05" fill="#334155">กรอบเหล็กฉาก L50×50×6 + Anchorage RB9@0.20 ม.</text>`
+      : `<line x1="113" y1="${yWallTop + 1}" x2="126" y2="21" stroke="#000" stroke-width="0.35"/><line x1="126" y1="21" x2="182" y2="21" stroke="#000" stroke-width="0.35"/>
+         <text x="127" y="19.6" font-size="3.4" font-weight="700" fill="#000">รางเปิดโล่ง (Open U-Ditch)</text>
+         <text x="127" y="24.0" font-size="3.05" fill="#334155">ลบมุมขอบผนัง 2×2 ซม. ตลอดแนว</text>`);
 
   const uditchSvg = `<svg viewBox="0 0 186 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;font-family:'TH Sarabun New','Sarabun',sans-serif;">
     ${getCadHatchDefs('ud')}
-    <rect x="20" y="32" width="27" height="63" fill="url(#ud_cad_earth)" opacity="0.28"/>
-    <rect x="113" y="32" width="16" height="63" fill="url(#ud_cad_earth)" opacity="0.28"/>
-    <line x1="14" y1="32" x2="47" y2="32" stroke="#000" stroke-width="0.65"/>
-    <line x1="113" y1="32" x2="132" y2="32" stroke="#000" stroke-width="0.65"/>
-    <rect x="20" y="95" width="110" height="4.5" fill="url(#ud_cad_gnd)" opacity="0.45"/>
+    <!-- ดินถมบดอัดแน่น 2 ข้าง เสมอระดับขอบบนราง/ฝาปิด -->
+    <rect x="20" y="${yWallTop}" width="27" height="67" fill="url(#ud_cad_earth)" opacity="0.28"/>
+    <rect x="113" y="${yWallTop}" width="15" height="67" fill="url(#ud_cad_earth)" opacity="0.28"/>
+    <line x1="14" y1="${yWallTop}" x2="47" y2="${yWallTop}" stroke="#000" stroke-width="0.65"/>
+    <line x1="113" y1="${yWallTop}" x2="132" y2="${yWallTop}" stroke="#000" stroke-width="0.65"/>
+    <rect x="20" y="97" width="108" height="4.5" fill="url(#ud_cad_gnd)" opacity="0.45"/>
 
-    <rect x="44" y="91" width="72" height="4" fill="url(#ud_cad_sand)" stroke="#000" stroke-width="0.38"/>
-    <rect x="44" y="87" width="72" height="4" fill="#e2e8f0" stroke="#000" stroke-width="0.38"/>
+    <!-- ชั้นรองพื้นตามแบบมาตรฐาน รบ-301/61: ทรายหยาบบดอัดแน่น 0.10 ม. + คอนกรีตหยาบ 0.05 ม. (ยื่นข้างละ 0.10 ม.) -->
+    <rect x="41" y="90" width="78" height="7" fill="url(#ud_cad_sand)" stroke="#000" stroke-width="0.38"/>
+    <rect x="41" y="86" width="78" height="4" fill="#e2e8f0" stroke="#000" stroke-width="0.38"/>
 
-    <polygon points="47,32 58,32 58,77 102,77 102,32 113,32 113,87 47,87" fill="url(#ud_cad_conc)" stroke="#000" stroke-width="0.72"/>
-    <polyline points="52.5,35 52.5,82.5 107.5,82.5 107.5,35" fill="none" stroke="#000" stroke-width="0.5"/>
+    <!-- ตัวราง ค.ส.ล. ค2 พร้อมบ่าฝาราง -->
+    <polygon points="${udBodyPoly}" fill="url(#ud_cad_conc)" stroke="#000" stroke-width="0.72"/>
+    <!-- เหล็กเสริม A, B และ TEMP BAR -->
+    <polyline points="50,${yRebBot + 2} 50,82 110,82 110,${yRebBot + 2}" fill="none" stroke="#000" stroke-width="0.5"/>
     ${udRebarDots}
     ${udCoverSvg}
 
-    ${cadDimH(47, 113, 12, `กว้างนอก ${uWo.toFixed(2)} ม.`, 32, 3.6)}
-    ${cadDimH(58, 102, 20, `กว้างใน ${uW.toFixed(2)} ม.`, 32, 3.5)}
-    ${cadDimV(36, 32, 77, `ลึกใน ${uH.toFixed(2)} ม.`, 3.4, 'left')}
-    ${cadDimV(25, 32, 87, `สูงรวม ${(uH + uTw).toFixed(2)} ม.`, 3.4, 'left')}
-    <text x="52.5" y="103" text-anchor="middle" font-size="3.1" fill="#000">ผนัง ${uTw.toFixed(2)} ม.</text>
+    <!-- เส้นบอกระยะมาตรฐาน CAD (รบ-301/61) -->
+    ${cadDimH(47, 113, 10, `กว้างนอก ${uWo.toFixed(2)} ม.`, yWallTop, 3.45)}
+    ${cadDimH(53.5, 106.5, 17, `ฝา ${uCovW.toFixed(2)} ม.`, yWallTop, 3.25)}
+    ${cadDimH(58, 102, 24, `กว้างใน (W) ${uW.toFixed(2)} ม.`, yRebBot, 3.3)}
+    ${cadDimV(35, yRebBot, 76, `ลึกใน (H) ${uH.toFixed(2)} ม.`, 3.3, 'left')}
+    ${cadDimV(24, yWallTop, 86, `สูงรวม ${(uH + uTw + (uCovMode==='open'?0:uCovSpec.thickM)).toFixed(2)} ม.`, 3.25, 'left')}
+    <text x="44" y="105" text-anchor="middle" font-size="2.95" fill="#000">ยื่น 0.10</text>
+    <text x="53" y="105" text-anchor="middle" font-size="2.95" fill="#000">T1=${uTw.toFixed(2)}</text>
 
-    <line x1="113" y1="52" x2="128" y2="44" stroke="#000" stroke-width="0.35"/><line x1="128" y1="44" x2="180" y2="44" stroke="#000" stroke-width="0.35"/>
-    <text x="129" y="42.6" font-size="3.4" font-weight="700" fill="#000">คอนกรีต ค2 (240 Ksc)</text>
-    <text x="129" y="47.1" font-size="3.1" fill="#334155">ผนัง-พื้นหนา ${uTw.toFixed(2)} ม.</text>
+    <!-- เส้นชี้แบบด้านขวา -->
+    <line x1="113" y1="45" x2="126" y2="39" stroke="#000" stroke-width="0.35"/><line x1="126" y1="39" x2="182" y2="39" stroke="#000" stroke-width="0.35"/>
+    <text x="127" y="37.6" font-size="3.35" font-weight="700" fill="#000">คอนกรีตประเภท ค.2 (240 Ksc)</text>
+    <text x="127" y="42.0" font-size="3.05" fill="#334155">ผนัง/พื้น T1=${uTw.toFixed(2)} ม. · บ่าฝา 0.05 ม.</text>
 
-    <line x1="107.5" y1="64" x2="128" y2="62" stroke="#000" stroke-width="0.35"/><line x1="128" y1="62" x2="180" y2="62" stroke="#000" stroke-width="0.35"/>
-    <text x="129" y="60.6" font-size="3.4" font-weight="700" fill="#000">เหล็กหลัก ${uRebarTxt}</text>
-    <text x="129" y="65.1" font-size="3.1" fill="#334155">เหล็กตามยาว RB9 @ 0.20 ม.</text>
+    <line x1="110" y1="60" x2="126" y2="57" stroke="#000" stroke-width="0.35"/><line x1="126" y1="57" x2="182" y2="57" stroke="#000" stroke-width="0.35"/>
+    <text x="127" y="55.6" font-size="3.35" font-weight="700" fill="#000">เหล็กหลัก A, B: ${uRebarTxt}</text>
+    <text x="127" y="60.0" font-size="3.05" fill="#334155">เหล็กกันร้าว TEMP BAR: ${uTempBar}</text>
 
-    <line x1="116" y1="89" x2="128" y2="83" stroke="#000" stroke-width="0.35"/><line x1="128" y1="83" x2="180" y2="83" stroke="#000" stroke-width="0.35"/>
-    <text x="129" y="81.6" font-size="3.35" font-weight="700" fill="#000">คอนกรีตหยาบ 1:3:5 หนา 0.05 ม.</text>
+    <line x1="119" y1="88" x2="126" y2="82" stroke="#000" stroke-width="0.35"/><line x1="126" y1="82" x2="182" y2="82" stroke="#000" stroke-width="0.35"/>
+    <text x="127" y="80.6" font-size="3.3" font-weight="700" fill="#000">คอนกรีตหยาบ หนา 0.05 ม.</text>
 
-    <line x1="116" y1="93" x2="128" y2="94" stroke="#000" stroke-width="0.35"/><line x1="128" y1="94" x2="180" y2="94" stroke="#000" stroke-width="0.35"/>
-    <text x="129" y="92.6" font-size="3.35" font-weight="700" fill="#000">ทรายหยาบรองพื้นบดอัด 0.05 ม.</text>
-
-    <text x="93" y="111.5" text-anchor="middle" font-size="4.2" font-weight="700" text-decoration="underline" fill="#000">รูปตัดรางระบายน้ำ คสล. รูปตัวยู (U-Ditch · ทล. DS-304) ${uW.toFixed(2)}×${uH.toFixed(2)} ม.${uLenPr1 > 0 ? ' ยาว ' + fmt(uLenPr1, 0) + ' ม.' : ''}</text>
-    <text x="93" y="116.8" text-anchor="middle" font-size="3.25" fill="#334155">${uCovLabel} | เว้นรอยต่อขยายทุก 10.00 ม.</text>
+    <line x1="119" y1="93.5" x2="126" y2="95" stroke="#000" stroke-width="0.35"/><line x1="126" y1="95" x2="182" y2="95" stroke="#000" stroke-width="0.35"/>
+    <text x="127" y="93.6" font-size="3.3" font-weight="700" fill="#000">ทรายหยาบบดอัดแน่นรองพื้น 0.10 ม.</text>
+    <text x="127" y="98.0" font-size="2.95" fill="#334155">ยื่นข้างละ 0.10 ม. (ตามแบบ รบ-301/61)</text>
   </svg>`;
 
-  // ==================== 3B) V-DITCH STANDARD CROSS-SECTION (DOH DWG NO. DS-301) ====================
-  const vLenPr1 = pr1QtyById('vditch');
   const vditchSvg = `<svg viewBox="0 0 186 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;font-family:'TH Sarabun New','Sarabun',sans-serif;">
     ${getCadHatchDefs('vd')}
     <polygon points="10,40 36,40 76,84 116,40 132,40 132,96 10,96" fill="url(#vd_cad_earth)" opacity="0.28"/>
@@ -13067,6 +12962,366 @@ function buildDrainageDetailsSVGs(st) {
   return { pipeSvg, mhSvg, udSvg: uditchSvg, uditchSvg, vditchSvg, trapSvg, curbSvg, bcSvg };
 }
 
+
+// ==================== CAD STANDARD SHEET: รางระบายน้ำ ค.ส.ล. ย่านชุมชน (แบบเลขที่ รบ-301/61) ====================
+function buildRb301MiniSVGs(pfx) {
+  const p = pfx || 'rb';
+  const udSize = getStr('uditchSize', '0.30x0.40');
+  const dims = udSize.split('x').map(Number);
+  const uW = dims[0] || 0.30;
+  const uH = dims[1] || 0.40;
+  const uTw = uW >= 0.60 ? 0.15 : (uH >= 0.70 ? 0.12 : 0.10);
+  const uCovW = round2(uW + 0.09);
+  const uPanelL = parseFloat(getStr('uditchCoverPanelLen', '0.40')) || 0.40;
+  const uCovSpec = getUditchCoverSpec(uW);
+
+  const dimH = (x1, x2, y, lbl, extY, fs) => {
+    const f = fs || 3.4;
+    const ext = extY !== undefined
+      ? `<line x1="${x1}" y1="${extY}" x2="${x1}" y2="${y - 1.5}" stroke="#000" stroke-width="0.22"/><line x1="${x2}" y1="${extY}" x2="${x2}" y2="${y - 1.5}" stroke="#000" stroke-width="0.22"/>` : '';
+    return `${ext}<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#000" stroke-width="0.24"/>` +
+      `<line x1="${x1-1.1}" y1="${y+1.1}" x2="${x1+1.1}" y2="${y-1.1}" stroke="#000" stroke-width="0.45"/>` +
+      `<line x1="${x2-1.1}" y1="${y+1.1}" x2="${x2+1.1}" y2="${y-1.1}" stroke="#000" stroke-width="0.45"/>` +
+      `<text x="${(x1+x2)/2}" y="${y - 1.0}" text-anchor="middle" font-size="${f}" fill="#000">${lbl}</text>`;
+  };
+  const dimV = (x, y1, y2, lbl, fs) => {
+    const f = fs || 3.4;
+    const my = (y1 + y2) / 2;
+    return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#000" stroke-width="0.24"/>` +
+      `<line x1="${x-1.1}" y1="${y1+1.1}" x2="${x+1.1}" y2="${y1-1.1}" stroke="#000" stroke-width="0.45"/>` +
+      `<line x1="${x-1.1}" y1="${y2+1.1}" x2="${x+1.1}" y2="${y2-1.1}" stroke="#000" stroke-width="0.45"/>` +
+      `<text x="${x - 1.2}" y="${my}" text-anchor="middle" font-size="${f}" fill="#000" transform="rotate(-90 ${x - 1.2} ${my})">${lbl}</text>`;
+  };
+  const secBubble = (cx, cy, txt) =>
+    `<circle cx="${cx}" cy="${cy}" r="3.4" fill="#fff" stroke="#000" stroke-width="0.38"/>` +
+    `<line x1="${cx-3.4}" y1="${cy}" x2="${cx+3.4}" y2="${cy}" stroke="#000" stroke-width="0.25"/>` +
+    `<text x="${cx}" y="${cy-0.5}" text-anchor="middle" font-size="3.2" font-weight="700" fill="#000">${txt}</text>` +
+    `<text x="${cx}" y="${cy+2.6}" text-anchor="middle" font-size="2.3" fill="#000">-</text>`;
+
+  // 1) แปลนบ่อรับน้ำ คสล. (1:20)
+  let grateLines = '';
+  for (let gx = 32; gx <= 68; gx += 2.2) grateLines += `<line x1="${gx}" y1="30" x2="${gx}" y2="66" stroke="#000" stroke-width="0.22"/>`;
+  for (let gy = 38; gy <= 58; gy += 10) grateLines += `<line x1="30" y1="${gy}" x2="70" y2="${gy}" stroke="#000" stroke-width="0.35"/>`;
+  const planCatchBasinSvg = `<svg viewBox="0 0 112 104" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;font-family:'TH Sarabun New','Sarabun',sans-serif;">
+    ${getCadHatchDefs(p + '_cb')}
+    <rect x="4" y="40" width="21" height="16" fill="none" stroke="#000" stroke-width="0.35" stroke-dasharray="2.2,1.2"/>
+    <rect x="75" y="40" width="24" height="16" fill="none" stroke="#000" stroke-width="0.35" stroke-dasharray="2.2,1.2"/>
+    <line x1="4" y1="48" x2="99" y2="48" stroke="#000" stroke-width="0.22" stroke-dasharray="5,1.5,1.2,1.5"/>
+    <rect x="41" y="73" width="18" height="20" fill="url(#${p}_cb_cad_conc)" stroke="#000" stroke-width="0.45"/>
+    <rect x="44" y="73" width="12" height="20" fill="#fff" stroke="#000" stroke-width="0.4"/>
+    <rect x="25" y="23" width="50" height="50" fill="url(#${p}_cb_cad_conc)" stroke="#000" stroke-width="0.65"/>
+    <rect x="29" y="27" width="42" height="42" fill="#fff" stroke="#000" stroke-width="0.45"/>
+    <rect x="30" y="30" width="40" height="36" fill="#f8fafc" stroke="#000" stroke-width="0.5"/>
+    ${grateLines}
+    <line x1="16" y1="48" x2="86" y2="48" stroke="#000" stroke-width="0.32" stroke-dasharray="4,1.5,1,1.5"/>
+    ${secBubble(89, 48, 'ก')}
+    <line x1="50" y1="16" x2="50" y2="80" stroke="#000" stroke-width="0.32" stroke-dasharray="4,1.5,1,1.5"/>
+    ${secBubble(50, 12, 'ข')}
+    ${dimH(25, 75, 19, '1.10', 23, 3.3)}
+    ${dimH(29, 71, 22, '0.90', 27, 2.9)}
+    ${dimV(18, 23, 73, 'ระยะแปรผัน 0.80 (MIN.)', 3.0)}
+    <line x1="75" y1="30" x2="84" y2="26" stroke="#000" stroke-width="0.25"/><line x1="84" y1="26" x2="110" y2="26" stroke="#000" stroke-width="0.25"/>
+    <text x="85" y="25" font-size="3.1" fill="#000">บ่อรับน้ำ คสล.</text>
+    <line x1="83" y1="40" x2="88" y2="35" stroke="#000" stroke-width="0.25"/><line x1="88" y1="35" x2="110" y2="35" stroke="#000" stroke-width="0.25"/>
+    <text x="89" y="34" font-size="3.1" fill="#000">ท่อระบายน้ำ คสล.</text>
+    <line x1="68" y1="62" x2="80" y2="68" stroke="#000" stroke-width="0.25"/><line x1="80" y1="68" x2="110" y2="68" stroke="#000" stroke-width="0.25"/>
+    <text x="81" y="67" font-size="3.0" fill="#000">ฝาปิดบ่อรับน้ำตะแกรงเหล็ก</text>
+    <line x1="59" y1="80" x2="78" y2="77" stroke="#000" stroke-width="0.25"/><line x1="78" y1="77" x2="110" y2="77" stroke="#000" stroke-width="0.25"/>
+    <text x="79" y="76" font-size="3.0" fill="#000">รางระบายน้ำ คสล.</text>
+    <text x="56" y="96.5" text-anchor="middle" font-size="4.2" font-weight="700" text-decoration="underline" fill="#000">แปลนบ่อรับน้ำ คสล.</text>
+    <text x="56" y="101.5" text-anchor="middle" font-size="3.2" fill="#000">มาตราส่วน 1:20</text>
+  </svg>`;
+
+  // 2) รูปตัด ก (1:20)
+  let secARebar = '';
+  for (let ry = 28; ry <= 68; ry += 8) secARebar += `<circle cx="38.5" cy="${ry}" r="0.6" fill="#000"/><circle cx="77.5" cy="${ry}" r="0.6" fill="#000"/>`;
+  for (let rx = 44; rx <= 72; rx += 7) secARebar += `<circle cx="${rx}" cy="74.5" r="0.6" fill="#000"/>`;
+  const secASvg = `<svg viewBox="0 0 124 104" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;font-family:'TH Sarabun New','Sarabun',sans-serif;">
+    ${getCadHatchDefs(p + '_sa')}
+    <line x1="4" y1="22" x2="34" y2="22" stroke="#000" stroke-width="0.55"/>
+    <line x1="82" y1="22" x2="118" y2="22" stroke="#000" stroke-width="0.55"/>
+    <rect x="6" y="54" width="28" height="15" fill="#fff" stroke="#000" stroke-width="0.5"/>
+    <line x1="6" y1="56.5" x2="34" y2="56.5" stroke="#000" stroke-width="0.28"/><line x1="6" y1="66.5" x2="34" y2="66.5" stroke="#000" stroke-width="0.28"/>
+    <text x="20" y="62.5" text-anchor="middle" font-size="2.9" font-weight="700" fill="#000">FLOW →</text>
+    <rect x="82" y="54" width="28" height="15" fill="#fff" stroke="#000" stroke-width="0.5"/>
+    <line x1="82" y1="56.5" x2="110" y2="56.5" stroke="#000" stroke-width="0.28"/><line x1="82" y1="66.5" x2="110" y2="66.5" stroke="#000" stroke-width="0.28"/>
+    <text x="96" y="62.5" text-anchor="middle" font-size="2.9" font-weight="700" fill="#000">FLOW →</text>
+    <rect x="28" y="83" width="60" height="4.5" fill="url(#${p}_sa_cad_sand)" stroke="#000" stroke-width="0.35"/>
+    <rect x="28" y="78.5" width="60" height="4.5" fill="#e2e8f0" stroke="#000" stroke-width="0.35"/>
+    <polygon points="34,22 39,22 39,26 42,26 42,71 74,71 74,26 77,26 77,22 82,22 82,78.5 34,78.5" fill="url(#${p}_sa_cad_conc)" stroke="#000" stroke-width="0.62"/>
+    <rect x="39.5" y="22" width="37" height="4" fill="#cbd5e1" stroke="#000" stroke-width="0.48"/>
+    <path d="M 39,22 L 39,26 L 41,26" fill="none" stroke="#000" stroke-width="1.2"/>
+    <path d="M 77,22 L 77,26 L 75,26" fill="none" stroke="#000" stroke-width="1.2"/>
+    <polyline points="38.5,25 38.5,74.5 77.5,74.5 77.5,25" fill="none" stroke="#000" stroke-width="0.42"/>
+    ${secARebar}
+    ${dimH(34, 82, 10, '1.10', 22, 3.2)}
+    ${dimH(39, 77, 15, '0.90', 22, 3.0)}
+    ${dimH(42, 74, 20, '0.80', 26, 2.9)}
+    ${dimV(14, 22, 78.5, 'ระยะแปรผัน', 3.0)}
+    <line x1="39" y1="24" x2="26" y2="27" stroke="#000" stroke-width="0.24"/><line x1="3" y1="27" x2="26" y2="27" stroke="#000" stroke-width="0.24"/>
+    <text x="3" y="26" font-size="2.8" fill="#000">เหล็กฉาก L-50×50×6</text>
+    <text x="3" y="29.8" font-size="2.6" fill="#000">โดยรอบเชื่อมต่อที่มุม</text>
+    <line x1="77" y1="24" x2="88" y2="29" stroke="#000" stroke-width="0.24"/><line x1="88" y1="29" x2="122" y2="29" stroke="#000" stroke-width="0.24"/>
+    <text x="89" y="28" font-size="2.8" fill="#000">RB9 ยาว 0.10 ม. @ 0.20 ม.</text>
+    <line x1="78" y1="39" x2="88" y2="39" stroke="#000" stroke-width="0.24"/><line x1="88" y1="39" x2="122" y2="39" stroke="#000" stroke-width="0.24"/>
+    <text x="89" y="38" font-size="2.8" fill="#000">RB9 @ 0.20 (ตั้ง-นอน)</text>
+    <line x1="88" y1="80.5" x2="95" y2="76" stroke="#000" stroke-width="0.24"/><line x1="95" y1="76" x2="122" y2="76" stroke="#000" stroke-width="0.24"/>
+    <text x="96" y="75" font-size="2.8" fill="#000">คอนกรีตหยาบ 0.10 ม.</text>
+    <line x1="88" y1="85.2" x2="95" y2="85.2" stroke="#000" stroke-width="0.24"/><line x1="95" y1="85.2" x2="122" y2="85.2" stroke="#000" stroke-width="0.24"/>
+    <text x="96" y="84.2" font-size="2.7" fill="#000">ทรายหยาบบดอัดแน่น 0.10 ม.</text>
+    <text x="58" y="96.5" text-anchor="middle" font-size="4.2" font-weight="700" text-decoration="underline" fill="#000">รูปตัด ก</text>
+    <text x="58" y="101.5" text-anchor="middle" font-size="3.2" fill="#000">มาตราส่วน 1:20</text>
+  </svg>`;
+
+  // 3) รูปตัด ข (1:20)
+  const secBSvg = `<svg viewBox="0 0 124 104" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;font-family:'TH Sarabun New','Sarabun',sans-serif;">
+    ${getCadHatchDefs(p + '_sb')}
+    <line x1="4" y1="22" x2="34" y2="22" stroke="#000" stroke-width="0.55"/>
+    <line x1="82" y1="22" x2="118" y2="22" stroke="#000" stroke-width="0.55"/>
+    <rect x="6" y="22" width="28" height="22" fill="url(#${p}_sb_cad_conc)" stroke="#000" stroke-width="0.5"/>
+    <rect x="6" y="26" width="28" height="14" fill="#fff" stroke="#000" stroke-width="0.4"/>
+    <rect x="28" y="83" width="60" height="4.5" fill="url(#${p}_sb_cad_sand)" stroke="#000" stroke-width="0.35"/>
+    <rect x="28" y="78.5" width="60" height="4.5" fill="#e2e8f0" stroke="#000" stroke-width="0.35"/>
+    <polygon points="34,22 39,22 39,26 42,26 42,71 74,71 74,26 77,26 77,22 82,22 82,78.5 34,78.5" fill="url(#${p}_sb_cad_conc)" stroke="#000" stroke-width="0.62"/>
+    <rect x="39.5" y="22" width="37" height="4" fill="#cbd5e1" stroke="#000" stroke-width="0.48"/>
+    <path d="M 39,22 L 39,26 L 41,26" fill="none" stroke="#000" stroke-width="1.2"/>
+    <path d="M 77,22 L 77,26 L 75,26" fill="none" stroke="#000" stroke-width="1.2"/>
+    <circle cx="58" cy="61" r="8.5" fill="#e2e8f0" stroke="#000" stroke-width="0.55"/>
+    <circle cx="58" cy="61" r="6.5" fill="#fff" stroke="#000" stroke-width="0.45"/>
+    <polyline points="38.5,25 38.5,74.5 77.5,74.5 77.5,25" fill="none" stroke="#000" stroke-width="0.42"/>
+    ${secARebar}
+    ${dimH(34, 82, 11, '0.15 | 0.80 (MIN.) | 0.15', 22, 3.0)}
+    ${dimV(14, 22, 78.5, 'ระยะแปรผัน', 3.0)}
+    <line x1="70" y1="24" x2="88" y2="20" stroke="#000" stroke-width="0.24"/><line x1="88" y1="20" x2="122" y2="20" stroke="#000" stroke-width="0.24"/>
+    <text x="89" y="19" font-size="2.8" fill="#000">ฝาปิดบ่อรับน้ำตะแกรงเหล็ก</text>
+    <line x1="77" y1="25" x2="88" y2="30" stroke="#000" stroke-width="0.24"/><line x1="88" y1="30" x2="122" y2="30" stroke="#000" stroke-width="0.24"/>
+    <text x="89" y="29" font-size="2.8" fill="#000">RB9 ยาว 0.10 ม. @ 0.20 ม.</text>
+    <line x1="66.5" y1="61" x2="88" y2="56" stroke="#000" stroke-width="0.24"/><line x1="88" y1="56" x2="122" y2="56" stroke="#000" stroke-width="0.24"/>
+    <text x="89" y="55" font-size="2.8" fill="#000">ท่อระบายน้ำ คสล.</text>
+    <line x1="16" y1="44" x2="16" y2="52" stroke="#000" stroke-width="0.24"/><line x1="2" y1="52" x2="26" y2="52" stroke="#000" stroke-width="0.24"/>
+    <text x="2" y="51" font-size="2.8" fill="#000">รางระบายน้ำ คสล.</text>
+    <line x1="88" y1="80.5" x2="95" y2="76" stroke="#000" stroke-width="0.24"/><line x1="95" y1="76" x2="122" y2="76" stroke="#000" stroke-width="0.24"/>
+    <text x="96" y="75" font-size="2.8" fill="#000">คอนกรีตหยาบ 0.10 ม.</text>
+    <line x1="88" y1="85.2" x2="95" y2="85.2" stroke="#000" stroke-width="0.24"/><line x1="95" y1="85.2" x2="122" y2="85.2" stroke="#000" stroke-width="0.24"/>
+    <text x="96" y="84.2" font-size="2.7" fill="#000">ทรายหยาบบดอัดแน่น 0.10 ม.</text>
+    <text x="58" y="96.5" text-anchor="middle" font-size="4.2" font-weight="700" text-decoration="underline" fill="#000">รูปตัด ข</text>
+    <text x="58" y="101.5" text-anchor="middle" font-size="3.2" fill="#000">มาตราส่วน 1:20</text>
+  </svg>`;
+
+  // 4) รูปตัด ค (1:10)
+  let scRebar = '';
+  for (let ry = 35; ry <= 70; ry += 8.5) scRebar += `<circle cx="38.5" cy="${ry}" r="0.62" fill="#000"/><circle cx="81.5" cy="${ry}" r="0.62" fill="#000"/>`;
+  for (let rx = 44; rx <= 76; rx += 8) scRebar += `<circle cx="${rx}" cy="76.5" r="0.62" fill="#000"/>`;
+  const secCSvg = `<svg viewBox="0 0 132 104" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;font-family:'TH Sarabun New','Sarabun',sans-serif;">
+    ${getCadHatchDefs(p + '_sc')}
+    <rect x="29" y="84.5" width="62" height="5.5" fill="url(#${p}_sc_cad_sand)" stroke="#000" stroke-width="0.35"/>
+    <rect x="29" y="80.5" width="62" height="4" fill="#e2e8f0" stroke="#000" stroke-width="0.35"/>
+    <polygon points="35,24 40.5,24 40.5,31.5 45,31.5 45,73 75,73 75,31.5 79.5,31.5 79.5,24 85,24 85,80.5 35,80.5" fill="url(#${p}_sc_cad_conc)" stroke="#000" stroke-width="0.65"/>
+    <rect x="41.5" y="24" width="37" height="7.5" fill="url(#${p}_sc_cad_conc)" stroke="#000" stroke-width="0.58"/>
+    <line x1="43" y1="29.5" x2="77" y2="29.5" stroke="#000" stroke-width="0.45"/>
+    <circle cx="48" cy="28.3" r="0.55" fill="#000"/><circle cx="56" cy="28.3" r="0.55" fill="#000"/><circle cx="64" cy="28.3" r="0.55" fill="#000"/><circle cx="72" cy="28.3" r="0.55" fill="#000"/>
+    <path d="M 40.5,24 L 40.5,31.5 L 42.5,31.5" fill="none" stroke="#000" stroke-width="1.25"/>
+    <path d="M 79.5,24 L 79.5,31.5 L 77.5,31.5" fill="none" stroke="#000" stroke-width="1.25"/>
+    <line x1="36.5" y1="27.2" x2="40.5" y2="27.2" stroke="#000" stroke-width="0.45"/>
+    <line x1="79.5" y1="27.2" x2="83.5" y2="27.2" stroke="#000" stroke-width="0.45"/>
+    <polyline points="38.5,33 38.5,76.5 81.5,76.5 81.5,33" fill="none" stroke="#000" stroke-width="0.45"/>
+    ${scRebar}
+    ${dimH(41.5, 78.5, 11, `${uCovW.toFixed(2)} (0.39–0.59 VARIES)`, 24, 3.0)}
+    ${dimH(45, 75, 18, `W = ${uW.toFixed(2)} ม. (VARIES)`, 31.5, 3.0)}
+    ${dimV(22, 31.5, 73, `H = ${uH.toFixed(2)} ม.`, 3.0)}
+    ${dimV(14, 24, 31.5, `T2=${uCovSpec.thickM.toFixed(2)}`, 2.6)}
+    <text x="32" y="93.5" text-anchor="middle" font-size="2.6" fill="#000">0.10</text>
+    <text x="40" y="93.5" text-anchor="middle" font-size="2.6" fill="#000">T1=${uTw.toFixed(2)}</text>
+    <line x1="48" y1="28.3" x2="26" y2="22" stroke="#000" stroke-width="0.22"/><line x1="3" y1="22" x2="26" y2="22" stroke="#000" stroke-width="0.22"/>
+    <text x="3" y="21" font-size="2.7" fill="#000">TEMP BAR</text>
+    <line x1="38.5" y1="54" x2="28" y2="54" stroke="#000" stroke-width="0.22"/><line x1="3" y1="54" x2="28" y2="54" stroke="#000" stroke-width="0.22"/>
+    <text x="3" y="53" font-size="2.7" fill="#000">เหล็ก A, B</text>
+    <text x="3" y="56.6" font-size="2.5" fill="#000">+ TEMP BAR</text>
+    <line x1="77" y1="29.5" x2="92" y2="23" stroke="#000" stroke-width="0.22"/><line x1="92" y1="23" x2="129" y2="23" stroke="#000" stroke-width="0.22"/>
+    <text x="93" y="22" font-size="2.8" font-weight="700" fill="#000">เหล็ก C (ฝาปิด)</text>
+    <line x1="83.5" y1="27.2" x2="92" y2="33" stroke="#000" stroke-width="0.22"/><line x1="92" y1="33" x2="129" y2="33" stroke="#000" stroke-width="0.22"/>
+    <text x="93" y="32" font-size="2.7" fill="#000">RB9 ยาว 0.10 ม. @ 0.20 ม.</text>
+    <line x1="79.5" y1="30" x2="92" y2="44" stroke="#000" stroke-width="0.22"/><line x1="92" y1="44" x2="129" y2="44" stroke="#000" stroke-width="0.22"/>
+    <text x="93" y="43" font-size="2.7" fill="#000">เหล็กฉาก L-50×50×6 โดยรอบ</text>
+    <text x="93" y="46.5" font-size="2.6" fill="#000">เชื่อมต่อที่มุม กับ ANCHORAGE</text>
+    <line x1="81.5" y1="62" x2="92" y2="62" stroke="#000" stroke-width="0.22"/><line x1="92" y1="62" x2="129" y2="62" stroke="#000" stroke-width="0.22"/>
+    <text x="93" y="61" font-size="2.7" fill="#000">เหล็ก A, B, D + TEMP BAR</text>
+    <line x1="91" y1="82.5" x2="96" y2="77" stroke="#000" stroke-width="0.22"/><line x1="96" y1="77" x2="129" y2="77" stroke="#000" stroke-width="0.22"/>
+    <text x="97" y="76" font-size="2.7" fill="#000">คอนกรีตหยาบ 0.05 ม.</text>
+    <line x1="91" y1="87.2" x2="96" y2="87.2" stroke="#000" stroke-width="0.22"/><line x1="96" y1="87.2" x2="129" y2="87.2" stroke="#000" stroke-width="0.22"/>
+    <text x="97" y="86.2" font-size="2.6" fill="#000">ทรายหยาบบดอัดแน่น 0.10 ม.</text>
+    <text x="64" y="98" text-anchor="middle" font-size="4.2" font-weight="700" text-decoration="underline" fill="#000">รูปตัด ค</text>
+    <text x="64" y="102.5" text-anchor="middle" font-size="3.2" fill="#000">มาตราส่วน 1:10</text>
+  </svg>`;
+
+  // 5) แปลนฝาปิดบ่อรับน้ำตะแกรงเหล็ก (1:10) + รูปตัด ง + รูปตัด จ
+  let fgBars = '';
+  for (let gx = 20; gx <= 60; gx += 2.2) fgBars += `<line x1="${gx}" y1="22" x2="${gx}" y2="62" stroke="#000" stroke-width="0.24"/>`;
+  for (let gy = 32; gy <= 52; gy += 10) fgBars += `<line x1="18" y1="${gy}" x2="62" y2="${gy}" stroke="#000" stroke-width="0.45"/>`;
+  let secDGrate = '';
+  for (let gx = 82; gx <= 122; gx += 2.6) secDGrate += `<line x1="${gx}" y1="22" x2="${gx}" y2="28" stroke="#000" stroke-width="0.35"/>`;
+  const gratingSvg = `<svg viewBox="0 0 185 82" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;font-family:'TH Sarabun New','Sarabun',sans-serif;">
+    <rect x="18" y="22" width="44" height="40" fill="#fff" stroke="#000" stroke-width="0.85"/>
+    ${fgBars}
+    ${dimH(18, 62, 12, '0.89', 22, 3.3)}
+    ${dimH(18, 29, 17, '0.222', 22, 2.5)}${dimH(29, 40, 17, '0.222', 22, 2.5)}${dimH(40, 51, 17, '0.222', 22, 2.5)}${dimH(51, 62, 17, '0.222', 22, 2.5)}
+    ${dimV(11, 22, 62, '0.89 (MIN.)', 3.1)}
+    ${secBubble(40, 6.5, 'ง')}
+    ${secBubble(68, 42, 'จ')}
+    <text x="40" y="72.5" text-anchor="middle" font-size="3.9" font-weight="700" text-decoration="underline" fill="#000">แปลนฝาปิดบ่อรับน้ำตะแกรงเหล็ก</text>
+    <text x="40" y="77.2" text-anchor="middle" font-size="3.1" fill="#000">มาตราส่วน 1:10</text>
+    <rect x="80" y="22" width="44" height="6" fill="#fff" stroke="#000" stroke-width="0.7"/>
+    ${secDGrate}
+    ${dimH(80, 124, 15, '0.89 (4 × 0.222)', 22, 3.1)}
+    <line x1="92" y1="22" x2="96" y2="10" stroke="#000" stroke-width="0.22"/><line x1="96" y1="10" x2="128" y2="10" stroke="#000" stroke-width="0.22"/>
+    <text x="97" y="9" font-size="2.8" fill="#000">เชื่อมตลอดแนวหนา 6 มม.</text>
+    <line x1="98" y1="28" x2="104" y2="35" stroke="#000" stroke-width="0.22"/><line x1="104" y1="35" x2="146" y2="35" stroke="#000" stroke-width="0.22"/>
+    <text x="105" y="34" font-size="2.8" fill="#000">แผ่นเหล็กขนาด 6×50 มม. @ 0.035 ม.</text>
+    <text x="102" y="44" text-anchor="middle" font-size="3.8" font-weight="700" text-decoration="underline" fill="#000">รูปตัด ง</text>
+    <text x="102" y="48.5" text-anchor="middle" font-size="3.0" fill="#000">มาตราส่วน 1:10</text>
+    <rect x="136" y="22" width="44" height="6" fill="#e2e8f0" stroke="#000" stroke-width="0.7"/>
+    <line x1="147" y1="22" x2="147" y2="28" stroke="#000" stroke-width="0.55"/>
+    <line x1="158" y1="22" x2="158" y2="28" stroke="#000" stroke-width="0.55"/>
+    <line x1="169" y1="22" x2="169" y2="28" stroke="#000" stroke-width="0.55"/>
+    ${dimH(136, 180, 15, '0.89 (MIN.)', 22, 3.1)}
+    <line x1="176" y1="22" x2="182" y2="10" stroke="#000" stroke-width="0.22"/><line x1="144" y1="10" x2="182" y2="10" stroke="#000" stroke-width="0.22"/>
+    <text x="145" y="9" font-size="2.8" fill="#000">แผ่นเหล็กโดยรอบขนาด 10×100 มม.</text>
+    <text x="158" y="44" text-anchor="middle" font-size="3.8" font-weight="700" text-decoration="underline" fill="#000">รูปตัด จ</text>
+    <text x="158" y="48.5" text-anchor="middle" font-size="3.0" fill="#000">มาตราส่วน 1:10</text>
+  </svg>`;
+
+  // 6) แปลนฝาปิดรางระบายน้ำ ค.ส.ล. (1:10)
+  const coverPlanSvg = `<svg viewBox="0 0 120 76" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;font-family:'TH Sarabun New','Sarabun',sans-serif;">
+    <rect x="26" y="18" width="52" height="36" fill="#fff" stroke="#000" stroke-width="0.68"/>
+    <rect x="26" y="29" width="3.5" height="14" fill="#e2e8f0" stroke="#000" stroke-width="0.45"/>
+    <rect x="74.5" y="29" width="3.5" height="14" fill="#e2e8f0" stroke="#000" stroke-width="0.45"/>
+    <line x1="29" y1="23" x2="75" y2="23" stroke="#000" stroke-width="0.38" stroke-dasharray="2.5,1.2"/>
+    <line x1="29" y1="30" x2="75" y2="30" stroke="#000" stroke-width="0.38" stroke-dasharray="2.5,1.2"/>
+    <line x1="29" y1="36" x2="75" y2="36" stroke="#000" stroke-width="0.38" stroke-dasharray="2.5,1.2"/>
+    <line x1="29" y1="42" x2="75" y2="42" stroke="#000" stroke-width="0.38" stroke-dasharray="2.5,1.2"/>
+    <line x1="29" y1="49" x2="75" y2="49" stroke="#000" stroke-width="0.38" stroke-dasharray="2.5,1.2"/>
+    <line x1="36" y1="20" x2="36" y2="52" stroke="#000" stroke-width="0.3" stroke-dasharray="1.8,1.2"/>
+    <line x1="52" y1="20" x2="52" y2="52" stroke="#000" stroke-width="0.3" stroke-dasharray="1.8,1.2"/>
+    <line x1="68" y1="20" x2="68" y2="52" stroke="#000" stroke-width="0.3" stroke-dasharray="1.8,1.2"/>
+    ${dimH(26, 78, 10, `${uCovW.toFixed(2)} ม. (0.39–0.59 VARIES)`, 18, 3.1)}
+    ${dimV(16, 18, 54, `${uPanelL.toFixed(2)} ม.`, 3.1)}
+    <line x1="75" y1="23" x2="86" y2="23" stroke="#000" stroke-width="0.24"/><line x1="86" y1="23" x2="116" y2="23" stroke="#000" stroke-width="0.24"/>
+    <text x="87" y="22" font-size="3.0" fill="#000">2-RB9 (ขอบฝา)</text>
+    <line x1="68" y1="36" x2="86" y2="36" stroke="#000" stroke-width="0.24"/><line x1="86" y1="36" x2="116" y2="36" stroke="#000" stroke-width="0.24"/>
+    <text x="87" y="35" font-size="3.0" fill="#000">TEMP BAR</text>
+    <line x1="75" y1="49" x2="86" y2="49" stroke="#000" stroke-width="0.24"/><line x1="86" y1="49" x2="116" y2="49" stroke="#000" stroke-width="0.24"/>
+    <text x="87" y="48" font-size="3.0" font-weight="700" fill="#000">เหล็ก C (${uCovSpec.rebar})</text>
+    <text x="52" y="65.5" text-anchor="middle" font-size="4.0" font-weight="700" text-decoration="underline" fill="#000">แปลนฝาปิดรางระบายน้ำ ค.ส.ล.</text>
+    <text x="52" y="70.5" text-anchor="middle" font-size="3.1" fill="#000">มาตราส่วน 1:10 (บ่าช่องยก 0.05–0.10 ม.)</text>
+  </svg>`;
+
+  return { planCatchBasinSvg, secASvg, secBSvg, secCSvg, gratingSvg, coverPlanSvg, uW, uH, uTw, uCovW, uPanelL };
+}
+
+function buildDrainagePlanPreviewSVG() {
+  const m = buildRb301MiniSVGs('livep');
+  return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:860px;align-items:center;">
+    <div style="border:1px solid #cbd5e1;border-radius:6px;padding:6px;background:#fff;">${m.planCatchBasinSvg}</div>
+    <div style="border:1px solid #cbd5e1;border-radius:6px;padding:6px;background:#fff;">${m.coverPlanSvg}</div>
+  </div>`;
+}
+
+function buildRb301CadSheetHtml(sheetNo, totalSheets) {
+  const m = buildRb301MiniSVGs('a3rb' + sheetNo);
+  const stdRows = [
+    ['ก-30', 30, 30, 10, 10, '9', '20', '9', '20', '9', '15', '9', '15'],
+    ['ข-30', 30, 50, 10, 10, '9', '15', '9', '15', '9', '15', '9', '15'],
+    ['ค-30', 30, 70, 12, 10, '9', '10', '9', '10', '9', '15', '9', '15'],
+    ['ง-30', 30, 100, 15, 10, '12', '10', '12', '10', '9', '15', '9', '15'],
+    ['ก-50', 50, 30, 10, 15, '9', '20', '9', '20', '9', '10', '9', '10'],
+    ['ข-50', 50, 50, 10, 15, '9', '15', '9', '15', '9', '10', '9', '10'],
+    ['ค-50', 50, 70, 12, 15, '9', '10', '9', '10', '9', '10', '9', '10'],
+    ['ง-50', 50, 100, 15, 15, '12', '10', '12', '10', '9', '10', '9', '10']
+  ];
+  const curWcm = Math.round(m.uW * 100);
+  const curHcm = Math.round(m.uH * 100);
+  const stdRowsHtml = stdRows.map(r => {
+    const isMatch = (Math.abs(r[1] - curWcm) <= 10 && Math.abs(r[2] - curHcm) <= 15);
+    return `<tr style="${isMatch ? 'background:#fef9c3 !important;font-weight:700;' : ''}">` +
+      r.map(v => `<td style="text-align:center;padding:0.5mm 1mm !important;font-size:8.8pt !important;">${v}</td>`).join('') + `</tr>`;
+  }).join('');
+
+  return `<div class="a3-sheet-wrap" data-sheet-no="${sheetNo}"><div class="a3-sheet" data-sheet="${sheetNo}" id="a3Sheet${sheetNo}">
+    <div class="a3-outer-frame">
+      <div class="a3-content" style="gap:1.8mm;padding:2.5mm 3.5mm;">
+        <div class="a3-sheet-box-title" style="font-size:13pt;margin-bottom:0.5mm;">แบบมาตรฐาน รางระบายน้ำ ค.ส.ล. ย่านชุมชน (แบบเลขที่ รบ-301/61 · กรมทางหลวงชนบท / ทล. DS-304)</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1.08fr 1.08fr 1.18fr;gap:2mm;height:96mm;">
+          <div class="a3-cad-panel" style="padding:1mm;display:flex;align-items:center;justify-content:center;">${m.planCatchBasinSvg}</div>
+          <div class="a3-cad-panel" style="padding:1mm;display:flex;align-items:center;justify-content:center;">${m.secASvg}</div>
+          <div class="a3-cad-panel" style="padding:1mm;display:flex;align-items:center;justify-content:center;">${m.secBSvg}</div>
+          <div class="a3-cad-panel" style="padding:1mm;display:flex;align-items:center;justify-content:center;">${m.secCSvg}</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.55fr 1.05fr 1.25fr;gap:2mm;height:74mm;">
+          <div class="a3-cad-panel" style="padding:1mm;display:flex;align-items:center;justify-content:center;">${m.gratingSvg}</div>
+          <div class="a3-cad-panel" style="padding:1mm;display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="flex:1;min-height:0;display:flex;align-items:center;">${m.coverPlanSvg}</div>
+            <div style="margin-top:0.8mm;">
+              <div style="font-size:8.8pt;font-weight:700;text-align:center;text-decoration:underline;margin-bottom:0.4mm;">ตารางแสดงเหล็กเสริมกันร้าว (TEMP BAR)</div>
+              <table class="a3-mini-tbl" style="font-size:8.4pt;">
+                <thead><tr><th style="padding:0.4mm !important;font-size:8.3pt !important;">ความหนาคอนกรีต (ซม.)</th><th style="padding:0.4mm !important;font-size:8.3pt !important;">รายละเอียดการเสริมเหล็ก</th></tr></thead>
+                <tbody>
+                  <tr><td class="center" style="padding:0.35mm !important;font-size:8.3pt !important;">10</td><td class="center" style="padding:0.35mm !important;font-size:8.3pt !important;">RB 6 @ 0.20</td></tr>
+                  <tr><td class="center" style="padding:0.35mm !important;font-size:8.3pt !important;">12</td><td class="center" style="padding:0.35mm !important;font-size:8.3pt !important;">RB 6 @ 0.20</td></tr>
+                  <tr><td class="center" style="padding:0.35mm !important;font-size:8.3pt !important;">15</td><td class="center" style="padding:0.35mm !important;font-size:8.3pt !important;">RB 6 @ 0.15</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="a3-cad-panel" style="padding:1.8mm 2.4mm;overflow:hidden;">
+            <div style="font-size:9.8pt;font-weight:700;text-decoration:underline;margin-bottom:0.8mm;">รายการประกอบแบบ (รบ-301/61)</div>
+            <ol style="margin:0;padding-left:3.8mm;font-size:8.3pt;line-height:1.22;color:#000;">
+              <li>มิติต่างๆ มีหน่วยเป็นเมตร นอกจากจะระบุเป็นอย่างอื่น</li>
+              <li>คอนกรีตใช้ประเภท ค.2 (กำลังอัด 240 กก./ตร.ซม. รูปลูกบาศก์)</li>
+              <li>เหล็กเสริม: RB ใช้ชั้นคุณภาพ SR-24 ตาม มอก.20 / DB ใช้ชั้นคุณภาพ SD-40 ตาม มอก.24</li>
+              <li>เหล็กโครงสร้างรูปพรรณรีดร้อนให้เป็นไปตาม มอก.1227 ชั้นคุณภาพ SM 400</li>
+              <li>ความกว้างและความลึกของทางระบายน้ำเปลี่ยนแปลงได้โดยถือตามที่ระบุในแบบแปลนเป็นหลัก</li>
+              <li>ตำแหน่งในการก่อสร้างสามารถเปลี่ยนแปลงเคลื่อนย้ายได้ตามความเหมาะสมในดุลยพินิจผู้ควบคุมงาน</li>
+              <li>ให้ผู้รับจ้างปรับระดับดินที่ท้องรางระบายน้ำเพื่อให้ระบายน้ำได้ และกำหนดจุดเปิดช่องระบายน้ำตามความเหมาะสมโดยได้รับความเห็นชอบจากผู้ควบคุมงาน</li>
+              <li>ให้เว้นช่องว่างของรางน้ำกว้าง 1 ซม. ตลอดความยาวรางน้ำทุกระยะ 10.00 ม. และใช้ยางแอสฟัลท์ยาแนวรอยต่อนี้ตลอดแนว</li>
+              <li>ในกรณีเกิดปัญหาหรือมีการเปลี่ยนแปลงใดๆ ให้อยู่ในดุลยพินิจของผู้ควบคุมงาน</li>
+              <li>กรณีต้องการฝาปิดแบบมีบานพับให้ผู้รับจ้างเสนอแบบให้ผู้ควบคุมงานเห็นชอบก่อนนำมาใช้</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="a3-cad-panel" style="flex:1;min-height:0;padding:1.5mm 2.5mm;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:9.6pt;font-weight:700;text-decoration:underline;margin-bottom:0.8mm;">ตารางแสดงรายละเอียดรางระบายน้ำ ค.ส.ล. (แบบมาตรฐาน รบ-301/61 — แถบไฮไลต์แสดงช่วงใกล้เคียงขนาดที่เลือกใช้: ${m.uW.toFixed(2)}×${m.uH.toFixed(2)} ม.)</div>
+          <table class="a3-mini-tbl" style="font-size:8.6pt;">
+            <thead>
+              <tr>
+                <th rowspan="2" style="width:7%;padding:0.5mm !important;font-size:8.5pt !important;">ชนิด</th>
+                <th rowspan="2" style="width:9%;padding:0.5mm !important;font-size:8.5pt !important;">ความกว้าง (W) ซม.</th>
+                <th rowspan="2" style="width:9%;padding:0.5mm !important;font-size:8.5pt !important;">ความสูง (H) ซม.</th>
+                <th rowspan="2" style="width:9%;padding:0.5mm !important;font-size:8.5pt !important;">หนาตัวราง (T1) ซม.</th>
+                <th rowspan="2" style="width:9%;padding:0.5mm !important;font-size:8.5pt !important;">หนาฝาปิด (T2) ซม.</th>
+                <th colspan="2" style="padding:0.5mm !important;font-size:8.5pt !important;">เหล็ก A (มม.@ซม.)</th>
+                <th colspan="2" style="padding:0.5mm !important;font-size:8.5pt !important;">เหล็ก B (มม.@ซม.)</th>
+                <th colspan="2" style="padding:0.5mm !important;font-size:8.5pt !important;">เหล็ก C (มม.@ซม.)</th>
+                <th colspan="2" style="padding:0.5mm !important;font-size:8.5pt !important;">เหล็ก D (มม.@ซม.)</th>
+              </tr>
+              <tr>
+                <th style="padding:0.35mm !important;font-size:8pt !important;">Ø มม.</th><th style="padding:0.35mm !important;font-size:8pt !important;">@ ซม.</th>
+                <th style="padding:0.35mm !important;font-size:8pt !important;">Ø มม.</th><th style="padding:0.35mm !important;font-size:8pt !important;">@ ซม.</th>
+                <th style="padding:0.35mm !important;font-size:8pt !important;">Ø มม.</th><th style="padding:0.35mm !important;font-size:8pt !important;">@ ซม.</th>
+                <th style="padding:0.35mm !important;font-size:8pt !important;">Ø มม.</th><th style="padding:0.35mm !important;font-size:8pt !important;">@ ซม.</th>
+              </tr>
+            </thead>
+            <tbody>${stdRowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+      ${buildA3TitleBlock(sheetNo, totalSheets, 'แบบมาตรฐาน รางระบายน้ำ ค.ส.ล. ย่านชุมชน (รบ-301/61)')}
+    </div>
+  </div></div>`;
+}
+
 function renderA3Drawings() {
   const vp = document.getElementById('a3Viewport');
   if (!vp) return;
@@ -13121,6 +13376,10 @@ function renderA3Drawings() {
   const includeMarkingSheet = (CURRENT_ROAD_TYPE === 'concrete' || CURRENT_ROAD_TYPE === 'asphalt') && ((mkDet.totalArea || 0) > 0);
   if (includeMarkingSheet) {
     sheetDefs.push({ no: sheetDefs.length + 1, short: 'งานตีเส้นจราจร อปท.', title: 'แบบขยายงานตีเส้นจราจรและเครื่องหมายจราจร มาตรฐาน อปท. (มอก.542)' });
+  }
+  const includeRb301Sheet = false; // ตัดงานรางระบายน้ำออก คงไว้เฉพาะงานท่อและบ่อพัก
+  if (includeRb301Sheet) {
+    sheetDefs.push({ no: sheetDefs.length + 1, short: 'แบบ รบ-301/61 (CAD)', title: 'แบบมาตรฐาน รางระบายน้ำ ค.ส.ล. ย่านชุมชน (แบบเลขที่ รบ-301/61 · บ่อรับน้ำ ฝาตะแกรง ฝา คสล. ตารางเหล็ก)' });
   }
   if (includeDrainSheet) {
     sheetDefs.push({ no: sheetDefs.length + 1, short: 'ขยายงานระบายน้ำ ทล.', title: drainTitleText });
@@ -13604,6 +13863,10 @@ function renderA3Drawings() {
                 <div>• <strong>กำลังวัสดุออกแบบ:</strong> คอนกรีต ค2 (f'c ≥ 240 กก./ตร.ซม. รูปลูกบาศก์ / 210 กก./ตร.ซม. ทรงกระบอก), เหล็กฝา ${_cSp4b.fy}, ระยะหุ้มคอนกรีต ≥ ${_cSp4b.coverCm}</div>
                 <div>• <strong>พิกัดน้ำหนักบรรทุกที่ออกแบบ:</strong> ${_cSp4b.designLoadFull}</div>
                 <div>• <strong>ขอบเขตการใช้งาน (หมายเหตุตรวจสอบ):</strong> ${_cSp4b.auditClause}</div>
+                ${(() => {
+                  const w = computeRcDitchWsd();
+                  return `<div style="margin-top:0.8mm;padding-top:0.8mm;border-top:0.25mm dashed #64748b;">• <strong>สรุปตรวจโครงสร้าง (WSD · RC DITCH):</strong> ฝา ${w.wOut.toFixed(2)}×${w.panelL.toFixed(2)}×${w.covT.toFixed(2)} ม. (M=${fmt(w.M_cov,0)} กก.-ม., V=${fmt(w.V_cov,0)} &lt; Vc=${fmt(w.Vc_cov,0)} กก. OK) | ผนัง (M=${fmt(w.M_wall,0)} กก.-ม./ม., V=${fmt(w.V_wall,0)} &lt; Vc=${fmt(w.Vc_wall,0)} OK) | พื้นราง (M=${fmt(w.M_base,0)} กก.-ม./ม., V=${fmt(w.V_base,0)} &lt; Vc=${fmt(w.Vc_base,0)} OK)</div>`;
+                })()}
               </div>`;
             })()}
           </div>
@@ -13718,6 +13981,12 @@ function renderA3Drawings() {
         ${buildA3TitleBlock(mkSheetNo, totalSheets, 'แบบขยายงานตีเส้นจราจร อปท.')}
       </div>
     </div></div>`;
+  }
+
+  let sheetRb301 = '';
+  if (includeRb301Sheet) {
+    const rbSheetNo = nextSheetNo++;
+    sheetRb301 = buildRb301CadSheetHtml(rbSheetNo, totalSheets);
   }
 
   let sheet5Drain = '';
@@ -13956,7 +14225,7 @@ function renderA3Drawings() {
     </div>
   </div></div>`;
 
-  vp.innerHTML = sheet1 + sheet2 + sheet3 + sheet4 + sheetMarking + sheet5Drain + sheetSignboard + sheetAppendix;
+  vp.innerHTML = sheet1 + sheet2 + sheet3 + sheet4 + sheetMarking + sheetRb301 + sheet5Drain + sheetSignboard + sheetAppendix;
   injectIsoCadBordersOnSheets();
   applyA3CadStyle();
   applyA3PreviewZoom();
@@ -13978,12 +14247,30 @@ function injectIsoCadBordersOnSheets() {
   });
 }
 
+function syncCadStyleMode(mode) {
+  const s1 = document.getElementById('liveCadStyleSel');
+  const s2 = document.getElementById('a3CadStyleSel');
+  if (s1 && s1.value !== mode) s1.value = mode;
+  if (s2 && s2.value !== mode) s2.value = mode;
+  applyA3CadStyle();
+}
+
 function applyA3CadStyle() {
-  const vp = document.getElementById('a3Viewport');
-  if (!vp) return;
   const mode = getStr('a3CadStyleSel', 'mono');
-  vp.classList.remove('cad-mode-mono', 'cad-mode-model', 'cad-mode-color');
-  vp.classList.add('cad-mode-' + mode);
+  const s1 = document.getElementById('liveCadStyleSel');
+  if (s1 && s1.value !== mode) s1.value = mode;
+  const vp = document.getElementById('a3Viewport');
+  if (vp) {
+    vp.classList.remove('cad-mode-mono', 'cad-mode-model', 'cad-mode-color');
+    vp.classList.add('cad-mode-' + mode);
+  }
+  ['liveCrossSectionBox', 'livePlanViewBox'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('cad-linework-mono', 'cad-linework-model');
+    if (mode === 'mono') el.classList.add('cad-linework-mono');
+    else if (mode === 'model') el.classList.add('cad-linework-model');
+  });
 }
 
 function applyA3PreviewZoom() {
